@@ -49,6 +49,12 @@
     alergiaQual: [{ x: 173, ate: 528, base: 486.5 }],
     unidade: [{ x: 137, ate: 357, base: 587.1 }],
   };
+  // como o medico ve cada campo, para a mensagem de "nao cabe"
+  const ROTULOS = {
+    nome: "Nome completo", nascimento: "Data de nascimento", peso: "Peso", outros: "Outra indicação",
+    antibioticoAnterior: "Antibiótico utilizado anteriormente", cultura: "Resultado da cultura/antibiograma",
+    alergiaQual: "Alergia — qual(is)", unidade: "Unidade de origem",
+  };
   /* Carimbo do prescritor (nome + conselho), centrado sobre a linha de
    * assinatura — o medico assina por cima, como sobre um carimbo. */
   const CARIMBO = { de: 179.3, ate: 421.2, base: 557.2 };
@@ -119,7 +125,7 @@
     if (typeof medir === "function") {
       Object.keys(LINHAS).forEach(function (campo) {
         if (texto(d[campo]) && !distribuir(d[campo], LINHAS[campo], medir)) {
-          erro(campo, "O texto de “" + campo + "” não cabe no espaço do formulário. Resuma.");
+          erro(campo, "O texto de “" + ROTULOS[campo] + "” não cabe no espaço do formulário. Resuma.");
         }
       });
     }
@@ -198,7 +204,19 @@
     return achado;
   }
 
+  /* Unidade de origem a partir das linhas do "Vinculos": a cidade vem como
+   * "PARÁ DE MINAS-MG" (sem espaco no hifen, Jam de 02/12/2026), "MACAÉ -
+   * RJ" ou "PREFEITURA MUNICIPAL DE ..."; a unidade e a outra linha. */
+  function unidadeDasLinhas(linhas) {
+    for (let i = 0; i < (linhas || []).length; i++) {
+      const t = texto(linhas[i]);
+      if (t && !/[-–]\s*[A-Za-z]{2}$/.test(t) && !/^prefeitura\s/i.test(t)) return t;
+    }
+    return "";
+  }
+
   raiz.MeedsAmoxiclavPdm = {
+    unidadeDasLinhas: unidadeDasLinhas,
     carimboDoAtendimento: carimboDoAtendimento,
     pesoDosSinaisVitais: pesoDosSinaisVitais,
     INDICACOES: INDICACOES,

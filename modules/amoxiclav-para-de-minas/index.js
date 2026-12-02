@@ -184,17 +184,9 @@
   /* ----------------------------------------------------------------
    * Leitura: tela + rede
    * ---------------------------------------------------------------- */
-  /* A cidade vem como "PARÁ DE MINAS-MG" (Jam de 02/12/2026, sem espaco
-   * no hifen), "MACAÉ - RJ" ou "PREFEITURA MUNICIPAL DE ..."; a unidade e
-   * a outra linha. */
   function unidadeDoVinculo() {
     const Dom = raiz.MeedsSuiteDom;
-    const linhas = (Dom && Dom.lerLinhasPorRotulo(["Vínculos", "Vínculo"])) || [];
-    for (let i = 0; i < linhas.length; i++) {
-      const t = String(linhas[i] || "").trim();
-      if (t && !/\s*[-–]\s*[A-Za-z]{2}$/.test(t) && !/^prefeitura\s/i.test(t)) return t;
-    }
-    return "";
+    return F().unidadeDasLinhas(Dom && Dom.lerLinhasPorRotulo(["Vínculos", "Vínculo"]));
   }
 
   /* Peso digitado na Ficha de Atendimento do Meeds (Sinais Vitais →
@@ -227,8 +219,14 @@
     return lista[0].nome + (lista[0].crm ? " — CRM " + lista[0].crm : "");
   }
 
+  /* Valor que veio sozinho fica marcado (data-auto) e e atualizado ao
+   * reabrir — ex.: peso corrigido na Ficha depois. O que o medico digitou
+   * perde a marca e nunca e sobrescrito sem "Atualizar paciente". */
   function preencher(id, v, sobrescrever) {
-    if (v && (sobrescrever || !valor(id))) definir(id, v);
+    const e = el(id);
+    if (!e || !v || !(sobrescrever || !e.value || e.dataset.auto === "1")) return;
+    e.value = v;
+    e.dataset.auto = "1";
   }
 
   function lerDaTela(sobrescrever) {
@@ -248,7 +246,7 @@
   function limparForm() {
     overlay.$$("#ac-body input").forEach(function (c) {
       if (c.type === "checkbox" || c.type === "radio") c.checked = false;
-      else c.value = "";
+      else { c.value = ""; c.dataset.auto = ""; }
     });
     el("ac-mais").open = false;
     el("ac-dados").classList.add("ac-oculto");
@@ -277,7 +275,10 @@
     });
     el("ac-gerar").addEventListener("click", gerarPdf);
     el("ac-modal").addEventListener("change", function () { el("ac-erro").style.display = "none"; atualizarCondicionais(); atualizarResumo(); });
-    el("ac-modal").addEventListener("input", function (ev) { if (ev.target.closest("#ac-dados")) atualizarResumo(); });
+    el("ac-modal").addEventListener("input", function (ev) {
+      ev.target.dataset.auto = ""; // digitado pelo medico
+      if (ev.target.closest("#ac-dados")) atualizarResumo();
+    });
     el("ac-modal").addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" && !ev.shiftKey && ev.target.tagName !== "BUTTON" && ev.target.tagName !== "SUMMARY") { ev.preventDefault(); gerarPdf(); }
     });
