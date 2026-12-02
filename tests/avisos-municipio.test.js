@@ -978,7 +978,7 @@ function reabreEmOutroAtendimento(t, id) {
   const t = abrirPara();
   const m = t.overlays[0];
   const ativo = () => m.raizShadow.activeElement;
-  ok("modal focável (tabindex=-1) para o clique no texto manter o foco nele", /class="msam-modal"[^>]*tabindex="-1"/.test(m.elemento.innerHTML));
+  ok("modal focável (tabindex=-1) para o clique no texto manter o foco nele", /class="msam-modal[ "][^>]*tabindex="-1"/.test(m.elemento.innerHTML));
   const fundo = m.elemento.evento("mousedown", { target: m.elemento });
   const dentro = m.elemento.evento("mousedown", { target: {} });
   ok("mousedown no fundo escuro: preventDefault (foco fica onde está); dentro do modal não", fundo.evitado && !dentro.evitado);
@@ -1221,6 +1221,24 @@ ok("tipo UBS/ESF/PSF existe nos dados", !!TIPO_UBS && TIPO_UBS.prefixos.join() =
   t.ir("/atendimento/" + OUTRO_ID);
   t.passar(3100);
   ok("confirmou numa UBS de Macaé: não pede de novo em outra ESF de Macaé", t.visiveis().length === 0 && t.botao.visivel);
+}
+
+/* Pedido de 02/12/2026: a cor segue o passo, em toda cidade. So "O que
+ * NAO fazer" e vermelho e pulsa; "O que a unidade oferece" e verde;
+ * contexto e orientacoes, azul-petroleo (sem o alerta). */
+{
+  const t = abrirPara();
+  const passos = lerPassos(t.overlays[t.overlays.length - 1]);
+  const tom = (h) => (/msam-tom-(\w+)/.exec(h) || [])[1];
+  const icone = (h) => (/class="msam-icone"[^>]*>([^<]*)</.exec(h) || [])[1];
+  ok("Pará de Minas: os 4 passos têm a cor do próprio tipo", passos.map(tom).join() === "contexto,naoPode,pode,orientacoes", passos.map(tom).join());
+  ok("ícone do cabeçalho: ℹ, ⚠, ✓, ℹ", passos.map(icone).join() === "ℹ,⚠,✓,ℹ", passos.map(icone).join());
+  ok("só o vermelho pulsa", /\.msam-tom-naoPode \.msam-icone \{ animation/.test(t.overlays[t.overlays.length - 1].opcoes.estilo));
+  const barb = carregar();
+  barb.ir("/atendimento/" + ID);
+  barb.rede(atendimentoDe("PREFEITURA MUNICIPAL DE BARBACENA"));
+  const tons = lerPassos(barb.visiveis()[0].o).map(tom);
+  ok("Barbacena (sem contexto) também: vermelho só no que não pode", tons.indexOf("naoPode") !== -1 && tons.indexOf("pode") !== -1 && tons.every((x) => ["naoPode", "pode", "orientacoes", "contexto"].indexOf(x) !== -1), tons.join());
 }
 
 console.log("\n" + (falhas ? falhas + " FALHA(S)" : "todos passaram"));
