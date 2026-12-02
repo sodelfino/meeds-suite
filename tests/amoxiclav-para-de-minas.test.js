@@ -62,6 +62,12 @@ ok("peso do registro mais recente", F.pesoDosSinaisVitais([{ peso: 17 }, { pesoK
 ok("peso implausível ignorado", F.pesoDosSinaisVitais([{ peso: 0 }, { peso: 999 }]) === "");
 ok("carimbo é opcional", F.validar(Object.assign({}, COMPLETO, { medico: "" }), HOJE).length === 0);
 
+/* --- unidade de origem a partir do "Vinculos" --- */
+ok("cidade sem espaço no hífen (Jam) não vira unidade", F.unidadeDasLinhas(["PARÁ DE MINAS-MG", "UBS NOSSA SENHORA DA PIEDADE"]) === "UBS NOSSA SENHORA DA PIEDADE");
+ok("cidade com espaços no hífen", F.unidadeDasLinhas(["MACAÉ - RJ", "ESF AROEIRA"]) === "ESF AROEIRA");
+ok("formato antigo 'PREFEITURA MUNICIPAL DE'", F.unidadeDasLinhas(["PREFEITURA MUNICIPAL DE PARÁ DE MINAS", "UBS WALTER MARTINS"]) === "UBS WALTER MARTINS");
+ok("só a cidade: sem unidade", F.unidadeDasLinhas(["PARÁ DE MINAS-MG"]) === "" && F.unidadeDasLinhas(null) === "");
+
 /* --- PDF --- */
 (async function () {
   const base = Buffer.from(ctx.MEEDS_AMOXICLAV_PDM_BASE_PDF_B64, "base64");
@@ -88,6 +94,8 @@ ok("carimbo é opcional", F.validar(Object.assign({}, COMPLETO, { medico: "" }),
     const fonte = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
     const longo = Object.assign({}, COMPLETO, { cultura: "palavra ".repeat(80) });
     ok("texto que não cabe é recusado na validação", F.validar(longo, HOJE, (t, s) => fonte.widthOfTextAtSize(t, s)).some((e) => e.campo === "cultura"));
+    const msg = F.validar(Object.assign({}, COMPLETO, { antibioticoAnterior: "AMOXICILINA ".repeat(30) }), HOJE, (t, s) => fonte.widthOfTextAtSize(t, s)).map((e) => e.mensagem).join();
+    ok("aviso de texto longo usa o nome que o médico vê", /Antibiótico utilizado anteriormente/.test(msg) && !/antibioticoAnterior/.test(msg), msg);
   } catch (e) {
     ok("geração não explode", false, e && e.message);
   }

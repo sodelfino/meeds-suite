@@ -78,6 +78,21 @@ async function main() {
     assert(!(await pagina.locator("#ac-unidade").isVisible()), "nada falta no resumo: edicao recolhida");
     assert.strictEqual(await pagina.evaluate(() => { const s = document.querySelector("#meeds-suite-dock-host").shadowRoot; return s.activeElement && s.activeElement.name; }), "ac-ind", "cursor na indicacao");
 
+    // reabrir: valor que veio sozinho acompanha a Ficha; o digitado fica
+    const ficha = pagina.locator("section input").nth(1);
+    const reabrir = async () => {
+      await pagina.locator("#ac-fechar").click(); // a REMUME continua aberta por baixo
+      await pagina.locator(".rm-formulario").first().click();
+      await pagina.locator("#ac-modal").waitFor({ state: "visible" });
+    };
+    await ficha.fill("81");
+    await reabrir();
+    assert.strictEqual(await pagina.locator("#ac-peso").inputValue(), "81", "peso automático segue a Ficha corrigida");
+    await pagina.locator("#ac-peso").fill("75");
+    await ficha.fill("60");
+    await reabrir();
+    assert.strictEqual(await pagina.locator("#ac-peso").inputValue(), "75", "peso digitado pelo médico não é sobrescrito");
+
     await pagina.locator("#ac-gerar").click();
     await pagina.locator("#ac-erro").waitFor({ state: "visible" });
     const erro = await pagina.locator("#ac-erro").innerText();
