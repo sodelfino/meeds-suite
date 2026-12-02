@@ -1,10 +1,8 @@
 /* ------------------------------------------------------------------
  * tests/remume-avisos-item.test.js — aviso por termo no nome do item
  * ------------------------------------------------------------------
- * Franco da Rocha: item com "ampola" no nome mostra o aviso de
- * encaminhar ao presencial se houver necessidade de administracao. A
- * regra mora em REMUMES._meta.avisosItens[cidade] e vale para todo item
- * cujo nome contenha o termo — incluindo "frasco-ampola".
+ * Regras por termo moram em REMUMES._meta.avisosItens[cidade] e valem
+ * para todo item cujo nome contenha o termo (ex.: "ampola" em Barbacena).
  * ------------------------------------------------------------------ */
 const fs = require("fs");
 const path = require("path");
@@ -33,29 +31,24 @@ vm.runInContext(fs.readFileSync(path.join(RAIZ, "modules/remume/index.js"), "utf
 const REMUMES = JSON.parse(fs.readFileSync(path.join(RAIZ, "modules/remume/remumes.json"), "utf8"));
 capturado._definirRemumesParaTeste(REMUMES);
 const A = capturado._avisosDoItem;
-const TEXTO = "Se houver necessidade de administração, encaminhe o paciente para o presencial.";
 
-ok("ampola em Franco da Rocha tem o aviso", A("Franco da Rocha", "Adenosina ampola 6 mg/2 ml").join() === TEXTO);
-ok("frasco-ampola tambem", A("Franco da Rocha", "Ceftriaxona IV frasco-ampola 1 g").join() === TEXTO);
-ok("ampolas (plural, lista simples) tambem", A("Franco da Rocha", "Haloperidol decanoato 70,62 mg, ampola").join() === TEXTO);
-ok("comprimido nao tem", A("Franco da Rocha", "Dipirona 500 mg, comprimidos").length === 0);
-ok("frasco simples (soro) nao tem", A("Franco da Rocha", "Água Destilada frasco 250 ml").length === 0);
-ok("outro municipio com ampola NAO tem (a regra e so de Franco)", A("Betim", "Dipirona ampola 500 mg/ml").length === 0);
-
-const itens = REMUMES["Franco da Rocha"];
-const comAmpola = itens.filter((i) => /ampola/i.test(i.nome));
-ok("todo item com ampola de Franco da Rocha recebe o aviso", comAmpola.every((i) => A("Franco da Rocha", i.nome).indexOf(TEXTO) !== -1), comAmpola.length + " itens");
-/* Nao "length === 0": a regra UNIVERSAL (insulina/anticoagulante) pode
- * acrescentar aviso a um item sem "ampola" no nome — o que nao pode
- * acontecer e ele ganhar o aviso DE AMPOLA (TEXTO), que e so de Franco. */
-ok("nenhum item sem ampola recebe o aviso DE AMPOLA (a regra é só do termo)",
-   itens.filter((i) => !/ampola/i.test(i.nome)).every((i) => A("Franco da Rocha", i.nome).indexOf(TEXTO) === -1));
+/* Franco da Rocha (02/12/2026): a faixa do topo ja diz que nenhuma
+ * medicacao e aplicada na UPA; o aviso de "ampola" repetia isso em 63
+ * itens e saiu. Nenhum item de Franco ganha aviso DE CIDADE — so as regras
+ * universais (insulina/anticoagulante). */
+const UNIVERSAIS = (REMUMES._meta.avisosItensUniversais || []).map((r) => r.aviso);
+ok("Franco da Rocha: sem regra própria por item", !(REMUMES._meta.avisosItens || {})["Franco da Rocha"]);
+ok("Franco da Rocha: ampola sem aviso (a faixa cobre)", A("Franco da Rocha", "Adenosina ampola 6 mg/2 ml").length === 0);
+ok("Franco da Rocha: nenhum item com aviso fora das regras universais",
+   REMUMES["Franco da Rocha"].every((i) => A("Franco da Rocha", i.nome).every((a) => UNIVERSAIS.indexOf(a) !== -1)));
+ok("Franco da Rocha: a faixa diz que nada é aplicado na UPA", /nenhuma medicação é aplicada/.test((REMUMES._meta.avisos || {})["Franco da Rocha"] || ""));
 
 /* Barbacena (pedido de 25/09/2026): a UPA aceita VO e IM, nao EV. Item
  * injetavel avisa que pela teleconsulta so vale IM; bolsa e sistema
  * fechado (soro) sao EV e vao ao presencial. */
-const IM = "Na UPA de Barbacena, pela teleconsulta só a aplicação IM. Se a via for EV, encaminhe o paciente ao presencial.";
-const EV = "Uso EV: na UPA de Barbacena, encaminhe o paciente ao presencial.";
+/* Textos curtos (02/12/2026): a faixa do topo ja explica VO/IM/EV. */
+const IM = "Pela teleconsulta: só IM.";
+const EV = "EV: encaminhe ao presencial.";
 const nomeDe = (i) => (typeof i === "string" ? i : i.nome);
 const barb = REMUMES["Barbacena"].map(nomeDe);
 ok("Barbacena: ampola recebe o aviso de IM", A("Barbacena", "Adrenalina 1 mg - 1 mL - ampola").join() === IM);
@@ -74,7 +67,6 @@ ok("Barbacena: todo item injetável/soro tem aviso", injetaveis.every((n) => A("
 ok("Barbacena: nenhum item VO/tópico recebe o aviso de via (IM/EV) da cidade",
    barb.filter((n) => injetaveis.indexOf(n) === -1).every((n) => A("Barbacena", n).indexOf(IM) === -1 && A("Barbacena", n).indexOf(EV) === -1));
 ok("Barbacena tem a faixa de aviso da UPA", /UPA Barbacena/.test((REMUMES._meta.avisos || {})["Barbacena"] || ""));
-ok("Franco da Rocha continua com a regra dele, sem mudança", A("Franco da Rocha", "Adenosina ampola 6 mg/2 ml").join() === TEXTO);
 
 /* Pedido de 30/09/2026: a farmácia municipal de Macaé e a de Congonhas
  * não dispensam medicamento quando a receita traz só "uso contínuo" —
@@ -97,10 +89,10 @@ ok("heparina: tem o aviso de prescrição ponte", PONTE.test(A("Betim", "Heparin
 ok("rivaroxabana: tem o aviso de prescrição ponte", PONTE.test(A("Betim", "Rivaroxabana 20mg - Comprimido").join()));
 ok("dipirona (controle): NÃO tem o aviso de prescrição ponte", A("Betim", "Dipirona 500 mg, comprimidos").every((a) => !PONTE.test(a)));
 {
-  const avisosInsulinaAmpola = A("Franco da Rocha", "Insulina Humana NPH ampola 100ui/ml");
-  ok("insulina+ampola em Franco da Rocha: os dois avisos convivem (não um substitui o outro)",
-     avisosInsulinaAmpola.length === 2 && avisosInsulinaAmpola.indexOf(TEXTO) !== -1 &&
-     avisosInsulinaAmpola.some((a) => PONTE.test(a)));
+  const avisosInsulinaInjetavel = A("Barbacena", "Insulina humana NPH - caneta injetável 100 UI/mL");
+  ok("insulina injetável em Barbacena: aviso da cidade e universal convivem (não um substitui o outro)",
+     avisosInsulinaInjetavel.length === 2 && avisosInsulinaInjetavel.indexOf("Pela teleconsulta: só IM.") !== -1 &&
+     avisosInsulinaInjetavel.some((a) => PONTE.test(a)));
 }
 
 {
