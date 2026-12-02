@@ -35,16 +35,25 @@
   const ESPERA_REDE_MS = 3000;
 
   /* Visual do modal de ciencia (prototipo de Pará de Minas, 13/11/2026).
-   * O fundo escuro e a centralizacao vem do .ms-overlay do nucleo. */
+   * O fundo escuro e a centralizacao vem do .ms-overlay do nucleo.
+   *
+   * A COR SEGUE O PASSO (pedido de 02/12/2026, todas as cidades): o
+   * vermelho era do modal inteiro, e "O que a unidade oferece" parecia
+   * um problema. Agora so "O que NAO fazer" e vermelho (e so ele pulsa);
+   * "O que a unidade oferece" e verde; contexto e orientacoes, azul-
+   * petroleo. --msam-cor pinta borda, cabecalho, botao e caixa de ciencia. */
   const CSS_MODAL = [
-    ".msam-modal { --msam-red: #D43F3F; --msam-red-dark: #A82E2E; --msam-red-bg: #FCE9E9; --msam-amber: #9A6417; --msam-amber-bg: #FDF3E3;",
+    ".msam-modal { --msam-cor: #0B7285; --msam-cor-apagada: #A5CDD3;",
     "  background: #fff; color: #3B4552; width: 100%; max-width: 720px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px);",
-    "  display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 3px solid var(--msam-red);",
+    "  display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 3px solid var(--msam-cor);",
     "  box-shadow: 0 24px 60px rgba(0,0,0,.35); font-size: 15px; line-height: 1.45; }",
     ".msam-modal:focus { outline: none; }",
-    ".msam-cabeca { background: var(--msam-red); color: #fff; padding: 18px 22px; display: flex; gap: 14px; align-items: center; flex: none; }",
+    ".msam-modal.msam-tom-naoPode { --msam-cor: #D43F3F; --msam-cor-apagada: #E3B7B7; }",
+    ".msam-modal.msam-tom-pode { --msam-cor: #2F8F5B; --msam-cor-apagada: #A9D5BB; }",
+    ".msam-cabeca { background: var(--msam-cor); color: #fff; padding: 18px 22px; display: flex; gap: 14px; align-items: center; flex: none; }",
     ".msam-icone { flex: none; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex;",
-    "  align-items: center; justify-content: center; font-size: 24px; animation: msam-pulsa 1.6s infinite; }",
+    "  align-items: center; justify-content: center; font-size: 24px; }",
+    ".msam-tom-naoPode .msam-icone { animation: msam-pulsa 1.6s infinite; }",
     "@keyframes msam-pulsa { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }",
     "@media (prefers-reduced-motion: reduce) { .msam-icone { animation: none; } }",
     ".msam-cabeca small { display: block; font-size: 11px; letter-spacing: 1.6px; font-weight: 700; opacity: .9; }",
@@ -53,19 +62,19 @@
     ".msam-corpo h3 { margin: 0 0 12px; font-size: 16px; }",
     ".msam-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
     ".msam-lista li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; border-radius: 10px; background: #FAFBFC; border: 1px solid #ECEFF1; }",
-    ".msam-lista li.msam-naoPode { background: var(--msam-red-bg); border-color: #F3C6C6; color: var(--msam-red-dark); font-weight: 600; }",
-    ".msam-lista li.msam-pode { background: var(--msam-amber-bg); border-color: #F1D7AE; }",
+    ".msam-lista li.msam-naoPode { background: #FCE9E9; border-color: #F3C6C6; color: #A82E2E; font-weight: 600; }",
+    ".msam-lista li.msam-pode { background: #E8F5EE; border-color: #BFE3CD; }",
     ".msam-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }",
-    ".msam-naoPode .msam-n { background: var(--msam-red); color: #fff; font-weight: 700; font-size: 13px; }",
+    ".msam-naoPode .msam-n { background: #D43F3F; color: #fff; font-weight: 700; font-size: 13px; }",
     ".msam-lista em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: #6B7683; margin-top: 4px; }",
-    ".msam-contexto { padding: 14px 16px; border-radius: 10px; background: var(--msam-amber-bg); border: 1px solid #F1D7AE; }",
+    ".msam-contexto { padding: 14px 16px; border-radius: 10px; background: #E6F4F5; border: 1px solid #B6DDE1; }",
     ".msam-rodape { border-top: 1px solid #ECEFF1; padding: 14px 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: none; }",
     ".msam-contador { font-size: 13px; color: #6B7683; margin-right: auto; }",
     ".msam-ack { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }",
-    ".msam-ack input { width: 22px; height: 22px; margin: 0; accent-color: var(--msam-red); }",
+    ".msam-ack input { width: 22px; height: 22px; margin: 0; accent-color: var(--msam-cor); }",
     ".msam-btn { border: 1px solid #ECEFF1; background: #fff; color: #3B4552; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; }",
-    ".msam-principal { background: var(--msam-red); border-color: var(--msam-red); color: #fff; }",
-    ".msam-principal:disabled { background: #E3B7B7; border-color: #E3B7B7; cursor: not-allowed; }",
+    ".msam-principal { background: var(--msam-cor); border-color: var(--msam-cor); color: #fff; }",
+    ".msam-principal:disabled { background: var(--msam-cor-apagada); border-color: var(--msam-cor-apagada); cursor: not-allowed; }",
     ".msam-btn:focus-visible, .msam-ack input:focus-visible { outline: 3px solid #2E7D7B; outline-offset: 2px; }",
   ].join("\n");
 
@@ -257,6 +266,7 @@
   }
 
   const ICONE_PASSO = { pode: "✅", orientacoes: "📌" };
+  const ICONE_CABECA = { naoPode: "⚠", pode: "✓" }; // contexto e orientacoes: ℹ
 
   function htmlDoPasso(p) {
     if (p.tipo === "contexto") {
@@ -290,9 +300,9 @@
     function render(inicio) {
       const ultimo = atual === total - 1;
       overlay.elemento.innerHTML =
-        "<div class=\"msam-modal\" tabindex=\"-1\" role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"msam-titulo\">" +
+        "<div class=\"msam-modal msam-tom-" + dados.passos[atual].tipo + "\" tabindex=\"-1\" role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"msam-titulo\">" +
           "<div class=\"msam-cabeca\">" +
-            "<div class=\"msam-icone\" aria-hidden=\"true\">⚠</div>" +
+            "<div class=\"msam-icone\" aria-hidden=\"true\">" + (ICONE_CABECA[dados.passos[atual].tipo] || "ℹ") + "</div>" +
             "<div><small>ATENÇÃO — LEITURA OBRIGATÓRIA</small>" +
             "<h2 id=\"msam-titulo\">" + escapeHtml(dados.titulo) + "</h2></div>" +
           "</div>" +
