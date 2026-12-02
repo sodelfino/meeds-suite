@@ -623,6 +623,8 @@ function moverFocoResultado(delta) {
     ".rm-aviso-receituario { flex-basis:100%; font-size:11.5px; line-height:1.4; color:#7a5d00; background:#fff8e1; border:1px solid #f2e0a0; border-radius:6px; padding:5px 8px; }",
     ".rm-copiar { background:none; border:1px solid #d8e6e3; border-radius:7px; cursor:pointer; font-size:13px; padding:4px 8px; flex-shrink:0; }",
     ".rm-copiar:hover { background:#e3f5f3; }",
+    ".rm-formulario { flex-basis:100%; text-align:left; font-size:12px; font-weight:700; color:#0b5a66; background:#e6f4f5; border:1px solid #b6dde1; border-radius:7px; padding:6px 10px; cursor:pointer; }",
+    ".rm-formulario:hover { background:#d2ecee; }",
     ".rm-vazio { color:#8a97a4; font-style:italic; padding:14px 4px; }",
   ].join("\n");
 
@@ -782,7 +784,7 @@ function moverFocoResultado(delta) {
    *     juntos — um item pode acumular aviso de cidade E universal (ex.:
    *     insulina em ampola, em Franco da Rocha: "so IM" + "nao
    *     interrompa"). */
-  function avisosDoItem(cidade, nome) {
+  function regrasDoItem(cidade, nome) {
     const porCidade = REMUMES._meta && REMUMES._meta.avisosItens && REMUMES._meta.avisosItens[cidade];
     const universais = REMUMES._meta && REMUMES._meta.avisosItensUniversais;
     const regras = (Array.isArray(porCidade) ? porCidade : []).concat(Array.isArray(universais) ? universais : []);
@@ -795,11 +797,33 @@ function moverFocoResultado(delta) {
        * aviso de "so IM" de Barbacena nao se aplica a ele. */
       .filter(function (r) {
         return !(r.exceto || []).some(function (x) { return n.indexOf(normalizarTexto(x)) !== -1; });
-      })
+      });
+  }
+
+  function avisosDoItem(cidade, nome) {
+    return regrasDoItem(cidade, nome)
       .map(function (r) { return r.aviso; })
       /* "solução injetável ampola" casa dois termos com o MESMO aviso:
        * mostra uma vez so. */
       .filter(function (aviso, i, todos) { return todos.indexOf(aviso) === i; });
+  }
+
+  /* Formulario do municipio que acompanha a receita (pedido de
+   * 02/12/2026, Pará de Minas: Amoxicilina + Clavulanato em suspensao).
+   * A regra de aviso traz "formulario": <id>; o item ganha o botao que
+   * pede ao barramento para abrir esse formulario — quem atende e o
+   * proprio gerador, mesmo com o botao dele desligado no dock. */
+  function formulariosDoItem(cidade, nome) {
+    return regrasDoItem(cidade, nome)
+      .map(function (r) { return r.formulario; })
+      .filter(function (f, i, todos) { return f && todos.indexOf(f) === i; });
+  }
+
+  function abrirFormulario(id) {
+    const atenderam = d && typeof d.publicarEvento === "function" ? d.publicarEvento("formulario:abrir", { id: id }) : 0;
+    if (!atenderam && d) {
+      d.core.toast("Não abri o formulário: esta versão do Assistente não tem esse gerador. Atualize o Assistente e recarregue o Meeds.", 6000);
+    }
   }
 
   function renderizarResultados() {
@@ -907,6 +931,15 @@ function moverFocoResultado(delta) {
         avisoItem.className = "rm-aviso-receituario";
         avisoItem.textContent = "\u26A0\uFE0F Atenção: " + texto;
         li.appendChild(avisoItem);
+      });
+
+      formulariosDoItem(cidade, par.nome).forEach(function (id) {
+        const botaoForm = document.createElement("button");
+        botaoForm.type = "button";
+        botaoForm.className = "rm-formulario";
+        botaoForm.textContent = "\u{1F4DD} Abrir formulário do município";
+        botaoForm.addEventListener("click", function () { abrirFormulario(id); });
+        li.appendChild(botaoForm);
       });
 
       const botaoCopiar = document.createElement("button");
@@ -1072,6 +1105,7 @@ function moverFocoResultado(delta) {
     // receituario}. Ver tests/remume-receituario.test.js.
     _normalizarItemRemume: function (item) { return normalizarItemRemume(item); },
     _avisosDoItem: function (cidade, nome) { return avisosDoItem(cidade, nome); },
+    _formulariosDoItem: function (cidade, nome) { return formulariosDoItem(cidade, nome); },
     _destacarTrecho: function (texto, termo) { return destacarTrecho(texto, termo); },
     _validarFormatoRemumes: function (dados) { return validarFormatoRemumes(dados); },
     _detectarMunicipioDoAtendimento: function (json) { return detectarMunicipioDoAtendimento(json); },

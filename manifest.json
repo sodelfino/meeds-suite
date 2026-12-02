@@ -1,6 +1,6 @@
 {
   "nome": "Assistente Meeds",
-  "versao": "2.79.0",
+  "versao": "2.80.0",
   "descricao": "Assistente Meeds — Por: Marcelo. Uma instalação única com todas as funções; cada uma liga e desliga no painel da engrenagem.",
   "repositorio": "https://github.com/sodelfino/meeds-suite",
   "baseRaw": "https://raw.githubusercontent.com/sodelfino/meeds-suite/main",
@@ -154,6 +154,30 @@
       "motivoPadraoDesligado": "Entra desligado na primeira instalacao: e util so para quem atende Minas Gerais. O medico liga na engrenagem quando precisar."
     },
     {
+      "id": "amoxiclav-para-de-minas",
+      "nome": "Amoxi + Clav — Pará de Minas",
+      "resumo": "Formulário da suspensão, com o paciente.",
+      "descricao": "Preenche o Formulário para Solicitação de Amoxicilina 50 mg/mL + Clavulanato de Potássio 12,5 mg/mL (frasco 75 mL) da SMS de Pará de Minas, com o paciente da tela. Sem ele a farmácia não dispensa a suspensão. Também abre pelo botão no item da REMUME, mesmo com esta função desligada.",
+      "versao": "1.0.0",
+      "arquivo": "modules/amoxiclav-para-de-minas/index.js",
+      "prioridadeBotao": 37,
+      "requer": [
+        "pdf-lib"
+      ],
+      "assets": [
+        "modules/amoxiclav-para-de-minas/assets/base-pdf.js",
+        "modules/amoxiclav-para-de-minas/ficha.js"
+      ],
+      "apresentacao": {
+        "formaBotao": "rotulo",
+        "icone": "laudo",
+        "rotuloBotao": "Amoxi + Clav — PdM",
+        "cabecalho": "Amoxicilina + Clavulanato — Pará de Minas"
+      },
+      "padraoHabilitado": false,
+      "motivoPadraoDesligado": "Entra desligado: so serve a quem atende Para de Minas. O formulario abre tambem pelo item da REMUME, com a funcao desligada."
+    },
+    {
       "id": "notificacao",
       "nome": "Ficha de notificação",
       "resumo": "SINAN/e-SUS: dengue, LTA, AIDS, violência e COVID-19.",
@@ -208,7 +232,7 @@
       "nome": "Consulta REMUME",
       "resumo": "Remédios do município. Entende nome comercial.",
       "descricao": "Consulta a lista de medicamentos do município do atendimento. Aceita erro de digitação e nome comercial — “buscopan” encontra escopolamina.",
-      "versao": "2.6.18",
+      "versao": "2.6.19",
       "arquivo": "modules/remume/index.js",
       "origem": "sodelfino/meeds-remume-assistant",
       "prioridadeBotao": 50,

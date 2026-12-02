@@ -149,7 +149,8 @@
           },
           {
             "termo": "Amoxicilina 50 mg/mL + Clavulanato 12,5 mg/mL - Pó para suspensão oral",
-            "aviso": "Antimicrobiano (RDC 471/2021). Só é dispensado com o formulário específico do município (Anexo II), preenchido pelo médico e entregue ao paciente junto com a receita — a receita sozinha não basta."
+            "aviso": "Antimicrobiano (RDC 471/2021). Só é dispensado com o FORMULÁRIO PARA SOLICITAÇÃO DE AMOXICILINA + CLAVULANATO do município (Anexo II), preenchido por completo pelo médico e entregue ao paciente junto com a receita (duas vias em receituário branco) — a receita sozinha não basta. O comprimido segue o fluxo normal.",
+            "formulario": "amoxiclav-para-de-minas"
           },
           {
             "termo": "Azitromicina 40 mg/mL - Suspensão oral",

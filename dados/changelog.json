@@ -1,6 +1,7 @@
 {
   "_leia_me": "Historico de versoes. E a UNICA fonte: alimenta tanto a notificacao que aparece depois de uma atualizacao quanto o historico dentro do painel da engrenagem. ANTES DE PUBLICAR UMA VERSAO NOVA, acrescente o bloco dela no TOPO da lista 'versoes' e rode 'npm run build'. Escreva para o medico, nao para o programador: o que mudou na tela e no dia a dia dele. Tres categorias, todas opcionais: novidades (coisa nova), melhorias (o que ja existia ficou melhor), correcoes (o que estava errado e foi arrumado). Ver docs/MANUAL-ADMIN.md.",
   "versoes": [
+    {"versao": "2.80.0", "data": "2026-12-02", "novidades": ["Pará de Minas: formulário de Amoxicilina + Clavulanato em suspensão (frasco 75 mL), em 2 vias, sem o qual a farmácia não dispensa. Paciente, nascimento, unidade, data, carimbo do médico (nome e CRM) e o peso da triagem já vêm preenchidos; você só marca a indicação e a alergia e aperta Enter. Abre pelo botão “Abrir formulário do município” no item da REMUME, mesmo com a função desligada. O comprimido continua sem formulário."]},
     {
       "versao": "2.79.0",
       "data": "2026-11-25",

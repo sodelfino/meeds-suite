@@ -139,5 +139,17 @@ ok("dipirona (controle): NÃO tem o aviso de prescrição ponte", A("Betim", "Di
   ok("outro município não recebe a orientação de Macaé", A("Betim", "Dipirona sódica 500mg comprimido").every((a) => textos.indexOf(a) === -1));
 }
 
+/* Pedido de 02/12/2026: em Pará de Minas, a suspensão de Amoxicilina +
+ * Clavulanato ganha o botão do formulário do município; o comprimido não. */
+{
+  const FM = capturado._formulariosDoItem;
+  const SUSP = "Amoxicilina 50 mg/mL + Clavulanato 12,5 mg/mL - Pó para suspensão oral";
+  ok("Pará de Minas: suspensão abre o formulário amoxiclav", FM("Pará de Minas", SUSP).join() === "amoxiclav-para-de-minas");
+  ok("Pará de Minas: comprimido NÃO tem formulário", FM("Pará de Minas", "Amoxicilina 500mg + Clavulanato 125 mg - Comprimido").length === 0);
+  ok("Pará de Minas: amoxicilina simples NÃO tem formulário", FM("Pará de Minas", "Amoxicilina 50 mg/ml - Suspensão").length === 0);
+  ok("outro município com a mesma suspensão NÃO tem formulário", FM("Betim", "Amoxicilina + Clavulanato de Potássio 50mg/ml + 12,5mg/ml - Pó para suspensão oral").length === 0);
+  ok("o item da suspensão existe na REMUME de Pará de Minas", REMUMES["Pará de Minas"].some((i) => i.nome === SUSP));
+}
+
 console.log(falhas ? `\n${falhas} FALHA(S)` : "\ntodos passaram");
 process.exit(falhas ? 1 : 0);
