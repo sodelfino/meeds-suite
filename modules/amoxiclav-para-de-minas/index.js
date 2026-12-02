@@ -184,12 +184,36 @@
   /* ----------------------------------------------------------------
    * Leitura: tela + rede
    * ---------------------------------------------------------------- */
+  /* A cidade vem como "PARÁ DE MINAS-MG" (Jam de 02/12/2026, sem espaco
+   * no hifen), "MACAÉ - RJ" ou "PREFEITURA MUNICIPAL DE ..."; a unidade e
+   * a outra linha. */
   function unidadeDoVinculo() {
     const Dom = raiz.MeedsSuiteDom;
     const linhas = (Dom && Dom.lerLinhasPorRotulo(["Vínculos", "Vínculo"])) || [];
     for (let i = 0; i < linhas.length; i++) {
       const t = String(linhas[i] || "").trim();
-      if (t && !/\s-\s[A-Za-z]{2}$/.test(t) && !/^prefeitura\s/i.test(t)) return t;
+      if (t && !/\s*[-–]\s*[A-Za-z]{2}$/.test(t) && !/^prefeitura\s/i.test(t)) return t;
+    }
+    return "";
+  }
+
+  /* Peso digitado na Ficha de Atendimento do Meeds (Sinais Vitais →
+   * "Peso (kg)"). Ali ele so vai para a API quando o medico clica em
+   * Registrar, entao le o proprio campo da tela — o valor, nunca o
+   * placeholder. */
+  function pesoDaTela() {
+    const doc = raiz.document;
+    if (!doc) return "";
+    // <label> ou texto solto acima do campo (folha sem filhos)
+    const rotulos = doc.querySelectorAll("label, span, p, div, legend");
+    for (let i = 0; i < rotulos.length; i++) {
+      if (rotulos[i].tagName !== "LABEL" && rotulos[i].childElementCount) continue;
+      if (!/^peso\b/i.test(String(rotulos[i].textContent || "").trim())) continue;
+      const r = rotulos[i];
+      let campo = r.htmlFor ? doc.getElementById(r.htmlFor) : r.querySelector("input");
+      for (let alvo = r.parentElement, n = 0; !campo && alvo && n < 3; alvo = alvo.parentElement, n++) campo = alvo.querySelector("input");
+      const v = campo ? String(campo.value || "").trim().replace(".", ",") : "";
+      if (v && Number(v.replace(",", ".")) > 0) return v;
     }
     return "";
   }
@@ -214,7 +238,7 @@
     preencher("ac-nasc", p.nascimentoISO, sobrescrever);
     preencher("ac-unidade", unidadeDoVinculo(), sobrescrever);
     preencher("ac-medico", rede.carimbo || carimboDoCadastro(), sobrescrever);
-    preencher("ac-peso", rede.peso, sobrescrever);
+    preencher("ac-peso", pesoDaTela() || rede.peso, sobrescrever);
     if (!valor("ac-data")) definir("ac-data", hojeIso());
     atualizarCondicionais();
     atualizarResumo();

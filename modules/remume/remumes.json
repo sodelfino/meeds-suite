@@ -125,29 +125,9 @@
           "aviso": "Controle especial (Portaria 344/98)."
         },
         {
-          "termo": "Amoxicilina 50 mg/ml - Suspensão",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Amoxicilina 500 mg - Cápsula",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Amoxicilina 500mg + Clavulanato 125 mg - Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
           "termo": "Amoxicilina 50 mg/mL + Clavulanato 12,5 mg/mL - Pó para suspensão oral",
-          "aviso": "Antimicrobiano (RDC 471/2021). Só é dispensado com o FORMULÁRIO PARA SOLICITAÇÃO DE AMOXICILINA + CLAVULANATO do município (Anexo II), preenchido por completo pelo médico e entregue ao paciente junto com a receita (duas vias em receituário branco) — a receita sozinha não basta. O comprimido segue o fluxo normal.",
+          "aviso": "Só é dispensado com o formulário do município (Anexo II), entregue junto com a receita.",
           "formulario": "amoxiclav-para-de-minas"
-        },
-        {
-          "termo": "Azitromicina 40 mg/mL - Suspensão oral",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Azitromicina 500 mg - Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
         },
         {
           "termo": "Biperideno 2 mg - Comprimido",
@@ -164,18 +144,6 @@
         {
           "termo": "Carbonato de Lítio 300 mg - Comprimido",
           "aviso": "Controle especial (Portaria 344/98)."
-        },
-        {
-          "termo": "Cefalexina 50 mg/mL - Suspensão oral",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Cefalexina 500 mg - Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Ciprofloxacino 500 mg - Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
         },
         {
           "termo": "Clomipramina 25 mg - Comprimido",
@@ -196,10 +164,6 @@
         {
           "termo": "Clorpromazina 40 mg/mL - Solução",
           "aviso": "Controle especial (Portaria 344/98)."
-        },
-        {
-          "termo": "Colagenase 0,6 U/g + Cloranfenicol 0,01 g/g - Pomada dermatológica",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
         },
         {
           "termo": "Dexametasona 1 mg/g (0,1%) - Creme dermatológico",
@@ -302,18 +266,6 @@
           "aviso": "Uso imediato."
         },
         {
-          "termo": "Metronidazol 100 mg/g - Gel Vaginal",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Metronidazol 250 mg- Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Metronidazol 400 mg – Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
           "termo": "Miconazol 20 mg/g (2%) - Creme Dermatológico",
           "aviso": "Uso imediato."
         },
@@ -324,10 +276,6 @@
         {
           "termo": "Neomicina 5mg/g + Bacitracina 250 UI/g - Pomada dermatológica",
           "aviso": "Uso imediato."
-        },
-        {
-          "termo": "Nitrofurantoína 100 mg - Cápsula",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
         },
         {
           "termo": "Nortriptilina 25 mg - Comprimido",
@@ -376,18 +324,6 @@
         {
           "termo": "Sertralina 50mg",
           "aviso": "Disponível para gestantes, conforme prescrição médica. Escreva na receita: “Uso durante a gestação”."
-        },
-        {
-          "termo": "Sulfadiazina de prata 10 mg/g - Creme dermatológico",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Sulfametoxazol 40 mg/mL + Trimetoprima 8 mg/mL - Suspensão oral",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
-        },
-        {
-          "termo": "Sulfametoxazol 400 mg + Trimetoprima 80 mg - Comprimido",
-          "aviso": "Antimicrobiano (RDC 471/2021)."
         },
         {
           "termo": "Valproato de Sódio 250 mg - Cápsula",

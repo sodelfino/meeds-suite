@@ -42,7 +42,11 @@ for (const arquivo of ["core/dom-reader.js", "core/busca.js", "modules/remume/in
 modulo._definirRemumesParaTeste(remumes);
 for (const original of fonte.itens) {
   const avisos = modulo._avisosDoItem(cidade, original.nome).map(compactar);
-  if (original.observacao) {
+  /* Pedido de 02/12/2026: "ANTIMICROBIANO (RDC 471/2021)" sozinho nao vira
+   * aviso por item — a validade dos antimicrobianos (10 dias) ja esta na
+   * faixa do topo, e repetir em cada antibiotico tirava a atencao do que
+   * importa. Qualquer outra observacao continua obrigatoria. */
+  if (original.observacao && original.observacao !== "ANTIMICROBIANO (RDC 471/2021)") {
     assert(avisos.length > 0, "Observação ausente na linha " + original.linha);
     if (original.observacao.startsWith("Fornecido")) {
       assert(avisos.includes(compactar(original.observacao)), "Restrição clínica ausente na linha " + original.linha);

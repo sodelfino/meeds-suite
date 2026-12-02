@@ -42,35 +42,47 @@ async function main() {
     // o que o Meeds chama ao abrir o atendimento
     await pagina.evaluate((id) => Promise.all([fetch("/bff/api/v1/atendimento/" + id), fetch("/bff/api/v1/sinais-vitais/atendimento/" + id)]).then((r) => Promise.all(r.map((x) => x.text()))), ID);
 
+    // como no Jam de 02/12/2026: vinculo "PARÁ DE MINAS-MG" + UBS, e o peso
+    // digitado na Ficha (Sinais Vitais), ainda sem "Registrar" — a API diz 72
+    await pagina.evaluate(() => {
+      document.getElementById("cartao").insertAdjacentHTML("beforeend",
+        '<div><div class="rot">Vínculos</div><div class="val"><div>PARÁ DE MINAS-MG</div><div>UBS NOSSA SENHORA DA PIEDADE</div></div></div>');
+      document.body.insertAdjacentHTML("beforeend",
+        '<section><div><label>Altura (m)</label><input placeholder="1,8"></div><div><label>Peso (kg)</label><input value="90"></div></section>');
+    });
+
     assert.strictEqual(await pagina.locator(".ms-btn").filter({ hasText: "Amoxi" }).count(), 0, "a funcao entra desligada: sem botao no dock");
 
     await pagina.locator(".ms-btn").filter({ hasText: "REMUME" }).click();
     const pular = pagina.getByRole("button", { name: "Pular tutorial", exact: true });
     if (await pular.count()) await pular.click();
     await pagina.locator("#rm-select").selectOption("Pará de Minas");
-    await pagina.locator("#rm-search").fill("clavulanato");
+    await pagina.locator("#rm-search").fill("amoxicilina");
+    await pagina.locator("#rm-count", { hasText: /^\d+ de \d+ medicamento/ }).waitFor(); // filtro aplicado
     const botoes = pagina.locator(".rm-formulario");
     await botoes.first().waitFor();
-    assert.strictEqual(await botoes.count(), 1, "so a suspensao tem o botao (o comprimido nao)");
+    assert.strictEqual(await botoes.count(), 1, "so a suspensao com clavulanato tem o botao");
+    const lista = await pagina.locator("#rm-results").innerText();
+    assert(!/RDC/.test(lista), "sem o 'Antimicrobiano (RDC 471/2021)' repetido nos itens");
+    assert(/Só é dispensado com o formulário do município \(Anexo II\), entregue junto com a receita\./.test(lista), "aviso curto da suspensao");
+    if (process.env.AMOXICLAV_SAIDA) await pagina.screenshot({ path: path.join(process.env.AMOXICLAV_SAIDA, "amoxiclav-remume.png") });
     await botoes.first().click();
 
     await pagina.locator("#ac-modal").waitFor({ state: "visible" });
     if (process.env.AMOXICLAV_SAIDA) await pagina.screenshot({ path: path.join(process.env.AMOXICLAV_SAIDA, "amoxiclav-abertura.png") });
-    assert.strictEqual(await pagina.evaluate(() => { const s = document.querySelector("#meeds-suite-dock-host").shadowRoot; return s.activeElement && s.activeElement.id; }), "ac-unidade", "cursor no primeiro pendente");
     assert.strictEqual(await pagina.locator("#ac-nome").inputValue(), "JOSE CARLOS DA SILVA");
     assert.strictEqual(await pagina.locator("#ac-nasc").inputValue(), "1978-03-14");
+    assert.strictEqual(await pagina.locator("#ac-unidade").inputValue(), "UBS NOSSA SENHORA DA PIEDADE", "a UBS, nao a cidade 'PARÁ DE MINAS-MG'");
     assert.strictEqual(await pagina.locator("#ac-medico").inputValue(), "GUILHERME HENRIQUE OLIVEIRA BORGES — CRM 30341/GO", "carimbo do /atendimento");
-    assert.strictEqual(await pagina.locator("#ac-peso").inputValue(), "72", "peso do registro mais recente dos sinais vitais");
-    // o smoke nao tem "Vinculos": sem unidade, a edicao do resumo abre sozinha
-    assert(await pagina.locator("#ac-unidade").isVisible(), "falta unidade: campos do resumo abertos");
-    assert(/falta/.test(await pagina.locator("#ac-resumo").innerText()));
+    assert.strictEqual(await pagina.locator("#ac-peso").inputValue(), "90", "peso digitado na Ficha vence o da API");
+    assert(!(await pagina.locator("#ac-unidade").isVisible()), "nada falta no resumo: edicao recolhida");
+    assert.strictEqual(await pagina.evaluate(() => { const s = document.querySelector("#meeds-suite-dock-host").shadowRoot; return s.activeElement && s.activeElement.name; }), "ac-ind", "cursor na indicacao");
 
     await pagina.locator("#ac-gerar").click();
     await pagina.locator("#ac-erro").waitFor({ state: "visible" });
     const erro = await pagina.locator("#ac-erro").innerText();
-    assert(/unidade/i.test(erro) && /indicação/i.test(erro) && /alergia/i.test(erro), erro);
+    assert(/indicação/i.test(erro) && /alergia/i.test(erro) && !/unidade|peso/i.test(erro), erro);
 
-    await pagina.locator("#ac-unidade").fill("UBS WALTER MARTINS");
     await pagina.locator(".ac-op", { hasText: "Sinusite bacteriana" }).click();
     await pagina.locator(".ac-op", { hasText: "Não" }).click();
     assert(!(await pagina.locator("#ac-erro").isVisible()), "erro antigo some ao corrigir");
@@ -82,7 +94,7 @@ async function main() {
     assert.strictEqual((await PDFLib.PDFDocument.load(fs.readFileSync(arquivo))).getPageCount(), 2, "duas vias");
     if (process.env.AMOXICLAV_SAIDA) await download.saveAs(path.join(process.env.AMOXICLAV_SAIDA, "amoxiclav-navegador.pdf"));
     await pagina.locator("#ac-sucesso").waitFor({ state: "visible" });
-    console.log("ok: REMUME abre o formulario com a funcao desligada; carimbo e peso automaticos; Enter gera as 2 vias");
+    console.log("ok: REMUME abre o formulario com a funcao desligada; unidade, carimbo e peso automaticos; Enter gera as 2 vias");
   } finally {
     if (navegador) await navegador.close();
     servidor.close();

@@ -35,7 +35,7 @@ com as linhas de origem, os textos e o SHA-256 do Excel recebido.
 Os avisos exibidos ao prescritor usam `_meta.avisosItens`, com o nome completo
 como termo: público atendido, protocolo, controle especial, condições de uso
 contínuo e exigências de CID, exames, notificação e formulários. Os programas
-estratégicos mantêm suas orientações separadas. O aviso geral (`_meta.avisos`)
+estratégicos mantêm suas orientações separadas. A observação "ANTIMICROBIANO (RDC 471/2021)" sozinha não vira aviso por item (02/12/2026): a validade de 10 dias já está no aviso geral; a amoxicilina + clavulanato em suspensão mostra só a exigência do formulário (Anexo II) e o botão que o abre. O aviso geral (`_meta.avisos`)
 resume apenas a validade das receitas. Dados administrativos de dispensação,
 documentos pessoais, transporte e explicações do CEAF permanecem na fonte de
 conferência; não ocupam a consulta do médico. As regras são exclusivas de
