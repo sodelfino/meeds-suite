@@ -50,12 +50,6 @@
         }
       ],
       "avisosItens": {
-        "Franco da Rocha": [
-          {
-            "termo": "ampola",
-            "aviso": "Se houver necessidade de administração, encaminhe o paciente para o presencial."
-          }
-        ],
         "Piracema": [
           {
             "termo": "glicosímetro",
@@ -79,7 +73,7 @@
         "Barbacena": [
           {
             "termo": "ampola",
-            "aviso": "Na UPA de Barbacena, pela teleconsulta só a aplicação IM. Se a via for EV, encaminhe o paciente ao presencial.",
+            "aviso": "Pela teleconsulta: só IM.",
             "exceto": [
               "bolsa",
               "sistema fechado"
@@ -87,7 +81,7 @@
           },
           {
             "termo": "injetável",
-            "aviso": "Na UPA de Barbacena, pela teleconsulta só a aplicação IM. Se a via for EV, encaminhe o paciente ao presencial.",
+            "aviso": "Pela teleconsulta: só IM.",
             "exceto": [
               "bolsa",
               "sistema fechado"
@@ -95,7 +89,7 @@
           },
           {
             "termo": "injetavel",
-            "aviso": "Na UPA de Barbacena, pela teleconsulta só a aplicação IM. Se a via for EV, encaminhe o paciente ao presencial.",
+            "aviso": "Pela teleconsulta: só IM.",
             "exceto": [
               "bolsa",
               "sistema fechado"
@@ -103,7 +97,7 @@
           },
           {
             "termo": "fr-amp",
-            "aviso": "Na UPA de Barbacena, pela teleconsulta só a aplicação IM. Se a via for EV, encaminhe o paciente ao presencial.",
+            "aviso": "Pela teleconsulta: só IM.",
             "exceto": [
               "bolsa",
               "sistema fechado"
@@ -111,11 +105,11 @@
           },
           {
             "termo": "bolsa",
-            "aviso": "Uso EV: na UPA de Barbacena, encaminhe o paciente ao presencial."
+            "aviso": "EV: encaminhe ao presencial."
           },
           {
             "termo": "sistema fechado",
-            "aviso": "Uso EV: na UPA de Barbacena, encaminhe o paciente ao presencial."
+            "aviso": "EV: encaminhe ao presencial."
           }
         ],
         "Pará de Minas": [

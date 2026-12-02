@@ -166,18 +166,14 @@ function separarLocalAcesso(texto) {
     amarela: {
       icone: "🟡",
       rotulo: "Receita Amarela",
-      aviso:
-        "Prescreva separadamente dos demais itens — exige Notificação de Receita A (amarela), " +
-        "ainda sem aprovação para prescrição digital. Necessita transcrição por médico presencial " +
-        "em receituário físico; se for junto com outros medicamentos, pode prejudicar o paciente.",
+      // uma linha (02/12/2026): o selo ja diz a cor; o porque esta no comentario acima
+      aviso: "Prescreva separado: Notificação de Receita A (amarela), transcrita em papel por médico presencial.",
     },
     azul: {
       icone: "🔵",
       rotulo: "Receita Azul",
-      aviso:
-        "Prescreva separadamente dos demais itens — exige Notificação de Receita B (azul), " +
-        "ainda sem aprovação para prescrição digital. Necessita transcrição por médico presencial " +
-        "em receituário físico; se for junto com outros medicamentos, pode prejudicar o paciente.",
+      // uma linha (02/12/2026): o selo ja diz a cor; o porque esta no comentario acima
+      aviso: "Prescreva separado: Notificação de Receita B (azul), transcrita em papel por médico presencial.",
     },
   };
 
@@ -952,7 +948,8 @@ function moverFocoResultado(delta) {
       botaoCopiar.addEventListener("click", function () {
         copiarParaAreaDeTransferencia(par.nome, botaoCopiar);
       });
-      li.appendChild(botaoCopiar);
+      // logo depois da linha do nome: depois dos avisos (largura toda) ele caia numa linha so dele
+      li.insertBefore(botaoCopiar, principal.nextSibling);
 
       itensRenderizados.push({ li: li, botaoCopiar: botaoCopiar });
       fragment.appendChild(li);
