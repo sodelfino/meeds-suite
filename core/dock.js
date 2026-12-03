@@ -58,7 +58,7 @@
 
   const ESTILOS = [
     ":host { all: initial; }",
-    ":host { --ms-tinta: #0b7285; --ms-tinta-escura: #095c6b; --ms-tinta-fundo: #e6f4f5; --ms-texto: #1f2a37; --ms-texto-2: #5b6573; --ms-texto-3: #5f6a77; --ms-linha: #e3e7ec; --ms-fundo-2: #f1f3f5; --ms-fundo-3: #e9ecef; --ms-carimbo: #a12626; --ms-carimbo-fundo: #fde8e8; --ms-ambar: #8a5200; --ms-ambar-fundo: #fff4e2; --ms-foco: #0b7285; --ms-r-s: 6px; --ms-r-m: 10px; --ms-r-l: 14px; --ms-r-xl: 20px; --ms-ease: cubic-bezier(.23,1,.32,1); }",
+    ":host { --ms-tinta: #0b7285; --ms-tinta-escura: #095c6b; --ms-tinta-fundo: #e6f4f5; --ms-texto: #1f2a37; --ms-texto-2: #5b6573; --ms-texto-3: #5f6a77; --ms-linha: #e3e7ec; --ms-linha-tinta: #b6dde1; --ms-fundo-2: #f1f3f5; --ms-fundo-3: #e9ecef; --ms-carimbo: #a12626; --ms-carimbo-fundo: #fde8e8; --ms-ambar: #8a5200; --ms-ambar-fundo: #fff4e2; --ms-foco: #0b7285; --ms-r-s: 6px; --ms-r-m: 10px; --ms-r-l: 14px; --ms-r-xl: 20px; --ms-ease: cubic-bezier(.23,1,.32,1); }",
     "* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }",
 
     /* --- a lateral (2.74.0) ------------------------------------------
@@ -317,8 +317,8 @@
     ".ms-aviso-acoes { display: flex; gap: 8px; padding: 0 14px 12px; }",
     ".ms-aviso-btn { background: var(--ms-tinta); color: #fff; border: none; border-radius: 6px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .12s ease; }",
     ".ms-aviso-btn:hover { background: var(--ms-tinta-escura); }",
-    ".ms-aviso-btn-sec { background: #fff; color: var(--ms-tinta-escura); border: 1.3px solid var(--ms-linha); }",
-    ".ms-aviso-btn-sec:hover { background: #eef4fb; }",
+    ".ms-aviso-btn-sec { background: #fff; color: var(--ms-tinta-escura); border: 1.3px solid var(--ms-linha-tinta); }",
+    ".ms-aviso-btn-sec:hover { background: var(--ms-tinta-fundo); }",
 
     /* contador no canto do botao do dock */
     ".ms-btn { position: relative; }",

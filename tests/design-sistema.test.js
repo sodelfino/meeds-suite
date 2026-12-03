@@ -21,7 +21,7 @@ function ok(nome, cond, obs) {
 const TOKENS = {
   "--ms-tinta": "#0b7285", "--ms-tinta-escura": "#095c6b", "--ms-tinta-fundo": "#e6f4f5",
   "--ms-texto": "#1f2a37", "--ms-texto-2": "#5b6573", "--ms-texto-3": "#5f6a77",
-  "--ms-linha": "#e3e7ec", "--ms-fundo-2": "#f1f3f5", "--ms-fundo-3": "#e9ecef",
+  "--ms-linha": "#e3e7ec", "--ms-linha-tinta": "#b6dde1", "--ms-fundo-2": "#f1f3f5", "--ms-fundo-3": "#e9ecef",
   "--ms-carimbo": "#a12626", "--ms-carimbo-fundo": "#fde8e8",
   "--ms-ambar": "#8a5200", "--ms-ambar-fundo": "#fff4e2", "--ms-foco": "#0b7285",
   "--ms-r-s": "6px", "--ms-r-m": "10px", "--ms-r-l": "14px", "--ms-r-xl": "20px",
@@ -114,7 +114,7 @@ for (const { arquivo, css } of lerCss())
     ok(arquivo + " raio " + m[1], RAIOS.includes(Number(m[1])));
 
 /* ---------- Task 5: catraca de cores distintas ---------- */
-const LIMITE_HEX = 172; // so pode descer
+const LIMITE_HEX = 171; // so pode descer
 const hex = new Set();
 for (const { css } of lerCss()) for (const m of css.matchAll(/#[0-9a-f]{3,6}\b/gi)) hex.add(m[0].toLowerCase());
 ok("hex distintos <= " + LIMITE_HEX, hex.size <= LIMITE_HEX, hex.size);
@@ -125,6 +125,15 @@ for (const { arquivo, css } of lerCss())
   for (const m of css.matchAll(/(?<![\w-])color:\s*(#[0-9a-f]{6})\b/gi))
     ok(arquivo + " texto " + m[1] + " >= 4,5:1", contraste(m[1].toLowerCase(), "#ffffff") >= 4.5, contraste(m[1].toLowerCase(), "#ffffff").toFixed(2));
 for (const { arquivo, css } of lerCss()) ok(arquivo + " sem #17457f", !css.toLowerCase().includes("#17457f"));
+
+/* ---------- revisao final: botoes secundarios nao perdem a moldura ---------- */
+const fontes = Object.fromEntries(arquivosDoEscopo().map((a) => [a.arquivo, a.fonte]));
+for (const [arq, sel] of [["core/confirmar.js", ".msc-manter {"], ["core/dock.js", ".ms-aviso-btn-sec {"],
+                          ["core/novidades.js", ".msn-btn-sec {"], ["core/manager.js", ".msm-abrir-form {"]]) {
+  const regra = (fontes[arq].split(sel)[1] || "").split("}")[0];
+  ok(arq + " " + sel + " borda var(--ms-linha-tinta)", /border:[^;]*var\(--ms-linha-tinta\)/.test(regra));
+}
+for (const { arquivo, css } of lerCss()) ok(arquivo + " sem #eef4fb", !css.toLowerCase().includes("#eef4fb"));
 
 console.log(falhas ? falhas + " falha(s)" : "design-sistema: tudo ok");
 process.exit(falhas ? 1 : 0);

@@ -105,7 +105,7 @@
     ".msm-vazio { font-size:12px; color:var(--ms-texto-3); font-style:italic; padding:10px 0; }",
 
     /* formulario recolhivel */
-    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha); color:var(--ms-tinta-escura); border-radius:10px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
+    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha-tinta); color:var(--ms-tinta-escura); border-radius:10px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
     ".msm-abrir-form:hover { background:#e8f0f8; }",
     ".msm-form { margin-top:12px; padding:13px; border:1px solid #e2e8f0; border-radius:10px; background:#fbfcfe; }",
     ".msm-form[hidden] { display:none; }",

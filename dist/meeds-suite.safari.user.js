@@ -801,7 +801,7 @@
 
   const ESTILOS = [
     ":host { all: initial; }",
-    ":host { --ms-tinta: #0b7285; --ms-tinta-escura: #095c6b; --ms-tinta-fundo: #e6f4f5; --ms-texto: #1f2a37; --ms-texto-2: #5b6573; --ms-texto-3: #5f6a77; --ms-linha: #e3e7ec; --ms-fundo-2: #f1f3f5; --ms-fundo-3: #e9ecef; --ms-carimbo: #a12626; --ms-carimbo-fundo: #fde8e8; --ms-ambar: #8a5200; --ms-ambar-fundo: #fff4e2; --ms-foco: #0b7285; --ms-r-s: 6px; --ms-r-m: 10px; --ms-r-l: 14px; --ms-r-xl: 20px; --ms-ease: cubic-bezier(.23,1,.32,1); }",
+    ":host { --ms-tinta: #0b7285; --ms-tinta-escura: #095c6b; --ms-tinta-fundo: #e6f4f5; --ms-texto: #1f2a37; --ms-texto-2: #5b6573; --ms-texto-3: #5f6a77; --ms-linha: #e3e7ec; --ms-linha-tinta: #b6dde1; --ms-fundo-2: #f1f3f5; --ms-fundo-3: #e9ecef; --ms-carimbo: #a12626; --ms-carimbo-fundo: #fde8e8; --ms-ambar: #8a5200; --ms-ambar-fundo: #fff4e2; --ms-foco: #0b7285; --ms-r-s: 6px; --ms-r-m: 10px; --ms-r-l: 14px; --ms-r-xl: 20px; --ms-ease: cubic-bezier(.23,1,.32,1); }",
     "* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }",
 
     /* --- a lateral (2.74.0) ------------------------------------------
@@ -1060,8 +1060,8 @@
     ".ms-aviso-acoes { display: flex; gap: 8px; padding: 0 14px 12px; }",
     ".ms-aviso-btn { background: var(--ms-tinta); color: #fff; border: none; border-radius: 6px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .12s ease; }",
     ".ms-aviso-btn:hover { background: var(--ms-tinta-escura); }",
-    ".ms-aviso-btn-sec { background: #fff; color: var(--ms-tinta-escura); border: 1.3px solid var(--ms-linha); }",
-    ".ms-aviso-btn-sec:hover { background: #eef4fb; }",
+    ".ms-aviso-btn-sec { background: #fff; color: var(--ms-tinta-escura); border: 1.3px solid var(--ms-linha-tinta); }",
+    ".ms-aviso-btn-sec:hover { background: var(--ms-tinta-fundo); }",
 
     /* contador no canto do botao do dock */
     ".ms-btn { position: relative; }",
@@ -1808,8 +1808,8 @@
     ".msc-texto { font-size:13px; line-height:1.5; color:#46525f; margin:0 0 18px; }",
     ".msc-acoes { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }",
     ".msc-acoes button { font-family:inherit; font-size:13px; font-weight:700; border-radius:8px; padding:9px 14px; cursor:pointer; }",
-    ".msc-manter { background:#fff; color:var(--ms-tinta-escura); border:1.5px solid var(--ms-linha); }",
-    ".msc-manter:hover { background:#eef4fb; }",
+    ".msc-manter { background:#fff; color:var(--ms-tinta-escura); border:1.5px solid var(--ms-linha-tinta); }",
+    ".msc-manter:hover { background:var(--ms-tinta-fundo); }",
     ".msc-confirmar { background:#b42318; color:#fff; border:1.5px solid #b42318; }",
     ".msc-confirmar:hover { background:#912018; }",
     ".msc-acoes button:focus-visible { outline:3px solid var(--ms-foco); outline-offset:2px; }",
@@ -6248,7 +6248,7 @@
     ".msn-rodape { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 18px; border-top:1px solid #eef2f6; }",
     ".msn-btn { background:var(--ms-tinta); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-size:13px; font-weight:700; cursor:pointer; }",
     ".msn-btn:hover { background:var(--ms-tinta-escura); }",
-    ".msn-btn-sec { background:#fff; color:var(--ms-tinta); border:1.4px solid var(--ms-linha); border-radius:10px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }",
+    ".msn-btn-sec { background:#fff; color:var(--ms-tinta); border:1.4px solid var(--ms-linha-tinta); border-radius:10px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }",
     ".msn-btn-sec:hover { background:var(--ms-tinta-fundo); border-color:var(--ms-tinta); }",
     ".msn-vazio { font-size:13px; color:var(--ms-texto-3); font-style:italic; }",
   ].join("\n");
@@ -7378,7 +7378,7 @@
     ".msm-vazio { font-size:12px; color:var(--ms-texto-3); font-style:italic; padding:10px 0; }",
 
     /* formulario recolhivel */
-    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha); color:var(--ms-tinta-escura); border-radius:10px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
+    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha-tinta); color:var(--ms-tinta-escura); border-radius:10px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
     ".msm-abrir-form:hover { background:#e8f0f8; }",
     ".msm-form { margin-top:12px; padding:13px; border:1px solid #e2e8f0; border-radius:10px; background:#fbfcfe; }",
     ".msm-form[hidden] { display:none; }",
