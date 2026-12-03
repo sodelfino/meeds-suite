@@ -67,7 +67,7 @@
     /* botao que abre/fecha, dentro do cabecalho do gerador */
     ".pv-alternar { background:rgba(255,255,255,.2); border:none; color:#fff; border-radius:14px; padding:5px 10px; font-size:11px; font-weight:700; font-family:inherit; cursor:pointer; }",
     ".pv-alternar:hover { background:rgba(255,255,255,.34); }",
-    ".pv-alternar[aria-pressed='true'] { background:#fff; color:#123a7a; }",
+    ".pv-alternar[aria-pressed='true'] { background:#fff; color:var(--ms-tinta-escura); }",
 
     /* alca de redimensionamento */
     ".pv-alca { width:6px; cursor:col-resize; background:transparent; flex-shrink:0; align-self:stretch; border-radius:3px; }",

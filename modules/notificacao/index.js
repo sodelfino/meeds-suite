@@ -272,7 +272,7 @@
     "#nt-escolha h3 { font-size:16px; color:#1f2a37; margin:4px 0 4px; }",
     "#nt-escolha p { font-size:13px; color:#5b6573; margin:0 0 14px; }",
     ".nt-cartoes { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }",
-    "button.nt-cartao { --ac:#1a56ad; display:flex; flex-direction:column; align-items:stretch; text-align:left; gap:4px; background:#fff; border:1px solid #e3e7ec; border-radius:14px; padding:8px 8px 14px; cursor:pointer; color:#1f2a37; font-family:inherit; box-shadow:0 1px 3px rgba(15,23,42,.06); transition:border-color .15s, transform .15s, box-shadow .15s; }",
+    "button.nt-cartao { --ac:var(--ms-tinta); display:flex; flex-direction:column; align-items:stretch; text-align:left; gap:4px; background:#fff; border:1px solid #e3e7ec; border-radius:14px; padding:8px 8px 14px; cursor:pointer; color:#1f2a37; font-family:inherit; box-shadow:0 1px 3px rgba(15,23,42,.06); transition:border-color .15s, transform .15s, box-shadow .15s; }",
     "button.nt-cartao:hover { border-color:var(--ac); transform:translateY(-2px); box-shadow:0 8px 20px rgba(15,23,42,.1); }",
     "button.nt-cartao:focus-visible { border-color:var(--ac); outline:3px solid var(--ac); outline-offset:2px; }",
     "button.nt-cartao:active { transform:none; }",

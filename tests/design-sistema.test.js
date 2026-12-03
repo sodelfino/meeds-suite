@@ -90,5 +90,15 @@ for (const { arquivo, fonte } of arquivosDoEscopo())
   if (arquivo !== "core/dock.js")
     ok(arquivo + " não cria <style> próprio", !/createElement\(\s*["']style["']\s*\)/.test(fonte));
 
+/* ---------- Task 2: uma marca so ---------- */
+const PROIBIDAS_T2 = ["#1a4fa0", "#123a7a", "#1a56ad", "#24457f"];
+for (const { arquivo, css } of lerCss())
+  for (const c of PROIBIDAS_T2) ok(arquivo + " sem " + c, !css.toLowerCase().includes(c));
+/* Review Focus 5: estilo inline tambem */
+for (const { arquivo, fonte } of arquivosDoEscopo())
+  ok(arquivo + " inline sem cor proibida",
+    ![...PROIBIDAS_T1, ...PROIBIDAS_T2].some((c) => new RegExp("\\.style\\.\\w+\\s*=\\s*[\"']" + c, "i").test(fonte)));
+ok("aviso sem faixa lateral", !/\.ms-aviso\s*\{[^}]*border-left:\s*4px/.test(dock.replace(/",\s*"/g, "")));
+
 console.log(falhas ? falhas + " falha(s)" : "design-sistema: tudo ok");
 process.exit(falhas ? 1 : 0);

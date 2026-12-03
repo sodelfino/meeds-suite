@@ -248,7 +248,7 @@
     ".ms-aviso {",
     "  background: #fff; border-radius: 6px; width: 100%;",
     "  box-shadow: 0 4px 14px rgba(15,23,42,.18); overflow: hidden;",
-    "  border-left: 4px solid #1a4fa0;",
+    "  border: 1px solid var(--ms-linha);",
     "  animation: ms-aviso-entra .18s ease-out;",
     "}",
     /* Sobe do rodape em vez de deslizar da direita. Os 26px e a saida
@@ -262,13 +262,13 @@
        medico aprende a nao olhar. Quem pediu menos movimento ve so o
        ambar (bloco prefers-reduced-motion abaixo). */
     ".ms-aviso.ms-aviso-atencao {",
-    "  background: #fffbeb; border-left-color: #d97706;",
+    "  background: #fffbeb; border-color: #fde68a;",
     "  animation: ms-aviso-entra .18s ease-out, ms-aviso-pulsa .9s ease-in-out .3s 3;",
     "}",
     ".ms-aviso-atencao .ms-aviso-titulo, .ms-aviso-atencao-calmo .ms-aviso-titulo { color: #92400e; }",
     /* Depois de lido no centro, o cartao desce para o canto e fica la,
        ambar e PARADO — ja cumpriu o papel de chamar o olho. */
-    ".ms-aviso.ms-aviso-atencao-calmo { background: #fffbeb; border-left-color: #d97706; }",
+    ".ms-aviso.ms-aviso-atencao-calmo { background: #fffbeb; border-color: #fde68a; }",
     /* No meio da tela, para ser lido: maior, acima de tudo, sem fundo
        escurecido — o Meeds continua visivel e clicavel em volta. */
     "#avisos-centro {",
@@ -310,14 +310,14 @@
     "  50% { box-shadow: 0 4px 14px rgba(15,23,42,.18), 0 0 0 5px rgba(217,119,6,.55); }",
     "}",
     ".ms-aviso-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 12px 14px 0; }",
-    ".ms-aviso-titulo { font-size: 13px; font-weight: 600; color: #123a7a; line-height: 1.3; }",
+    ".ms-aviso-titulo { font-size: 13px; font-weight: 600; color: var(--ms-tinta-escura); line-height: 1.3; }",
     ".ms-aviso-fechar { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; flex-shrink: 0; }",
     ".ms-aviso-fechar:hover { color: #475569; }",
     ".ms-aviso-corpo { padding: 6px 14px 12px; font-size: 12.5px; line-height: 1.5; color: #16221f; }",
     ".ms-aviso-acoes { display: flex; gap: 8px; padding: 0 14px 12px; }",
-    ".ms-aviso-btn { background: #1a4fa0; color: #fff; border: none; border-radius: 5px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .12s ease; }",
-    ".ms-aviso-btn:hover { background: #123a7a; }",
-    ".ms-aviso-btn-sec { background: #fff; color: #123a7a; border: 1.3px solid #cbd5e1; }",
+    ".ms-aviso-btn { background: var(--ms-tinta); color: #fff; border: none; border-radius: 5px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .12s ease; }",
+    ".ms-aviso-btn:hover { background: var(--ms-tinta-escura); }",
+    ".ms-aviso-btn-sec { background: #fff; color: var(--ms-tinta-escura); border: 1.3px solid var(--ms-linha); }",
     ".ms-aviso-btn-sec:hover { background: #eef4fb; }",
 
     /* contador no canto do botao do dock */

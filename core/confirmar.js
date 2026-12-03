@@ -28,11 +28,11 @@
     ".msc-texto { font-size:13px; line-height:1.5; color:#46525f; margin:0 0 18px; }",
     ".msc-acoes { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }",
     ".msc-acoes button { font-family:inherit; font-size:13px; font-weight:700; border-radius:8px; padding:9px 14px; cursor:pointer; }",
-    ".msc-manter { background:#fff; color:#123a7a; border:1.5px solid #c9d6e8; }",
+    ".msc-manter { background:#fff; color:var(--ms-tinta-escura); border:1.5px solid var(--ms-linha); }",
     ".msc-manter:hover { background:#eef4fb; }",
     ".msc-confirmar { background:#b42318; color:#fff; border:1.5px solid #b42318; }",
     ".msc-confirmar:hover { background:#912018; }",
-    ".msc-acoes button:focus-visible { outline:3px solid #1a56ad; outline-offset:2px; }",
+    ".msc-acoes button:focus-visible { outline:3px solid var(--ms-foco); outline-offset:2px; }",
   ].join("\n");
 
   const HTML =

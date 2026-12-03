@@ -309,7 +309,7 @@
     "#af-testar-som { width:100%; padding:10px; border-radius:5px; border:none; background:#b42318; color:#fff; font-size:13.5px; font-weight:700; cursor:pointer; }",
     "#af-testar-som:hover { opacity:.92; }",
     ".af-estado { font-size:11.5px; color:#475569; line-height:1.5; }",
-    "#af-liberar-aviso { margin-top:8px; padding:8px 14px; border-radius:9px; border:1.5px solid #1a4fa0; background:#fff; color:#1a4fa0; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; }",
+    "#af-liberar-aviso { margin-top:8px; padding:8px 14px; border-radius:9px; border:1.5px solid var(--ms-tinta); background:#fff; color:var(--ms-tinta); font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; }",
     "#af-liberar-aviso:hover { background:#eef4ff; }",
     "#af-liberar-aviso[hidden] { display:none; }",
   ].join("\n");

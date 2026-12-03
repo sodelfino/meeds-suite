@@ -107,8 +107,8 @@
     ".msn-rodape { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 18px; border-top:1px solid #eef2f6; }",
     ".msn-btn { background:#0b7285; color:#fff; border:none; border-radius:9px; padding:10px 18px; font-size:13px; font-weight:700; cursor:pointer; }",
     ".msn-btn:hover { background:#095c6b; }",
-    ".msn-btn-sec { background:#fff; color:#1a4fa0; border:1.4px solid #c3d4ee; border-radius:9px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }",
-    ".msn-btn-sec:hover { background:#eef4ff; border-color:#1a4fa0; }",
+    ".msn-btn-sec { background:#fff; color:var(--ms-tinta); border:1.4px solid var(--ms-linha); border-radius:9px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }",
+    ".msn-btn-sec:hover { background:var(--ms-tinta-fundo); border-color:var(--ms-tinta); }",
     ".msn-vazio { font-size:12.5px; color:var(--ms-texto-3); font-style:italic; }",
   ].join("\n");
 
