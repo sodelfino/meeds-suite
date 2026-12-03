@@ -28,9 +28,9 @@
 
   /* CSS so do CONTEUDO da janela. Posicionamento e do nucleo. */
   const CSS = [
-    ".tpl-modal { width:100%; max-width:520px; background:#fff; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.35); overflow:hidden; }",
-    ".tpl-head { background:linear-gradient(135deg,#123a7a,#1a56ad); color:#fff; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; }",
-    ".tpl-head h2 { margin:0; font-size:15px; font-weight:700; }",
+    ".tpl-modal { width:100%; max-width:520px; background:#fff; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.35); overflow:hidden; }",
+    ".tpl-head { background:var(--ms-tinta); color:#fff; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; }",
+    ".tpl-head h2 { margin:0; font-size:16px; font-weight:700; }",
     ".tpl-fechar { background:rgba(255,255,255,.2); border:none; color:#fff; width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:14px; }",
     ".tpl-body { padding:16px 18px; font-size:13px; color:#16221f; line-height:1.5; }",
   ].join("\n");

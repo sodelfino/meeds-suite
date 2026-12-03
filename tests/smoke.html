@@ -251,7 +251,8 @@ window.__smokeLog = log;
   };
   var botao = function (texto) {
     return Array.from(shadow().querySelectorAll(".ms-btn")).find(function (b) {
-      return b.textContent.indexOf(texto) !== -1;
+      // o title cobre os botoes so de icone (a engrenagem e SVG desde a 2.74)
+      return (b.textContent + " " + b.title).indexOf(texto) !== -1;
     });
   };
   var q = function (sel) { return shadow().querySelector(sel); };
@@ -328,7 +329,7 @@ window.__smokeLog = log;
     },
 
     painel: async function () {
-      clicarBotao("⚙️");
+      clicarBotao("Assistente Meeds — funções");
       await esperar(900);
       await exigir(".msm-modal", "painel da engrenagem");
     },

@@ -84,21 +84,21 @@
 
   const CSS = [
     ".tut-modal { background:#fff; border-radius:20px; width:100%; max-width:440px; box-shadow:0 24px 60px rgba(15,23,42,.35); overflow:hidden; }",
-    ".tut-head { background:#fff; color:#1f2a37; padding:16px 18px; border-bottom:1px solid #eef1f4; display:flex; align-items:center; justify-content:space-between; gap:12px; }",
-    ".tut-head h2 { margin:0; font-size:15px; color:#1f2a37; font-weight:700; }",
-    ".tut-fechar { background:#f1f3f5; border:none; color:#5b6573; width:36px; height:36px; border-radius:10px; font-size:13px; cursor:pointer; flex-shrink:0; }",
-    ".tut-fechar:hover { background:#e9ecef; }",
+    ".tut-head { background:#fff; color:var(--ms-texto); padding:16px 18px; border-bottom:1px solid #eef1f4; display:flex; align-items:center; justify-content:space-between; gap:12px; }",
+    ".tut-head h2 { margin:0; font-size:16px; color:var(--ms-texto); font-weight:700; }",
+    ".tut-fechar { background:var(--ms-fundo-2); border:none; color:var(--ms-texto-2); width:36px; height:36px; border-radius:10px; font-size:13px; cursor:pointer; flex-shrink:0; }",
+    ".tut-fechar:hover { background:var(--ms-fundo-3); }",
     ".tut-corpo { padding:20px 18px; }",
     ".tut-icone { font-size:34px; line-height:1; margin-bottom:10px; }",
-    ".tut-titulo-passo { font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px; }",
+    ".tut-titulo-passo { font-size:16px; font-weight:700; color:#0f172a; margin-bottom:8px; }",
     ".tut-texto { font-size:13px; color:#334155; line-height:1.6; }",
     /* Barra de progresso: mesma linguagem visual de core/guia.js
        (`.msg-barra`/`.msg-preenchido`) — dois lugares diferentes, mesma
        metáfora de "quanto falta", para o médico não reaprender. */
     ".tut-progresso-linha { display:flex; align-items:center; gap:9px; margin-top:18px; }",
-    ".tut-barra { flex:1; height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden; }",
-    ".tut-preenchido { height:100%; background:#0b7285; border-radius:99px; transition:width .2s ease; }",
-    ".tut-contagem { font-size:10.5px; font-weight:700; color:#64748b; white-space:nowrap; }",
+    ".tut-barra { flex:1; height:5px; border-radius:999px; background:#e2e8f0; overflow:hidden; }",
+    ".tut-preenchido { height:100%; background:var(--ms-tinta); border-radius:999px; transition:width .2s ease; }",
+    ".tut-contagem { font-size:11px; font-weight:700; color:#64748b; white-space:nowrap; }",
     "@media (prefers-reduced-motion: reduce) { .tut-preenchido { transition:none; } }",
     ".tut-rodape { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-top:1px solid #f1f5f9; }",
     ".tut-pular { background:none; border:none; color:#64748b; font-size:12px; font-family:inherit; cursor:pointer; padding:6px 4px; }",
@@ -108,14 +108,14 @@
     ".tut-btn-voltar { background:#fff; border-color:#cbd5e1; color:#475569; }",
     ".tut-btn-voltar:hover { background:#f1f5f9; }",
     ".tut-btn-voltar[hidden] { display:none; }",
-    ".tut-btn-proximo { background:#0b7285; color:#fff; }",
-    ".tut-btn-proximo:hover { background:#095c6b; }",
+    ".tut-btn-proximo { background:var(--ms-tinta); color:#fff; }",
+    ".tut-btn-proximo:hover { background:var(--ms-tinta-escura); }",
     /* Destaque de passo guiado — aplicado a um elemento QUALQUER do
        shadow (nao so dentro do overlay do tutorial), por isso vive
        aqui e nao dentro de .tut-modal. Mesma linguagem visual do
        .msg-alvo de core/guia.js, para o medico nao reaprender. */
-    ".tut-alvo-destaque { outline:3px solid #0b7285 !important; outline-offset:2px; border-radius:8px; animation:tut-pulso 1.1s ease-in-out infinite; }",
-    "@keyframes tut-pulso { 0%,100% { outline-color:#0b7285; } 50% { outline-color:#99e9f2; } }",
+    ".tut-alvo-destaque { outline:3px solid var(--ms-tinta) !important; outline-offset:2px; border-radius:8px; animation:tut-pulso 1.1s ease-in-out infinite; }",
+    "@keyframes tut-pulso { 0%,100% { outline-color:var(--ms-tinta); } 50% { outline-color:#99e9f2; } }",
     "@media (prefers-reduced-motion: reduce) { .tut-alvo-destaque { animation:none; } }",
   ].join("\n");
 

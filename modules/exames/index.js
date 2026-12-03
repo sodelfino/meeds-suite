@@ -334,19 +334,19 @@
     ".ex-modal > .msc-head { flex-shrink:0; }",
     ".ex-topo { flex-shrink:0; padding:14px 18px 10px; border-bottom:1px solid #eef2f7; }",
     ".ex-linha { display:flex; gap:10px; align-items:center; }",
-    ".ex-linha select { flex:0 0 40%; min-width:0; padding:9px 10px; border-radius:9px; border:1.5px solid #cbd5e1; font:inherit; font-size:13px; background:#fff; }",
-    ".ex-linha input { flex:1; min-width:0; padding:10px 12px; border-radius:9px; border:1.5px solid #cbd5e1; font:inherit; font-size:14px; }",
+    ".ex-linha select { flex:0 0 40%; min-width:0; padding:9px 10px; border-radius:10px; border:1.5px solid #cbd5e1; font:inherit; font-size:13px; background:#fff; }",
+    ".ex-linha input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1.5px solid #cbd5e1; font:inherit; font-size:14px; }",
     ".ex-linha input:focus, .ex-linha select:focus { outline:none; border-color:#0ea5a4; box-shadow:0 0 0 3px rgba(14,165,164,.15); }",
     ".ex-origem { font-size:11px; color:#64748b; margin-top:7px; line-height:1.45; }",
     /* Lembrete de rotina da Callmed: fica antes dos resultados, dentro
      * da área rolável. Apenas título e filtros disputam altura fixa. */
     ".ex-lembrete { font-size:11px; color:#64748b; margin-top:5px; line-height:1.45; }",
     /* Botão e conteúdo da referência rolam com os resultados. */
-    ".ex-encaminhamentos-btn { margin-top:9px; width:100%; text-align:left; background:#eff6ff; border:1.4px solid #bfdbfe; color:#1e3a8a; font:inherit; font-size:12px; font-weight:700; padding:8px 12px; border-radius:9px; cursor:pointer; }",
+    ".ex-encaminhamentos-btn { margin-top:9px; width:100%; text-align:left; background:#eff6ff; border:1.4px solid #bfdbfe; color:#1e3a8a; font:inherit; font-size:12px; font-weight:700; padding:8px 12px; border-radius:10px; cursor:pointer; }",
     ".ex-encaminhamentos-btn:hover { background:#e0eefe; border-color:#93c5fd; }",
     ".ex-encaminhamentos-btn[aria-expanded='true'] { background:#dbeafe; }",
     /* Protocolo por especialidade: mesma paleta azul de .ex-encaminhamentos. */
-    ".ex-protocolo { margin:10px 0; padding:10px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; font-size:12px; color:#1e3a8a; line-height:1.5; }",
+    ".ex-protocolo { margin:10px 0; padding:10px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; font-size:12px; color:#1e3a8a; line-height:1.5; }",
     ".ex-prot-titulo { font-size:13px; font-weight:700; margin-bottom:8px; }",
     ".ex-prot-botoes { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }",
     ".ex-prot-esp { font:inherit; font-size:12px; font-weight:700; padding:5px 11px; border-radius:999px; border:1.4px solid #bfdbfe; background:#fff; color:#1e3a8a; cursor:pointer; }",
@@ -358,10 +358,10 @@
     ".ex-prot-nota { margin-top:6px; color:#1e40af; }",
     ".ex-prot-regras { margin:0 0 8px; padding:7px 10px; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; color:#78350f; }",
     ".ex-prot-regras ul { margin:3px 0 0; padding-left:18px; }",
-    ".ex-prot-freq { background:#dbeafe; color:#1e3a8a; font-weight:700; padding:0 3px; border-radius:4px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }",
+    ".ex-prot-freq { background:#dbeafe; color:#1e3a8a; font-weight:700; padding:0 3px; border-radius:6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }",
     ".ex-prot-nao { color:#b91c1c; }",
     ".ex-prot-pref { color:#047857; }",
-    ".ex-obs { margin:10px 0; padding:10px 12px; background:#fffbeb; border:1px solid #fde68a; border-radius:9px; font-size:12px; color:#78350f; line-height:1.5; }",
+    ".ex-obs { margin:10px 0; padding:10px 12px; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:12px; color:#78350f; line-height:1.5; }",
     ".ex-obs summary { cursor:pointer; font-weight:700; }",
     ".ex-obs summary:focus-visible { outline:2px solid #b45309; outline-offset:3px; }",
     ".ex-obs[open] summary { margin-bottom:8px; }",
@@ -377,11 +377,11 @@
      * exames) — a margem inferior separa do que vem depois; a lateral
      * fica por conta do padding que .ex-rolagem ja aplica. */
     ".ex-encaminhamentos { margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid #eef2f7; }",
-    ".ex-enc-nota-geral { font-size:11.5px; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:6px 9px; margin-bottom:8px; line-height:1.5; }",
+    ".ex-enc-nota-geral { font-size:12px; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:6px 9px; margin-bottom:8px; line-height:1.5; }",
     ".ex-enc-lista { display:flex; flex-direction:column; gap:8px; }",
-    ".ex-enc-cartao { background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:9px 11px; }",
+    ".ex-enc-cartao { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:9px 11px; }",
     ".ex-enc-nome { font-size:13px; font-weight:700; color:#1e3a8a; margin-bottom:4px; }",
-    ".ex-enc-linha { font-size:11.5px; color:#1e40af; line-height:1.5; margin-top:3px; }",
+    ".ex-enc-linha { font-size:12px; color:#1e40af; line-height:1.5; margin-top:3px; }",
     ".ex-enc-linha ul { margin:2px 0 0; padding-left:16px; }",
     ".ex-enc-linha li { margin:2px 0; }",
     ".ex-rolagem { min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-gutter:stable; padding:8px 18px 16px; flex:1 1 auto; overflow-wrap:anywhere; }",
@@ -389,18 +389,18 @@
     ".ex-item { padding:10px 0; border-bottom:1px solid #f1f5f9; display:flex; gap:10px; align-items:flex-start; }",
     ".ex-item:last-child { border-bottom:none; }",
     ".ex-item-txt { flex:1; min-width:0; }",
-    ".ex-nome { font-size:13.5px; color:#0f172a; font-weight:600; line-height:1.4; }",
-    ".ex-meta { font-size:11.5px; color:#64748b; margin-top:3px; display:flex; gap:10px; flex-wrap:wrap; }",
+    ".ex-nome { font-size:14px; color:#0f172a; font-weight:600; line-height:1.4; }",
+    ".ex-meta { font-size:12px; color:#64748b; margin-top:3px; display:flex; gap:10px; flex-wrap:wrap; }",
     ".ex-selo { display:inline-flex; align-items:center; gap:4px; }",
     /* Badge de especialidade: mesmo formato de `.ex-selo`, cor propria
      * (roxo suave) so para diferenciar visualmente de codigo/local, que
      * sao dado bruto — especialidade e categoria clinica. */
-    ".ex-especialidade { background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe; border-radius:4px; padding:1px 8px; }",
+    ".ex-especialidade { background:#f5f3ff; color:#5b21b6; border:1px solid #ddd6fe; border-radius:6px; padding:1px 8px; }",
     /* Badge de `status: SUSPENSO` — vermelho, nao ambar: e a unica
      * marca de alerta do modulo que nao usa a paleta padrao, de
      * proposito (ver comentario em elementoDoExame()). */
-    ".ex-suspenso { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; border-radius:4px; padding:1px 8px; font-weight:700; }",
-    ".ex-nota { font-size:11.5px; color:#78350f; background:#fffbeb; border:1px solid #fde68a; border-radius:7px; padding:5px 8px; margin-top:5px; line-height:1.5; }",
+    ".ex-suspenso { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; border-radius:6px; padding:1px 8px; font-weight:700; }",
+    ".ex-nota { font-size:12px; color:#78350f; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:5px 8px; margin-top:5px; line-height:1.5; }",
 
     /* --- ex-orientacao: bloco "⚠️ Atenção ao encaminhar" ---
      * Mesma paleta ambar de `.ex-nota`/`.ex-obs` — pedido explicito de
@@ -414,7 +414,7 @@
      * aqui. */
     ".ex-orientacao { display:flex; flex-direction:column; gap:6px; margin-top:6px; padding:8px 10px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; }",
     ".ex-or-titulo { font-size:11px; font-weight:800; color:#92400e; text-transform:uppercase; letter-spacing:.02em; }",
-    ".ex-or-linha { display:flex; align-items:flex-start; gap:7px; font-size:11.5px; color:#78350f; line-height:1.5; }",
+    ".ex-or-linha { display:flex; align-items:flex-start; gap:7px; font-size:12px; color:#78350f; line-height:1.5; }",
     /* Largura fixa no icone: sem isso, um icone mais estreito ("📝")
      * ao lado de um mais largo ("🖥️") deixa o texto das linhas
      * desalinhado verticalmente — flex sozinho nao resolve, porque o
@@ -423,8 +423,8 @@
     ".ex-or-txt { flex:1; min-width:0; }",
     ".ex-or-txt ul { margin:2px 0 0; padding-left:16px; }",
     ".ex-or-txt li { margin:2px 0; }",
-    ".ex-sigla { flex-shrink:0; background:#7c3aed; color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:4px; letter-spacing:.03em; white-space:nowrap; }",
-    ".ex-copiar { flex-shrink:0; background:#f1f5f9; border:none; color:#475569; border-radius:7px; padding:6px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }",
+    ".ex-sigla { flex-shrink:0; background:#7c3aed; color:#fff; font-size:11px; font-weight:800; padding:3px 8px; border-radius:6px; letter-spacing:.03em; white-space:nowrap; }",
+    ".ex-copiar { flex-shrink:0; background:#f1f5f9; border:none; color:#475569; border-radius:8px; padding:6px 9px; font-size:12px; font-weight:700; cursor:pointer; }",
     ".ex-copiar:hover { background:#e2e8f0; }",
     ".ex-aviso { padding:22px 18px; text-align:center; color:#64748b; font-size:13px; line-height:1.6; }",
     ".ex-aviso b { color:#0f172a; }",
@@ -432,9 +432,9 @@
      * conduta (Protocolo 1: solicitar mesmo assim, com justificativa).
      * Mesma paleta de .ex-orientacao/.ex-nota, para o medico reconhecer
      * de relance o mesmo tipo de aviso em qualquer lugar do modulo. */
-    ".ex-nao-consta { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:12.5px; line-height:1.55; }",
+    ".ex-nao-consta { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:13px; line-height:1.55; }",
     ".ex-nao-consta b { color:#92400e; }",
-    ".ex-contagem { font-size:11px; color:#94a3b8; padding:8px 0 0; }",
+    ".ex-contagem { font-size:11px; color:var(--ms-texto-3); padding:8px 0 0; }",
 
     /* Uma classe so para esconder, usada no lugar de mexer em
      * `style.display` item a item: com quase dois mil elementos, trocar
@@ -468,7 +468,7 @@
     "@media (prefers-reduced-motion: reduce) { .ex-spinner { animation:none; border-top-color:#0ea5a4; } }",
 
     ".ex-mais { display:block; width:100%; margin:12px 0 4px; padding:11px; border:1px dashed #cbd5e1;",
-    "  background:#f8fafc; color:#0f766e; border-radius:10px; font:inherit; font-size:12.5px;",
+    "  background:#f8fafc; color:#0f766e; border-radius:10px; font:inherit; font-size:13px;",
     "  font-weight:700; cursor:pointer; }",
     ".ex-mais:hover { background:#f1f5f9; border-color:#0ea5a4; }",
   ].join("\n");

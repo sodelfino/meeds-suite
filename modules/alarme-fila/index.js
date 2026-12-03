@@ -290,13 +290,13 @@
     raiz.MeedsSuiteCabecalho.CSS,
     ".af-modal { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(15,23,42,.35); overflow: hidden; }",
     ".af-body { padding:16px 18px 20px; display:flex; flex-direction:column; gap:16px; }",
-    ".af-body label { font-size:12.5px; font-weight:600; color:#334155; display:block; margin-bottom:6px; }",
-    ".af-hint { font-size:11px; color:#94a3b8; margin-top:4px; font-weight:400; line-height:1.45; }",
+    ".af-body label { font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:6px; }",
+    ".af-hint { font-size:11px; color:var(--ms-texto-3); margin-top:4px; font-weight:400; line-height:1.45; }",
     /* `.af-body label` (classe + elemento) tem especificidade maior que
        `.af-radio-linha` (so classe) e forcava display:block — a bolinha
        do radio ficava ACIMA do texto, em vez de ao lado. Por isso o
        seletor daqui precisa casar o elemento tambem. */
-    ".af-body label.af-radio-linha { display:flex; align-items:center; gap:8px; font-size:13.5px; color:#1e293b; font-weight:400; margin-bottom:8px; cursor:pointer; }",
+    ".af-body label.af-radio-linha { display:flex; align-items:center; gap:8px; font-size:14px; color:#1e293b; font-weight:400; margin-bottom:8px; cursor:pointer; }",
         /* Defesa: o shadow root e compartilhado por todos os modulos, entao
        uma regra larga de outro modulo ja esticou este radio para 100%
        uma vez. Aqui a largura e explicita. */
@@ -304,12 +304,12 @@
     ".af-radio-linha input { cursor:pointer; }",
     "#af-tempo-espera-linha { display:flex; align-items:center; gap:8px; margin-left:24px; }",
     "#af-tempo-espera-linha input[type=number] { width:60px; padding:6px 8px; border-radius:8px; border:1.5px solid #cbd5e1; font-size:13px; }",
-    ".af-body select { width:100%; box-sizing:border-box; padding:9px 10px; border-radius:10px; border:1.5px solid #cbd5e1; font-size:13.5px; color:#0f172a; background:#f8fafc; }",
+    ".af-body select { width:100%; box-sizing:border-box; padding:9px 10px; border-radius:10px; border:1.5px solid #cbd5e1; font-size:14px; color:#0f172a; background:#f8fafc; }",
     ".af-body input[type=range] { width:100%; }",
-    "#af-testar-som { width:100%; padding:10px; border-radius:5px; border:none; background:#b42318; color:#fff; font-size:13.5px; font-weight:700; cursor:pointer; }",
+    "#af-testar-som { width:100%; padding:10px; border-radius:6px; border:none; background:#b42318; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }",
     "#af-testar-som:hover { opacity:.92; }",
-    ".af-estado { font-size:11.5px; color:#475569; line-height:1.5; }",
-    "#af-liberar-aviso { margin-top:8px; padding:8px 14px; border-radius:9px; border:1.5px solid #1a4fa0; background:#fff; color:#1a4fa0; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; }",
+    ".af-estado { font-size:12px; color:#475569; line-height:1.5; }",
+    "#af-liberar-aviso { margin-top:8px; padding:8px 14px; border-radius:10px; border:1.5px solid var(--ms-tinta); background:#fff; color:var(--ms-tinta); font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; }",
     "#af-liberar-aviso:hover { background:#eef4ff; }",
     "#af-liberar-aviso[hidden] { display:none; }",
   ].join("\n");
