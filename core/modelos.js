@@ -188,7 +188,7 @@
   }
 
   const CSS = [
-    ".msmod { background:#f6f9f8; border:1px solid #dfe9e7; border-radius:9px; padding:10px 12px; margin-bottom:12px; }",
+    ".msmod { background:#f6f9f8; border:1px solid #dfe9e7; border-radius:10px; padding:10px 12px; margin-bottom:12px; }",
     ".msmod-rot { font-size:11px; font-weight:700; color:#5b6c68; text-transform:uppercase; letter-spacing:.04em; margin-bottom:7px; }",
     ".msmod-linha { display:flex; gap:7px; align-items:center; flex-wrap:wrap; }",
     ".msmod-linha + .msmod-linha { margin-top:8px; padding-top:8px; border-top:1px dashed #dfe9e7; }",
@@ -196,7 +196,7 @@
     /* Estes dois sobrescrevem a regra generica de campo do gerador, que
        e mais larga. Sem isto o input de nome ocuparia a linha inteira e
        jogaria o botao de criar para baixo. */
-    ".msmod input[type=text] { padding:8px 9px; border:1px solid #cddad7; border-radius:7px; font-size:13px; font-family:inherit; }",
+    ".msmod input[type=text] { padding:8px 9px; border:1px solid #cddad7; border-radius:8px; font-size:13px; font-family:inherit; }",
     ".msmod-btn { background:#fff; border:1.3px solid #c9d8d5; color:#0e7a70; border-radius:8px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }",
     ".msmod-btn:hover { background:#e3f5f3; border-color:#17ab9e; }",
     ".msmod-btn.principal { background:#12958a; border-color:#12958a; color:#fff; }",

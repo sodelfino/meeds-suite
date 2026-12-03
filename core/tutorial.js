@@ -96,8 +96,8 @@
        (`.msg-barra`/`.msg-preenchido`) — dois lugares diferentes, mesma
        metáfora de "quanto falta", para o médico não reaprender. */
     ".tut-progresso-linha { display:flex; align-items:center; gap:9px; margin-top:18px; }",
-    ".tut-barra { flex:1; height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden; }",
-    ".tut-preenchido { height:100%; background:#0b7285; border-radius:99px; transition:width .2s ease; }",
+    ".tut-barra { flex:1; height:5px; border-radius:999px; background:#e2e8f0; overflow:hidden; }",
+    ".tut-preenchido { height:100%; background:#0b7285; border-radius:999px; transition:width .2s ease; }",
     ".tut-contagem { font-size:11px; font-weight:700; color:#64748b; white-space:nowrap; }",
     "@media (prefers-reduced-motion: reduce) { .tut-preenchido { transition:none; } }",
     ".tut-rodape { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-top:1px solid #f1f5f9; }",

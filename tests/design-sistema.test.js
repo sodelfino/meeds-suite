@@ -107,5 +107,11 @@ for (const { arquivo, css } of lerCss())
     ok(arquivo + " font-size " + m[1], FONTES.includes(Number(m[1])));
 for (const { arquivo, css } of lerCss()) ok(arquivo + " sem Inter", !/font-family:\s*Inter/i.test(css));
 
+/* ---------- Task 4: escala de raios ---------- */
+const RAIOS = [6, 8, 10, 12, 14, 20, 999];
+for (const { arquivo, css } of lerCss())
+  for (const m of css.matchAll(/border-radius:\s*(\d+)px/g))
+    ok(arquivo + " raio " + m[1], RAIOS.includes(Number(m[1])));
+
 console.log(falhas ? falhas + " falha(s)" : "design-sistema: tudo ok");
 process.exit(falhas ? 1 : 0);

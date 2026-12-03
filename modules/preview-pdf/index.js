@@ -70,7 +70,7 @@
     ".pv-alternar[aria-pressed='true'] { background:#fff; color:var(--ms-tinta-escura); }",
 
     /* alca de redimensionamento */
-    ".pv-alca { width:6px; cursor:col-resize; background:transparent; flex-shrink:0; align-self:stretch; border-radius:3px; }",
+    ".pv-alca { width:6px; cursor:col-resize; background:transparent; flex-shrink:0; align-self:stretch; border-radius:6px; }",
     ".pv-alca:hover, .pv-alca.pv-arrastando { background:rgba(255,255,255,.5); }",
   ].join("\n");
 

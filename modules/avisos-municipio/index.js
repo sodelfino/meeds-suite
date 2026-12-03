@@ -45,7 +45,7 @@
   const CSS_MODAL = [
     ".msam-modal { --msam-cor: #0B7285; --msam-cor-apagada: #A5CDD3;",
     "  background: #fff; color: #3B4552; width: 100%; max-width: 720px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px);",
-    "  display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 3px solid var(--msam-cor);",
+    "  display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 3px solid var(--msam-cor);",
     "  box-shadow: 0 24px 60px rgba(0,0,0,.35); font-size: 16px; line-height: 1.45; }",
     ".msam-modal:focus { outline: none; }",
     ".msam-modal.msam-tom-naoPode { --msam-cor: #D43F3F; --msam-cor-apagada: #E3B7B7; }",

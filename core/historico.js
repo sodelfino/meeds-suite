@@ -151,18 +151,18 @@
    * PAINEL — o mesmo em todos os modulos, para um sexto ganhar pronto
    * ------------------------------------------------------------------ */
   const CSS = [
-    ".msh-painel { border:1px solid #d8e6e3; border-radius:9px; padding:10px; margin-bottom:12px; background:#f7fbfa; }",
+    ".msh-painel { border:1px solid #d8e6e3; border-radius:10px; padding:10px; margin-bottom:12px; background:#f7fbfa; }",
     ".msh-painel[hidden] { display:none; }",
     ".msh-topo { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; }",
     ".msh-topo strong { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#0e7a70; }",
-    ".msh-limpar { background:none; border:1px solid #d8e6e3; border-radius:7px; color:#5b6c68; cursor:pointer; font-size:11px; padding:3px 8px; }",
+    ".msh-limpar { background:none; border:1px solid #d8e6e3; border-radius:8px; color:#5b6c68; cursor:pointer; font-size:11px; padding:3px 8px; }",
     ".msh-limpar:hover { background:#e3f5f3; }",
     ".msh-item { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid #e5efed; font-size:12px; }",
     ".msh-item:last-child { border-bottom:none; }",
     ".msh-item-txt { flex:1; min-width:0; line-height:1.45; }",
     ".msh-item-titulo { font-weight:700; color:#16221f; }",
     ".msh-item-meta { color:#5b6c68; font-size:11px; }",
-    ".msh-reabrir { background:#fff; border:1.3px solid #17ab9e; color:#0e7a70; border-radius:7px; cursor:pointer; font-size:11px; font-weight:700; padding:4px 9px; flex-shrink:0; }",
+    ".msh-reabrir { background:#fff; border:1.3px solid #17ab9e; color:#0e7a70; border-radius:8px; cursor:pointer; font-size:11px; font-weight:700; padding:4px 9px; flex-shrink:0; }",
     ".msh-reabrir:hover { background:#e3f5f3; }",
     ".msh-vazio { font-size:12px; color:var(--ms-texto-3); font-style:italic; }",
     ".msh-nota { font-size:11px; color:#9aa5b1; margin-top:8px; line-height:1.45; }",

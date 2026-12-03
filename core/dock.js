@@ -82,7 +82,7 @@
     "#dock.ms-recolhido { min-width: 0; }",
 
     ".ms-marca { display: flex; align-items: center; gap: 10px; padding: 4px 6px 8px; color: #1f2a37; font-size: 14px; font-weight: 700; white-space: nowrap; }",
-    ".ms-marca-sigla { flex: none; width: 36px; height: 36px; border-radius: 11px; background: #0b7285; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }",
+    ".ms-marca-sigla { flex: none; width: 36px; height: 36px; border-radius: 12px; background: #0b7285; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }",
     "#dock.ms-recolhido .ms-marca { justify-content: center; padding: 2px 0 6px; }",
     "#dock.ms-recolhido .ms-marca-nome { display: none; }",
 
@@ -315,7 +315,7 @@
     ".ms-aviso-fechar:hover { color: #475569; }",
     ".ms-aviso-corpo { padding: 6px 14px 12px; font-size: 13px; line-height: 1.5; color: #16221f; }",
     ".ms-aviso-acoes { display: flex; gap: 8px; padding: 0 14px 12px; }",
-    ".ms-aviso-btn { background: var(--ms-tinta); color: #fff; border: none; border-radius: 5px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .12s ease; }",
+    ".ms-aviso-btn { background: var(--ms-tinta); color: #fff; border: none; border-radius: 6px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .12s ease; }",
     ".ms-aviso-btn:hover { background: var(--ms-tinta-escura); }",
     ".ms-aviso-btn-sec { background: #fff; color: var(--ms-tinta-escura); border: 1.3px solid var(--ms-linha); }",
     ".ms-aviso-btn-sec:hover { background: #eef4fb; }",

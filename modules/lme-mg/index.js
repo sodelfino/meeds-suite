@@ -111,7 +111,7 @@
     ".lm-radio { display:flex; align-items:center; gap:7px; font-size:13px; color:#16221f; cursor:pointer; }",
     ".lm-sub { font-size:11px; font-weight:700; color:#5b6672; margin:10px 0 6px; }",
     ".lm-info { background:#e6f4f5; color:#0b5a66; font-size:13px; padding:10px 12px; border-radius:10px; margin-bottom:12px; line-height:1.4; }",
-    ".lm-med { border:1px solid #e2e8f0; border-radius:9px; padding:10px; margin-bottom:8px; background:#fafcff; }",
+    ".lm-med { border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:8px; background:#fafcff; }",
     ".lm-meses { display:grid; grid-template-columns:repeat(6, 1fr) auto; gap:6px; margin-top:6px; align-items:end; }",
     ".lm-meses label.lm-rot { text-align:center; margin-bottom:2px; }",
     "#lm-body .lm-meses input { text-align:center; padding:7px 4px; }",

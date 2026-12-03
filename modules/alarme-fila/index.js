@@ -306,10 +306,10 @@
     "#af-tempo-espera-linha input[type=number] { width:60px; padding:6px 8px; border-radius:8px; border:1.5px solid #cbd5e1; font-size:13px; }",
     ".af-body select { width:100%; box-sizing:border-box; padding:9px 10px; border-radius:10px; border:1.5px solid #cbd5e1; font-size:14px; color:#0f172a; background:#f8fafc; }",
     ".af-body input[type=range] { width:100%; }",
-    "#af-testar-som { width:100%; padding:10px; border-radius:5px; border:none; background:#b42318; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }",
+    "#af-testar-som { width:100%; padding:10px; border-radius:6px; border:none; background:#b42318; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }",
     "#af-testar-som:hover { opacity:.92; }",
     ".af-estado { font-size:12px; color:#475569; line-height:1.5; }",
-    "#af-liberar-aviso { margin-top:8px; padding:8px 14px; border-radius:9px; border:1.5px solid var(--ms-tinta); background:#fff; color:var(--ms-tinta); font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; }",
+    "#af-liberar-aviso { margin-top:8px; padding:8px 14px; border-radius:10px; border:1.5px solid var(--ms-tinta); background:#fff; color:var(--ms-tinta); font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; }",
     "#af-liberar-aviso:hover { background:#eef4ff; }",
     "#af-liberar-aviso[hidden] { display:none; }",
   ].join("\n");

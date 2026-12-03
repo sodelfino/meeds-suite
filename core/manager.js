@@ -49,7 +49,7 @@
 
     /* abas em pilula */
     ".msm-abas { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:4px; margin-top:14px; padding:4px; background:#f1f3f5; border-radius:12px; }",
-    ".msm-aba { position:relative; background:none; border:none; color:#5b6573; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; padding:9px 4px; border-radius:9px; }",
+    ".msm-aba { position:relative; background:none; border:none; color:#5b6573; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; padding:9px 4px; border-radius:10px; }",
     ".msm-aba:hover { color:#1f2a37; }",
     ".msm-aba[aria-selected='true'] { color:#1f2a37; background:#fff; font-weight:700; box-shadow:0 1px 3px rgba(15,23,42,.12); }",
     ".msm-aba:focus-visible, .msm-fechar:focus-visible, .msm-btn:focus-visible, .msm-mini:focus-visible { outline:2px solid #0b7285; outline-offset:2px; }",
@@ -105,13 +105,13 @@
     ".msm-vazio { font-size:12px; color:var(--ms-texto-3); font-style:italic; padding:10px 0; }",
 
     /* formulario recolhivel */
-    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha); color:var(--ms-tinta-escura); border-radius:9px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
+    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha); color:var(--ms-tinta-escura); border-radius:10px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
     ".msm-abrir-form:hover { background:#e8f0f8; }",
     ".msm-form { margin-top:12px; padding:13px; border:1px solid #e2e8f0; border-radius:10px; background:#fbfcfe; }",
     ".msm-form[hidden] { display:none; }",
     ".msm-form-grade { display:grid; grid-template-columns:1fr 1fr; gap:9px; }",
     ".msm-form label { display:block; font-size:11px; font-weight:700; color:#5b6672; margin-bottom:3px; }",
-    ".msm-form input { width:100%; box-sizing:border-box; padding:8px 9px; border:1px solid #d8dfe6; border-radius:7px; font-size:13px; }",
+    ".msm-form input { width:100%; box-sizing:border-box; padding:8px 9px; border:1px solid #d8dfe6; border-radius:8px; font-size:13px; }",
     ".msm-largo { grid-column:1 / -1; }",
     ".msm-dica { font-size:11px; color:#9aa5b1; margin-top:4px; line-height:1.45; }",
     ".msm-form-acoes { display:flex; gap:8px; margin-top:11px; }",
@@ -132,14 +132,14 @@
     ".msm-noturno[aria-pressed='true'] { color:#0f766e; font-weight:700; }",
 
     /* mensagens */
-    ".msm-aviso, .msm-ok, .msm-erro { font-size:12px; line-height:1.55; padding:10px 12px; border-radius:9px; margin:10px 0; }",
+    ".msm-aviso, .msm-ok, .msm-erro { font-size:12px; line-height:1.55; padding:10px 12px; border-radius:10px; margin:10px 0; }",
     ".msm-aviso { background:#fff4e2; border:1px solid #f5d9ac; color:#8a5200; }",
     ".msm-aviso strong { display:block; margin-bottom:3px; }",
     ".msm-ok { background:#e6f6f2; border:1px solid #b6e3d8; color:#0b6a62; }",
     ".msm-erro { background:#fde8e8; border:1px solid #f0b8b8; color:#a12626; }",
 
     /* sobre */
-    ".msm-versao-cartao { margin-top:16px; border-radius:16px; background:linear-gradient(135deg,#0b7285,#0e5966); color:#fff; padding:16px; display:flex; align-items:center; gap:14px; }",
+    ".msm-versao-cartao { margin-top:16px; border-radius:14px; background:linear-gradient(135deg,#0b7285,#0e5966); color:#fff; padding:16px; display:flex; align-items:center; gap:14px; }",
     ".msm-versao-sigla { width:48px; height:48px; border-radius:14px; background:rgba(255,255,255,.16); font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; flex:none; }",
     ".msm-versao-txt { flex:1; min-width:0; }",
     ".msm-versao-nome { font-size:16px; font-weight:700; }",

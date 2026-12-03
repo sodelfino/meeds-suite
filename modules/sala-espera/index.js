@@ -630,7 +630,7 @@
    * PAINEL
    * ---------------------------------------------------------------- */
   const CSS = [
-    ".se-modal { width:100%; max-width:520px; max-height:84vh; background:#fff; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.35); display:flex; flex-direction:column; overflow:hidden; }",
+    ".se-modal { width:100%; max-width:520px; max-height:84vh; background:#fff; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.35); display:flex; flex-direction:column; overflow:hidden; }",
     ".se-modal header { background:#fff; color:#1f2a37; padding:16px 18px; border-bottom:1px solid #eef1f4; display:flex; align-items:center; gap:12px; }", ".se-modal header > div { flex:1; min-width:0; }", ".se-modal header::before { content:'AM'; width:40px; height:40px; border-radius:12px; background:#0b7285; color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex:none; }",
     ".se-modal header h2 { margin:0; font-size:16px; font-weight:700; color:#1f2a37; }",
     ".se-sub { margin:3px 0 0; font-size:13px; color:#5b6573; }",

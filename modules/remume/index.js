@@ -596,7 +596,7 @@ function moverFocoResultado(delta) {
     ".rm-body { padding:14px 18px 16px; display:flex; flex-direction:column; gap:10px; min-height:0; flex:1; }",
     ".rm-body label { display:block; font-size:11px; font-weight:700; color:#5b6c68; margin-bottom:4px; }",
     ".rm-body select, .rm-body input { width:100%; padding:8px 10px; border:1px solid #d8e6e3; border-radius:8px; font-size:13px; color:#16221f; }",
-    ".rm-hint { font-size:12px; color:#a15c00; background:#fff4e2; padding:7px 10px; border-radius:7px; }",
+    ".rm-hint { font-size:12px; color:#a15c00; background:#fff4e2; padding:7px 10px; border-radius:8px; }",
     ".rm-hint[hidden] { display:none; }",
     ".rm-hint-alerta { color:#8a2020; background:#fde8e8; border:1px solid #f0b8b8; font-weight:600; }",
     /* Aviso do MUNICIPIO (nao do item): regra operacional do atendimento
@@ -604,22 +604,22 @@ function moverFocoResultado(delta) {
        independe de termo digitado — diferente de rm-hint, que so aparece
        durante uma busca. Vermelho, nao amarelo: e sobre o que o medico
        pode fazer no atendimento, nao sobre um medicamento especifico. */
-    ".rm-aviso-municipio { font-size:12px; line-height:1.45; font-weight:600; color:#8a2020; background:#fde8e8; border:1px solid #f0b8b8; border-radius:7px; padding:8px 10px; }",
+    ".rm-aviso-municipio { font-size:12px; line-height:1.45; font-weight:600; color:#8a2020; background:#fde8e8; border:1px solid #f0b8b8; border-radius:8px; padding:8px 10px; }",
     ".rm-aviso-municipio[hidden] { display:none; }",
     ".rm-count { font-size:11px; color:#5b6c68; }",
     ".rm-results { list-style:none; margin:0; padding:0; overflow-y:auto; flex:1; min-height:120px; border-top:1px solid #eef2f6; }",
     ".rm-results li { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 4px; border-bottom:1px solid #f1f5f9; font-size:13px; line-height:1.45; }",
     ".rm-results li.rm-focado { background:#e3f5f3; }",
     ".rm-item-main { flex:1; min-width:0; }",
-    ".rm-item-text mark { background:#fde68a; padding:0 1px; border-radius:2px; }",
-    ".rm-local { display:inline-block; margin-left:6px; font-size:11px; color:#0e7a70; background:#e3f5f3; padding:1px 6px; border-radius:4px; white-space:nowrap; }",
-    ".rm-receituario { display:inline-block; margin-left:6px; font-size:11px; font-weight:600; padding:1px 6px; border-radius:4px; white-space:nowrap; }",
+    ".rm-item-text mark { background:#fde68a; padding:0 1px; border-radius:6px; }",
+    ".rm-local { display:inline-block; margin-left:6px; font-size:11px; color:#0e7a70; background:#e3f5f3; padding:1px 6px; border-radius:6px; white-space:nowrap; }",
+    ".rm-receituario { display:inline-block; margin-left:6px; font-size:11px; font-weight:600; padding:1px 6px; border-radius:6px; white-space:nowrap; }",
     ".rm-receituario-amarela { color:#7a5d00; background:#fff3c4; }",
     ".rm-receituario-azul { color:#0b4c8c; background:#dceaff; }",
     ".rm-aviso-receituario { flex-basis:100%; font-size:12px; line-height:1.4; color:#7a5d00; background:#fff8e1; border:1px solid #f2e0a0; border-radius:6px; padding:5px 8px; }",
-    ".rm-copiar { background:none; border:1px solid #d8e6e3; border-radius:7px; cursor:pointer; font-size:13px; padding:4px 8px; flex-shrink:0; }",
+    ".rm-copiar { background:none; border:1px solid #d8e6e3; border-radius:8px; cursor:pointer; font-size:13px; padding:4px 8px; flex-shrink:0; }",
     ".rm-copiar:hover { background:#e3f5f3; }",
-    ".rm-formulario { flex-basis:100%; text-align:left; font-size:12px; font-weight:700; color:#0b5a66; background:#e6f4f5; border:1px solid #b6dde1; border-radius:7px; padding:6px 10px; cursor:pointer; }",
+    ".rm-formulario { flex-basis:100%; text-align:left; font-size:12px; font-weight:700; color:#0b5a66; background:#e6f4f5; border:1px solid #b6dde1; border-radius:8px; padding:6px 10px; cursor:pointer; }",
     ".rm-formulario:hover { background:#d2ecee; }",
     ".rm-vazio { color:var(--ms-texto-3); font-style:italic; padding:14px 4px; }",
   ].join("\n");
