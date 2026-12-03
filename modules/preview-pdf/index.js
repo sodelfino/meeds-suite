@@ -62,7 +62,7 @@
     ".pv-bt:hover { background:rgba(255,255,255,.32); }",
     ".pv-bt[disabled] { opacity:.4; cursor:default; }",
     ".pv-quadro { flex:1; border:none; width:100%; background:#525659; }",
-    ".pv-vazio { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; font-size:12.5px; color:#8a97a4; line-height:1.6; background:#f7f9fb; }",
+    ".pv-vazio { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; font-size:12.5px; color:var(--ms-texto-3); line-height:1.6; background:#f7f9fb; }",
 
     /* botao que abre/fecha, dentro do cabecalho do gerador */
     ".pv-alternar { background:rgba(255,255,255,.2); border:none; color:#fff; border-radius:14px; padding:5px 10px; font-size:11px; font-weight:700; font-family:inherit; cursor:pointer; }",

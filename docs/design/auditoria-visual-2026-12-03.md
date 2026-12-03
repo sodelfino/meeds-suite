@@ -52,7 +52,7 @@ antigo em tudo que nasce dele. A direção aprovada
 - **Onde:** `core/manager.js:102,105,125,131`, `core/feedback.js:43` e mais 7 usos de `#8a97a4` / `#8a93a0`
 - **Categoria:** Acessibilidade · **WCAG:** 1.4.3 (AA)
 - **Impacto:** 2,98:1 no branco e 2,68:1 no cinza de hover, em texto de 10,5–12px (rodapé, estado vazio, ficha). Ilegível em notebook com brilho baixo.
-- **Recomendação:** token `--ms-texto-3: #636e7b` (5,19:1 no branco, 4,67:1 em `#f1f3f5`).
+- **Recomendação:** token `--ms-texto-3: #5f6a77` (5,51:1 no branco, ≥4,69:1 nos fundos tingidos).
 - **Comando:** `/impeccable typeset`
 
 ### [P1] Anel de foco fraco e fora da paleta

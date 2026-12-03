@@ -164,7 +164,7 @@
     ".msh-item-meta { color:#5b6c68; font-size:10.5px; }",
     ".msh-reabrir { background:#fff; border:1.3px solid #17ab9e; color:#0e7a70; border-radius:7px; cursor:pointer; font-size:10.5px; font-weight:700; padding:4px 9px; flex-shrink:0; }",
     ".msh-reabrir:hover { background:#e3f5f3; }",
-    ".msh-vazio { font-size:11.5px; color:#8a97a4; font-style:italic; }",
+    ".msh-vazio { font-size:11.5px; color:var(--ms-texto-3); font-style:italic; }",
     ".msh-nota { font-size:10px; color:#9aa5b1; margin-top:8px; line-height:1.45; }",
   ].join("\n");
 

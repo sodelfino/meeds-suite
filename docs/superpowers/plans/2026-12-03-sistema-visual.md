@@ -17,7 +17,7 @@
 - **Acento da marca:** petróleo `#0b7285`. **Não** voltar ao azul-marinho `#1d3557` da prévia de direção: o petróleo está em produção desde a 2.74.
 - **Tokens (valores exatos):**
   `--ms-tinta:#0b7285` · `--ms-tinta-escura:#095c6b` · `--ms-tinta-fundo:#e6f4f5` ·
-  `--ms-texto:#1f2a37` · `--ms-texto-2:#5b6573` · `--ms-texto-3:#636e7b` ·
+  `--ms-texto:#1f2a37` · `--ms-texto-2:#5b6573` · `--ms-texto-3:#5f6a77` ·
   `--ms-linha:#e3e7ec` · `--ms-fundo-2:#f1f3f5` · `--ms-fundo-3:#e9ecef` ·
   `--ms-carimbo:#a12626` · `--ms-carimbo-fundo:#fde8e8` ·
   `--ms-ambar:#8a5200` · `--ms-ambar-fundo:#fff4e2` · `--ms-foco:#0b7285` ·
@@ -63,7 +63,7 @@ for (const { arquivo, css } of lerCss())
 ok("foco usa token", /focus-visible[^}]*outline:\s*2px solid var\(--ms-foco\)/.test(dock));
 // contraste (fórmula WCAG relativa) >= 4.5 para:
 // texto-3 em #fff, fundo-2, ambar-fundo, carimbo-fundo; e foco em #fff >= 3
-for (const f of ["#ffffff", "#f1f3f5", "#fff4e2", "#fde8e8"]) ok("texto-3 em " + f, contraste("#636e7b", f) >= 4.5);
+for (const f of ["#ffffff", "#f1f3f5", "#fff4e2", "#fde8e8"]) ok("texto-3 em " + f, contraste("#5f6a77", f) >= 4.5);
 ok("foco >= 3:1", contraste("#0b7285", "#ffffff") >= 3);
 // Review Focus 1: só dock.js cria <style>
 for (const { arquivo, fonte } of arquivosDoEscopo())

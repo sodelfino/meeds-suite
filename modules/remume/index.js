@@ -621,7 +621,7 @@ function moverFocoResultado(delta) {
     ".rm-copiar:hover { background:#e3f5f3; }",
     ".rm-formulario { flex-basis:100%; text-align:left; font-size:12px; font-weight:700; color:#0b5a66; background:#e6f4f5; border:1px solid #b6dde1; border-radius:7px; padding:6px 10px; cursor:pointer; }",
     ".rm-formulario:hover { background:#d2ecee; }",
-    ".rm-vazio { color:#8a97a4; font-style:italic; padding:14px 4px; }",
+    ".rm-vazio { color:var(--ms-texto-3); font-style:italic; padding:14px 4px; }",
   ].join("\n");
 
   function montarUI() {

@@ -40,7 +40,7 @@
     ".msf-corpo label { display:block; font-size:12px; font-weight:600; color:#3b4552; margin-bottom:5px; }",
     ".msf-corpo textarea { width:100%; box-sizing:border-box; min-height:120px; padding:10px; border:1px solid #d8dfe6; border-radius:8px; font-size:13px; font-family:inherit; line-height:1.5; resize:vertical; }",
     ".msf-aviso { background:#fff4e2; border:1px solid #f5d9ac; color:#8a5200; font-size:11.5px; line-height:1.55; padding:9px 11px; border-radius:8px; margin-top:10px; }",
-    ".msf-anexo { font-size:11px; color:#8a97a4; line-height:1.6; margin-top:10px; }",
+    ".msf-anexo { font-size:11px; color:var(--ms-texto-3); line-height:1.6; margin-top:10px; }",
     ".msf-anexo code { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; }",
     ".msf-erro { background:#fde8e8; border:1px solid #f0b8b8; color:#a12626; font-size:11.5px; padding:9px 11px; border-radius:8px; margin-top:10px; }",
     ".msf-ok { background:#e6f6f2; border:1px solid #b6e3d8; color:#0b6a62; font-size:11.5px; padding:9px 11px; border-radius:8px; margin-top:10px; }",

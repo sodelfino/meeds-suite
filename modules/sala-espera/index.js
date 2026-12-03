@@ -643,7 +643,7 @@
     ".se-meta { font-size:11.5px; color:#5b6672; margin-top:2px; }",
     ".se-espera { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:#e6f4f5; color:#0b5a66; white-space:nowrap; }",
     ".se-espera.se-atrasado { background:#fde8e8; color:#a12626; }",
-    ".se-vazio { font-size:12.5px; color:#8a97a4; font-style:italic; padding:16px 0; }",
+    ".se-vazio { font-size:12.5px; color:var(--ms-texto-3); font-style:italic; padding:16px 0; }",
     ".se-rodape { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 18px; border-top:1px solid #eef2f6; }",
     ".se-nota { font-size:10.5px; color:#9aa5b1; line-height:1.45; }",
     ".se-btn { background:#0b7285; color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; flex-shrink:0; }",

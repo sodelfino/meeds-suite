@@ -58,6 +58,7 @@
 
   const ESTILOS = [
     ":host { all: initial; }",
+    ":host { --ms-tinta: #0b7285; --ms-tinta-escura: #095c6b; --ms-tinta-fundo: #e6f4f5; --ms-texto: #1f2a37; --ms-texto-2: #5b6573; --ms-texto-3: #5f6a77; --ms-linha: #e3e7ec; --ms-fundo-2: #f1f3f5; --ms-fundo-3: #e9ecef; --ms-carimbo: #a12626; --ms-carimbo-fundo: #fde8e8; --ms-ambar: #8a5200; --ms-ambar-fundo: #fff4e2; --ms-foco: #0b7285; --ms-r-s: 6px; --ms-r-m: 10px; --ms-r-l: 14px; --ms-r-xl: 20px; --ms-ease: cubic-bezier(.23,1,.32,1); }",
     "* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }",
 
     /* --- a lateral (2.74.0) ------------------------------------------
@@ -105,7 +106,7 @@
     "#dock:not(.ms-recolhido) .ms-btn[data-rotulo]::after { content: attr(data-rotulo); font-size: 14px; font-weight: 600; font-family: inherit; }",
     /* foco de teclado visivel e discreto: um anel fino, so quando e teclado */
     ".ms-btn:focus-visible, .ms-aviso-btn:focus-visible, .ms-aviso-fechar:focus-visible {",
-    "  outline: 2px solid #60a5fa; outline-offset: 2px;",
+    "  outline: 2px solid var(--ms-foco); outline-offset: 2px;",
     "}",
     ".ms-btn[hidden] { display: none; }",
 

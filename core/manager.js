@@ -99,10 +99,10 @@
     ".msm-ficha:last-of-type { border-bottom:none; }",
     ".msm-ficha-dados { flex:1; min-width:0; }",
     ".msm-ficha-nome { font-weight:700; color:#16221f; }",
-    ".msm-ficha-doc { font-size:10.5px; color:#8a97a4; font-family:ui-monospace,Menlo,monospace; margin-top:2px; }",
+    ".msm-ficha-doc { font-size:10.5px; color:var(--ms-texto-3); font-family:ui-monospace,Menlo,monospace; margin-top:2px; }",
     ".msm-remover { background:none; border:none; color:#a12626; cursor:pointer; font-size:11px; flex-shrink:0; }",
     ".msm-remover:hover { text-decoration:underline; }",
-    ".msm-vazio { font-size:12px; color:#8a97a4; font-style:italic; padding:10px 0; }",
+    ".msm-vazio { font-size:12px; color:var(--ms-texto-3); font-style:italic; padding:10px 0; }",
 
     /* formulario recolhivel */
     ".msm-abrir-form { width:100%; background:#f4f7fb; border:1.4px dashed #b9cbe4; color:#123a7a; border-radius:9px; padding:10px; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
@@ -122,13 +122,13 @@
     ".msm-btn-sec:hover { background:#f1f3f5; }",
 
     /* rodape discreto da aba */
-    ".msm-rodape-aba { margin-top:16px; padding-top:12px; border-top:1px solid #eef2f6; font-size:11px; color:#8a97a4; line-height:1.6; }",
+    ".msm-rodape-aba { margin-top:16px; padding-top:12px; border-top:1px solid #eef2f6; font-size:11px; color:var(--ms-texto-3); line-height:1.6; }",
     ".msm-link { background:none; border:none; color:#0b7285; cursor:pointer; font-size:12.5px; font-family:inherit; font-weight:600; padding:0; text-decoration:none; }",
     ".msm-link:hover { color:#095c6b; text-decoration:underline; }",
     /* Discreto de proposito: sem titulo, sem texto explicando o que faz. */
     ".msm-noturno-linha { text-align:right; margin-top:4px; }",
     ".msm-noturno { background:none; border:none; color:#c3cad2; cursor:pointer; font-size:9.5px; font-family:inherit; padding:2px; }",
-    ".msm-noturno:hover { color:#8a97a4; }",
+    ".msm-noturno:hover { color:var(--ms-texto-3); }",
     ".msm-noturno[aria-pressed='true'] { color:#0f766e; font-weight:700; }",
 
     /* mensagens */
