@@ -645,7 +645,7 @@
     ".se-espera.se-atrasado { background:var(--ms-carimbo-fundo); color:var(--ms-carimbo); }",
     ".se-vazio { font-size:13px; color:var(--ms-texto-3); font-style:italic; padding:16px 0; }",
     ".se-rodape { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 18px; border-top:1px solid #eef2f6; }",
-    ".se-nota { font-size:11px; color:#9aa5b1; line-height:1.45; }",
+    ".se-nota { font-size:11px; color:var(--ms-texto-3); line-height:1.45; }",
     ".se-btn { background:var(--ms-tinta); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; flex-shrink:0; }",
     ".se-btn:hover { background:var(--ms-tinta-escura); }",
   ].join("\n");

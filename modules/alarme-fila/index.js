@@ -291,7 +291,7 @@
     ".af-modal { width: 100%; max-width: 380px; background: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(15,23,42,.35); overflow: hidden; }",
     ".af-body { padding:16px 18px 20px; display:flex; flex-direction:column; gap:16px; }",
     ".af-body label { font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:6px; }",
-    ".af-hint { font-size:11px; color:#94a3b8; margin-top:4px; font-weight:400; line-height:1.45; }",
+    ".af-hint { font-size:11px; color:var(--ms-texto-3); margin-top:4px; font-weight:400; line-height:1.45; }",
     /* `.af-body label` (classe + elemento) tem especificidade maior que
        `.af-radio-linha` (so classe) e forcava display:block — a bolinha
        do radio ficava ACIMA do texto, em vez de ao lado. Por isso o

@@ -113,7 +113,7 @@
     ".msm-form label { display:block; font-size:11px; font-weight:700; color:#5b6672; margin-bottom:3px; }",
     ".msm-form input { width:100%; box-sizing:border-box; padding:8px 9px; border:1px solid #d8dfe6; border-radius:8px; font-size:13px; }",
     ".msm-largo { grid-column:1 / -1; }",
-    ".msm-dica { font-size:11px; color:#9aa5b1; margin-top:4px; line-height:1.45; }",
+    ".msm-dica { font-size:11px; color:var(--ms-texto-3); margin-top:4px; line-height:1.45; }",
     ".msm-form-acoes { display:flex; gap:8px; margin-top:11px; }",
 
     ".msm-btn { background:var(--ms-tinta); color:#fff; border:none; border-radius:10px; padding:10px 16px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer; flex:none; }",
@@ -127,7 +127,7 @@
     ".msm-link:hover { color:var(--ms-tinta-escura); text-decoration:underline; }",
     /* Discreto de proposito: sem titulo, sem texto explicando o que faz. */
     ".msm-noturno-linha { text-align:right; margin-top:4px; }",
-    ".msm-noturno { background:none; border:none; color:#c3cad2; cursor:pointer; font-size:11px; font-family:inherit; padding:2px; }",
+    ".msm-noturno { background:none; border:none; color:var(--ms-texto-3); cursor:pointer; font-size:11px; font-family:inherit; padding:2px; }",
     ".msm-noturno:hover { color:var(--ms-texto-3); }",
     ".msm-noturno[aria-pressed='true'] { color:#0f766e; font-weight:700; }",
 

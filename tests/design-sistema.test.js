@@ -114,11 +114,17 @@ for (const { arquivo, css } of lerCss())
     ok(arquivo + " raio " + m[1], RAIOS.includes(Number(m[1])));
 
 /* ---------- Task 5: catraca de cores distintas ---------- */
-const LIMITE_HEX = 177; // so pode descer
+const LIMITE_HEX = 172; // so pode descer
 const hex = new Set();
 for (const { css } of lerCss()) for (const m of css.matchAll(/#[0-9a-f]{3,6}\b/gi)) hex.add(m[0].toLowerCase());
 ok("hex distintos <= " + LIMITE_HEX, hex.size <= LIMITE_HEX, hex.size);
 console.log("  hex distintos: " + hex.size);
+
+/* ---------- conferencia das telas: toda cor de texto com AA no branco ---------- */
+for (const { arquivo, css } of lerCss())
+  for (const m of css.matchAll(/(?<![\w-])color:\s*(#[0-9a-f]{6})\b/gi))
+    ok(arquivo + " texto " + m[1] + " >= 4,5:1", contraste(m[1].toLowerCase(), "#ffffff") >= 4.5, contraste(m[1].toLowerCase(), "#ffffff").toFixed(2));
+for (const { arquivo, css } of lerCss()) ok(arquivo + " sem #17457f", !css.toLowerCase().includes("#17457f"));
 
 console.log(falhas ? falhas + " falha(s)" : "design-sistema: tudo ok");
 process.exit(falhas ? 1 : 0);

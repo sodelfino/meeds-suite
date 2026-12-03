@@ -434,7 +434,7 @@
      * de relance o mesmo tipo de aviso em qualquer lugar do modulo. */
     ".ex-nao-consta { background:#fffbeb; border:1px solid #fde68a; color:#78350f; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:13px; line-height:1.55; }",
     ".ex-nao-consta b { color:#92400e; }",
-    ".ex-contagem { font-size:11px; color:#94a3b8; padding:8px 0 0; }",
+    ".ex-contagem { font-size:11px; color:var(--ms-texto-3); padding:8px 0 0; }",
 
     /* Uma classe so para esconder, usada no lugar de mexer em
      * `style.display` item a item: com quase dois mil elementos, trocar

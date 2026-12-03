@@ -207,7 +207,7 @@
     ".msmod-btn.principal.substituir:hover { background:#7d4700; border-color:#7d4700; }",
     ".msmod-btn.perigo { color:var(--ms-carimbo); border-color:#e6c3c3; }",
     ".msmod-btn.perigo:hover { background:#fdeaea; border-color:#c96b6b; }",
-    ".msmod-dica { font-size:11px; color:#7c8c88; margin-top:7px; line-height:1.45; }",
+    ".msmod-dica { font-size:11px; color:var(--ms-texto-3); margin-top:7px; line-height:1.45; }",
     ".msmod-vazio { font-size:12px; color:#5b6c68; line-height:1.5; margin-bottom:8px; }",
     ".msmod-salvos[hidden] { display:none; }",
   ].join("\n");

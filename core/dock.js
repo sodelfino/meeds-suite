@@ -311,7 +311,7 @@
     "}",
     ".ms-aviso-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 12px 14px 0; }",
     ".ms-aviso-titulo { font-size: 13px; font-weight: 600; color: var(--ms-tinta-escura); line-height: 1.3; }",
-    ".ms-aviso-fechar { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 2px; flex-shrink: 0; }",
+    ".ms-aviso-fechar { background: none; border: none; color: var(--ms-texto-3); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 2px; flex-shrink: 0; }",
     ".ms-aviso-fechar:hover { color: #475569; }",
     ".ms-aviso-corpo { padding: 6px 14px 12px; font-size: 13px; line-height: 1.5; color: #16221f; }",
     ".ms-aviso-acoes { display: flex; gap: 8px; padding: 0 14px 12px; }",
