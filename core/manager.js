@@ -35,14 +35,14 @@
     /* Visual de 2.75.0 (pedido de 13/11/2026): cabecalho branco com a
      * marca, abas em pilula, funcoes em cartoes com icone colorido e
      * frase curta, interruptor azul-petroleo. Mesma paleta da lateral. */
-    ".msm-modal { background:#fff; border-radius:20px; width:100%; max-width:560px; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px rgba(15,23,42,.35); font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; color:#1f2a37; }",
+    ".msm-modal { background:#fff; border-radius:20px; width:100%; max-width:560px; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px rgba(15,23,42,.35); font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color:#1f2a37; }",
 
     /* cabecalho */
     ".msm-head { background:#fff; padding:18px 20px 0; flex-shrink:0; }",
     ".msm-head-topo { display:flex; align-items:center; gap:12px; }",
     ".msm-sigla { width:40px; height:40px; border-radius:12px; background:#0b7285; color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex:none; }",
     ".msm-head-txt { flex:1; min-width:0; }",
-    ".msm-head h2 { margin:0; font-size:18px; font-weight:700; color:#1f2a37; }",
+    ".msm-head h2 { margin:0; font-size:20px; font-weight:700; color:#1f2a37; }",
     ".msm-head .msm-sub { margin:2px 0 0; font-size:13px; color:#5b6573; }",
     ".msm-fechar { background:#f1f3f5; border:none; color:#5b6573; width:40px; height:40px; border-radius:12px; cursor:pointer; font-size:16px; flex-shrink:0; }",
     ".msm-fechar:hover { background:#e9ecef; }",
@@ -95,25 +95,25 @@
     "@media (prefers-reduced-motion: reduce) { .msm-slider, .msm-slider::before { transition:none; } }",
 
     /* fichas (medicos / unidades) */
-    ".msm-ficha { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #f3f6f9; font-size:12.5px; }",
+    ".msm-ficha { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #f3f6f9; font-size:13px; }",
     ".msm-ficha:last-of-type { border-bottom:none; }",
     ".msm-ficha-dados { flex:1; min-width:0; }",
     ".msm-ficha-nome { font-weight:700; color:#16221f; }",
-    ".msm-ficha-doc { font-size:10.5px; color:var(--ms-texto-3); font-family:ui-monospace,Menlo,monospace; margin-top:2px; }",
+    ".msm-ficha-doc { font-size:11px; color:var(--ms-texto-3); font-family:ui-monospace,Menlo,monospace; margin-top:2px; }",
     ".msm-remover { background:none; border:none; color:#a12626; cursor:pointer; font-size:11px; flex-shrink:0; }",
     ".msm-remover:hover { text-decoration:underline; }",
     ".msm-vazio { font-size:12px; color:var(--ms-texto-3); font-style:italic; padding:10px 0; }",
 
     /* formulario recolhivel */
-    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha); color:var(--ms-tinta-escura); border-radius:9px; padding:10px; font-size:12.5px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
+    ".msm-abrir-form { width:100%; background:var(--ms-tinta-fundo); border:1.4px dashed var(--ms-linha); color:var(--ms-tinta-escura); border-radius:9px; padding:10px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; margin-top:12px; }",
     ".msm-abrir-form:hover { background:#e8f0f8; }",
     ".msm-form { margin-top:12px; padding:13px; border:1px solid #e2e8f0; border-radius:10px; background:#fbfcfe; }",
     ".msm-form[hidden] { display:none; }",
     ".msm-form-grade { display:grid; grid-template-columns:1fr 1fr; gap:9px; }",
-    ".msm-form label { display:block; font-size:10.5px; font-weight:700; color:#5b6672; margin-bottom:3px; }",
-    ".msm-form input { width:100%; box-sizing:border-box; padding:8px 9px; border:1px solid #d8dfe6; border-radius:7px; font-size:12.5px; }",
+    ".msm-form label { display:block; font-size:11px; font-weight:700; color:#5b6672; margin-bottom:3px; }",
+    ".msm-form input { width:100%; box-sizing:border-box; padding:8px 9px; border:1px solid #d8dfe6; border-radius:7px; font-size:13px; }",
     ".msm-largo { grid-column:1 / -1; }",
-    ".msm-dica { font-size:10.5px; color:#9aa5b1; margin-top:4px; line-height:1.45; }",
+    ".msm-dica { font-size:11px; color:#9aa5b1; margin-top:4px; line-height:1.45; }",
     ".msm-form-acoes { display:flex; gap:8px; margin-top:11px; }",
 
     ".msm-btn { background:#0b7285; color:#fff; border:none; border-radius:10px; padding:10px 16px; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer; flex:none; }",
@@ -123,16 +123,16 @@
 
     /* rodape discreto da aba */
     ".msm-rodape-aba { margin-top:16px; padding-top:12px; border-top:1px solid #eef2f6; font-size:11px; color:var(--ms-texto-3); line-height:1.6; }",
-    ".msm-link { background:none; border:none; color:#0b7285; cursor:pointer; font-size:12.5px; font-family:inherit; font-weight:600; padding:0; text-decoration:none; }",
+    ".msm-link { background:none; border:none; color:#0b7285; cursor:pointer; font-size:13px; font-family:inherit; font-weight:600; padding:0; text-decoration:none; }",
     ".msm-link:hover { color:#095c6b; text-decoration:underline; }",
     /* Discreto de proposito: sem titulo, sem texto explicando o que faz. */
     ".msm-noturno-linha { text-align:right; margin-top:4px; }",
-    ".msm-noturno { background:none; border:none; color:#c3cad2; cursor:pointer; font-size:9.5px; font-family:inherit; padding:2px; }",
+    ".msm-noturno { background:none; border:none; color:#c3cad2; cursor:pointer; font-size:11px; font-family:inherit; padding:2px; }",
     ".msm-noturno:hover { color:var(--ms-texto-3); }",
     ".msm-noturno[aria-pressed='true'] { color:#0f766e; font-weight:700; }",
 
     /* mensagens */
-    ".msm-aviso, .msm-ok, .msm-erro { font-size:11.5px; line-height:1.55; padding:10px 12px; border-radius:9px; margin:10px 0; }",
+    ".msm-aviso, .msm-ok, .msm-erro { font-size:12px; line-height:1.55; padding:10px 12px; border-radius:9px; margin:10px 0; }",
     ".msm-aviso { background:#fff4e2; border:1px solid #f5d9ac; color:#8a5200; }",
     ".msm-aviso strong { display:block; margin-bottom:3px; }",
     ".msm-ok { background:#e6f6f2; border:1px solid #b6e3d8; color:#0b6a62; }",
@@ -146,13 +146,13 @@
     ".msm-versao-num { font-size:13px; opacity:.92; margin-top:2px; }",
     ".msm-versao-estado { background:rgba(255,255,255,.16); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:600; white-space:nowrap; }",
     ".msm-versao-estado.msm-versao-nova { background:#fff; color:#0b5a66; }",
-    ".msm-versao-linha { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 4px 0; font-size:12.5px; color:#5b6573; }",
+    ".msm-versao-linha { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 4px 0; font-size:13px; color:#5b6573; }",
     ".msm-escopo { padding-top:4px; font-size:12px; }",
     ".msm-escopo:empty { display:none; }",
     ".msm-cartao { margin-top:14px; border:1px solid #e3e7ec; border-radius:14px; overflow:hidden; }",
     ".msm-linha { display:flex; align-items:center; gap:12px; padding:14px; border-bottom:1px solid #eef1f4; }",
     ".msm-linha:last-child { border-bottom:none; }",
-    ".msm-linha-ico { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:none; font-size:18px; }",
+    ".msm-linha-ico { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:none; font-size:20px; }",
     ".msm-linha-txt { flex:1; min-width:0; }",
     ".msm-linha-titulo { font-size:14px; font-weight:700; color:#1f2a37; }",
     ".msm-linha-sub { font-size:13px; color:#5b6573; line-height:1.45; margin-top:2px; }",

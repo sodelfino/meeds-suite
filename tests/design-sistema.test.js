@@ -100,5 +100,12 @@ for (const { arquivo, fonte } of arquivosDoEscopo())
     ![...PROIBIDAS_T1, ...PROIBIDAS_T2].some((c) => new RegExp("\\.style\\.\\w+\\s*=\\s*[\"']" + c, "i").test(fonte)));
 ok("aviso sem faixa lateral", !/\.ms-aviso\s*\{[^}]*border-left:\s*4px/.test(dock.replace(/",\s*"/g, "")));
 
+/* ---------- Task 3: escala de fonte ---------- */
+const FONTES = [11, 12, 13, 14, 16, 20, 24, 34];
+for (const { arquivo, css } of lerCss())
+  for (const m of css.matchAll(/font-size:\s*([\d.]+)px/g))
+    ok(arquivo + " font-size " + m[1], FONTES.includes(Number(m[1])));
+for (const { arquivo, css } of lerCss()) ok(arquivo + " sem Inter", !/font-family:\s*Inter/i.test(css));
+
 console.log(falhas ? falhas + " falha(s)" : "design-sistema: tudo ok");
 process.exit(falhas ? 1 : 0);

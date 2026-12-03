@@ -345,7 +345,7 @@
           "html,body{margin:0;height:100%;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;}" +
           "body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;" +
           "background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;text-align:center;padding:20px;}" +
-          "h1{margin:0;font-size:20px;}p{margin:0;font-size:15px;opacity:.95;}" +
+          "h1{margin:0;font-size:20px;}p{margin:0;font-size:16px;opacity:.95;}" +
           "small{opacity:.8;font-size:12px;}" +
           "</style></head><body>" +
           "<h1>" + escapar(o.titulo || "Paciente na fila") + "</h1>" +

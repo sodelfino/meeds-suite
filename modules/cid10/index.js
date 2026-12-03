@@ -90,8 +90,8 @@
     ".cid-sug-item:hover, .cid-sug-item.cid-sug-focado { background:#e8f0f8; }",
     ".cid-sug-cod { font-family:ui-monospace,Menlo,monospace; font-weight:700; color:var(--ms-tinta-escura); flex-shrink:0; }",
     ".cid-sug-desc { color:#16221f; }",
-    ".cid-sug-vazio { padding:9px 10px; font-size:11.5px; color:var(--ms-texto-3); font-style:italic; }",
-    ".cid-sug-rodape { padding:6px 10px; font-size:10.5px; color:#9aa5b1; border-top:1px solid #f1f5f9; background:#fafbfc; }",
+    ".cid-sug-vazio { padding:9px 10px; font-size:12px; color:var(--ms-texto-3); font-style:italic; }",
+    ".cid-sug-rodape { padding:6px 10px; font-size:11px; color:#9aa5b1; border-top:1px solid #f1f5f9; background:#fafbfc; }",
   ].join("\n");
 
   function escapeHtml(str) {

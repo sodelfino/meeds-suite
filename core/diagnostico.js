@@ -160,7 +160,7 @@
     ".msd-corpo { padding:16px 18px; font-size:13px; line-height:1.6; color:#16221f; }",
     ".msd-corpo ol, .msd-corpo ul { margin:10px 0; padding-left:20px; }",
     ".msd-corpo li { margin-bottom:5px; }",
-    ".msd-lista-scripts { background:#fff7ed; border:1px solid #fed7aa; border-radius:9px; padding:10px 12px; margin:10px 0; font-size:12.5px; }",
+    ".msd-lista-scripts { background:#fff7ed; border:1px solid #fed7aa; border-radius:9px; padding:10px 12px; margin:10px 0; font-size:13px; }",
     ".msd-lista-scripts li { color:#8a5200; }",
     ".msd-rodape { display:flex; justify-content:flex-end; gap:8px; padding:12px 18px; border-top:1px solid #eef2f6; }",
     ".msd-btn { background:#0b7285; color:#fff; border:none; border-radius:9px; padding:10px 16px; font-size:13px; font-weight:700; cursor:pointer; }",

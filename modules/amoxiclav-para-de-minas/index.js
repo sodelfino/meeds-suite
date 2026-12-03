@@ -90,10 +90,10 @@
     "#ac-body input:focus { outline:none; border-color:#0b7285; box-shadow:0 0 0 3px rgba(11,114,133,.15); }",
     /* resumo do que veio sozinho */
     ".ac-auto { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }",
-    ".ac-chip { font-size:12.5px; background:#e6f4f5; color:#0b5a66; border:1px solid #b6dde1; border-radius:999px; padding:4px 10px; }",
+    ".ac-chip { font-size:13px; background:#e6f4f5; color:#0b5a66; border:1px solid #b6dde1; border-radius:999px; padding:4px 10px; }",
     ".ac-chip.ac-falta { background:#fff4e2; color:#8a5200; border-color:#f1d7ae; }",
     ".ac-chip b { font-weight:700; }",
-    "button.ac-link { background:none; border:none; color:#0b7285; font-size:12.5px; font-weight:700; cursor:pointer; padding:4px 6px; margin-left:auto; }",
+    "button.ac-link { background:none; border:none; color:#0b7285; font-size:13px; font-weight:700; cursor:pointer; padding:4px 6px; margin-left:auto; }",
     /* escolhas grandes, um clique */
     ".ac-opcoes { display:grid; grid-template-columns:1fr 1fr; gap:6px; }",
     ".ac-op { position:relative; display:flex; align-items:center; gap:8px; font-size:13px; line-height:1.3; color:#16221f; cursor:pointer; padding:8px 10px; border:1px solid #dde2e7; border-radius:10px; background:#fff; }",
@@ -102,7 +102,7 @@
     ".ac-op:has(input:checked) { border-color:#0b7285; background:#e6f4f5; font-weight:600; }",
     ".ac-op:has(input:focus-visible) { box-shadow:0 0 0 3px rgba(11,114,133,.25); }",
     ".ac-sim-nao { display:grid; grid-template-columns:120px 120px 1fr; gap:8px; align-items:center; }",
-    "details.ac-mais summary { cursor:pointer; font-size:12.5px; font-weight:700; color:#0b7285; padding:2px 0; }",
+    "details.ac-mais summary { cursor:pointer; font-size:13px; font-weight:700; color:#0b7285; padding:2px 0; }",
     "details.ac-mais[open] summary { margin-bottom:8px; }",
     ".ac-oculto { display:none !important; }",
     "#ac-erro { display:none; background:#fde8e8; border:1px solid #f0b8b8; color:#a12626; font-size:13px; padding:10px 14px; border-radius:12px; margin:6px 0; line-height:1.5; }",

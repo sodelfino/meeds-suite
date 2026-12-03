@@ -85,12 +85,12 @@
   const CSS = [
     ".tut-modal { background:#fff; border-radius:20px; width:100%; max-width:440px; box-shadow:0 24px 60px rgba(15,23,42,.35); overflow:hidden; }",
     ".tut-head { background:#fff; color:#1f2a37; padding:16px 18px; border-bottom:1px solid #eef1f4; display:flex; align-items:center; justify-content:space-between; gap:12px; }",
-    ".tut-head h2 { margin:0; font-size:15px; color:#1f2a37; font-weight:700; }",
+    ".tut-head h2 { margin:0; font-size:16px; color:#1f2a37; font-weight:700; }",
     ".tut-fechar { background:#f1f3f5; border:none; color:#5b6573; width:36px; height:36px; border-radius:10px; font-size:13px; cursor:pointer; flex-shrink:0; }",
     ".tut-fechar:hover { background:#e9ecef; }",
     ".tut-corpo { padding:20px 18px; }",
     ".tut-icone { font-size:34px; line-height:1; margin-bottom:10px; }",
-    ".tut-titulo-passo { font-size:15px; font-weight:700; color:#0f172a; margin-bottom:8px; }",
+    ".tut-titulo-passo { font-size:16px; font-weight:700; color:#0f172a; margin-bottom:8px; }",
     ".tut-texto { font-size:13px; color:#334155; line-height:1.6; }",
     /* Barra de progresso: mesma linguagem visual de core/guia.js
        (`.msg-barra`/`.msg-preenchido`) — dois lugares diferentes, mesma
@@ -98,7 +98,7 @@
     ".tut-progresso-linha { display:flex; align-items:center; gap:9px; margin-top:18px; }",
     ".tut-barra { flex:1; height:5px; border-radius:99px; background:#e2e8f0; overflow:hidden; }",
     ".tut-preenchido { height:100%; background:#0b7285; border-radius:99px; transition:width .2s ease; }",
-    ".tut-contagem { font-size:10.5px; font-weight:700; color:#64748b; white-space:nowrap; }",
+    ".tut-contagem { font-size:11px; font-weight:700; color:#64748b; white-space:nowrap; }",
     "@media (prefers-reduced-motion: reduce) { .tut-preenchido { transition:none; } }",
     ".tut-rodape { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 18px; border-top:1px solid #f1f5f9; }",
     ".tut-pular { background:none; border:none; color:#64748b; font-size:12px; font-family:inherit; cursor:pointer; padding:6px 4px; }",

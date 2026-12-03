@@ -24,7 +24,7 @@
 
   const ESTILO = [
     ".msc-caixa { background:#fff; color:#16221f; border-radius:12px; width:min(420px, calc(100vw - 32px)); margin:auto; padding:20px 20px 16px; box-shadow:0 12px 36px rgba(15,23,42,.35); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif; }",
-    ".msc-titulo { font-size:15px; font-weight:800; line-height:1.3; margin:0 0 8px; }",
+    ".msc-titulo { font-size:16px; font-weight:800; line-height:1.3; margin:0 0 8px; }",
     ".msc-texto { font-size:13px; line-height:1.5; color:#46525f; margin:0 0 18px; }",
     ".msc-acoes { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }",
     ".msc-acoes button { font-family:inherit; font-size:13px; font-weight:700; border-radius:8px; padding:9px 14px; cursor:pointer; }",
