@@ -74,29 +74,29 @@
     "#dock {",
     "  position: fixed; right: 16px; bottom: 24px; z-index: " + Z_BASE + ";",
     "  display: flex; flex-direction: column-reverse; align-items: stretch; gap: 4px;",
-    "  background: #fff; border: 1px solid #e3e7ec; border-radius: 20px; padding: 8px;",
+    "  background: #fff; border: 1px solid var(--ms-linha); border-radius: 20px; padding: 8px;",
     "  box-shadow: 0 12px 32px rgba(15,23,42,.16); min-width: 208px;",
     "  max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain;",
     "}",
     "#dock[hidden] { display: none; }",
     "#dock.ms-recolhido { min-width: 0; }",
 
-    ".ms-marca { display: flex; align-items: center; gap: 10px; padding: 4px 6px 8px; color: #1f2a37; font-size: 14px; font-weight: 700; white-space: nowrap; }",
-    ".ms-marca-sigla { flex: none; width: 36px; height: 36px; border-radius: 12px; background: #0b7285; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }",
+    ".ms-marca { display: flex; align-items: center; gap: 10px; padding: 4px 6px 8px; color: var(--ms-texto); font-size: 14px; font-weight: 700; white-space: nowrap; }",
+    ".ms-marca-sigla { flex: none; width: 36px; height: 36px; border-radius: 12px; background: var(--ms-tinta); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }",
     "#dock.ms-recolhido .ms-marca { justify-content: center; padding: 2px 0 6px; }",
     "#dock.ms-recolhido .ms-marca-nome { display: none; }",
 
     ".ms-btn {",
     "  display: flex; align-items: center; justify-content: flex-start; gap: 12px;",
-    "  background: transparent; color: #1f2a37; border: none; border-radius: 12px;",
+    "  background: transparent; color: var(--ms-texto); border: none; border-radius: 12px;",
     "  min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; cursor: pointer;",
     "  box-shadow: none; line-height: 1.2; white-space: nowrap; text-align: left; width: 100%;",
     "  transition: background .12s ease, box-shadow .12s ease, transform .12s ease;",
     "}",
-    ".ms-btn:hover { background: #f1f3f5; }",
+    ".ms-btn:hover { background: var(--ms-fundo-2); }",
     /* O botao afunda um pouco no clique: confirma o toque sem mudar a area
      * clicavel (transform nao mexe no layout, so no desenho). */
-    ".ms-btn:active { background: #e9ecef; transform: scale(.98); }",
+    ".ms-btn:active { background: var(--ms-fundo-3); transform: scale(.98); }",
     /* Recolhida: so o icone, num quadrado de 48px. */
     "#dock.ms-recolhido .ms-btn { width: 48px; height: 48px; min-height: 48px; padding: 0; justify-content: center; }",
     "#dock.ms-recolhido .ms-rot { display: none; }",
@@ -121,10 +121,10 @@
     ".ms-btn.ms-ativo .ms-ico svg path, .ms-btn.ms-ativo .ms-ico svg circle { stroke: #fff; }",
     ".ms-btn.ms-ativo .ms-ico svg path:first-child { fill: rgba(255,255,255,.3); }",
     /* Ponto azul-petroleo: saiu versao nova (engrenagem). */
-    ".ms-btn.ms-tem-novidade .ms-ico::after { content: ''; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: #0b7285; border: 2px solid #fff; }",
-    ".ms-btn.ms-btn-engrenagem { color: #5b6573; margin-top: 9px; }",
+    ".ms-btn.ms-tem-novidade .ms-ico::after { content: ''; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--ms-tinta); border: 2px solid #fff; }",
+    ".ms-btn.ms-btn-engrenagem { color: var(--ms-texto-2); margin-top: 9px; }",
     /* Divisoria acima dos ajustes: separa as funcoes do rodape. */
-    ".ms-btn.ms-btn-engrenagem::before { content: ''; position: absolute; top: -6px; left: 8px; right: 8px; height: 1px; background: #e3e7ec; }",
+    ".ms-btn.ms-btn-engrenagem::before { content: ''; position: absolute; top: -6px; left: 8px; right: 8px; height: 1px; background: var(--ms-linha); }",
 
     /* --- caixa recolhida ---------------------------------------------
      * Com todas as funcoes ligadas a pilha ocupa boa parte da lateral.
@@ -145,8 +145,8 @@
      *    mesmo com o mouse por cima. A regra abaixo carrega o #dock so
      *    para ganhar da regra de hover na especificidade — sem isso, o
      *    hover ressuscitaria botoes que o modulo desligou. */
-    ".ms-btn.ms-alca { background: #f1f3f5; color: #5b6573; font-size: 20px; font-weight: 700; }",
-    ".ms-btn.ms-alca:hover { background: #e9ecef; }",
+    ".ms-btn.ms-alca { background: var(--ms-fundo-2); color: var(--ms-texto-2); font-size: 20px; font-weight: 700; }",
+    ".ms-btn.ms-alca:hover { background: var(--ms-fundo-3); }",
     "#dock .ms-btn[hidden] { display: none; }",
 
     /* --- translucidez em repouso ------------------------------------

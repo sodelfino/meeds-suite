@@ -43,7 +43,7 @@
    * "O que a unidade oferece" e verde; contexto e orientacoes, azul-
    * petroleo. --msam-cor pinta borda, cabecalho, botao e caixa de ciencia. */
   const CSS_MODAL = [
-    ".msam-modal { --msam-cor: #0B7285; --msam-cor-apagada: #A5CDD3;",
+    ".msam-modal { --msam-cor: var(--ms-tinta); --msam-cor-apagada: #A5CDD3;",
     "  background: #fff; color: #3B4552; width: 100%; max-width: 720px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px);",
     "  display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 3px solid var(--msam-cor);",
     "  box-shadow: 0 24px 60px rgba(0,0,0,.35); font-size: 16px; line-height: 1.45; }",
@@ -67,7 +67,7 @@
     ".msam-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }",
     ".msam-naoPode .msam-n { background: #D43F3F; color: #fff; font-weight: 700; font-size: 13px; }",
     ".msam-lista em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: #6B7683; margin-top: 4px; }",
-    ".msam-contexto { padding: 14px 16px; border-radius: 10px; background: #E6F4F5; border: 1px solid #B6DDE1; }",
+    ".msam-contexto { padding: 14px 16px; border-radius: 10px; background: var(--ms-tinta-fundo); border: 1px solid #B6DDE1; }",
     ".msam-rodape { border-top: 1px solid #ECEFF1; padding: 14px 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: none; }",
     ".msam-contador { font-size: 13px; color: #6B7683; margin-right: auto; }",
     ".msam-ack { display: flex; gap: 10px; align-items: center; font-weight: 600; cursor: pointer; }",
