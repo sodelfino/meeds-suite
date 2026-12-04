@@ -288,7 +288,9 @@ const atendimentoDe = (razao) => ({ id: ID, cliente: { razaoSocialNome: razao } 
   t.ir("/atendimento/" + ID);
   ok("sem rede, vínculo Macaé e 'Barbacena' em outro canto da tela: nenhum aviso", t.visiveis().length === 0);
   t.rede(atendimentoDe("PREFEITURA MUNICIPAL DE MACAÉ"));
-  ok("com rede dizendo Macaé: nenhum aviso", t.visiveis().length === 0);
+  /* Desde 04/12/2026 o centro de saúde de Macaé tem o lembrete de
+   * solicitações; o que importa aqui é não ser o aviso de Barbacena. */
+  ok("com rede dizendo Macaé: nenhum aviso de Barbacena", t.visiveis().every((a) => !/Barbacena/.test(a.spec.titulo)));
 }
 
 /* 10. A rede decide: se ela disse "outro municipio", a tela nao desempata. */
@@ -444,12 +446,14 @@ const PMM = "PREFEITURA MUNICIPAL DE MACAÉ";
 function macae(linhas, opts) {
   const t = carregar();
   t.ctx.linhas = linhas;
+  if (opts && opts.sexo) t.ctx.sexo = opts.sexo;
   t.ir("/atendimento/" + ID);
   if (!opts || opts.rede !== false) t.rede(atendimentoDe(PMM));
   t.passar(3100);
   return t;
 }
 const textoDe = (a) => [a.spec.titulo].concat(a.spec.corpo).join("\n");
+const LEMBRETE = /indicação clínica, motivo da solicitação e, sempre que possível, CID-10/;
 
 [
   ["UPA UNIDADE DE PRONTO ATENDIMENTO BARRA", "UPA Barra"],
@@ -475,7 +479,44 @@ const textoDe = (a) => [a.spec.titulo].concat(a.spec.corpo).join("\n");
 }
 {
   const t = macae([PMM, "CENTRO DE SAUDE MOACYR SANTOS"]);
-  ok("Macaé, unidade SEM regra (Moacyr Santos): nenhum aviso", t.visiveis().length === 0);
+  const v = t.visiveis();
+  ok("Macaé, unidade SEM regra própria (Moacyr Santos): só o lembrete de solicitações", v.length === 1 &&
+     /solicitação de exames, procedimentos e encaminhamentos/.test(v[0].spec.titulo) && LEMBRETE.test(textoDe(v[0])));
+}
+/* Pedido de 04/12/2026 (Ofício SEMUSA 38246/2026): lembrete de indicação
+ * clínica, motivo e CID-10 nas solicitações — só em ambulatório, clínica,
+ * UBS e ESF de Macaé; nunca em UPA, pronto socorro ou hospital. */
+[
+  ["UBS LAGOMAR", "UBS"],
+  ["ESF MALVINAS", "ESF"],
+  ["UBS/ESF BOSQUE AZUL", "UBS/ESF"],
+  ["CLINICA DO AUTISTA", "clínica"],
+  ["CENTRO DE ESPECIALIDADES DONA ALBA", "ambulatório de especialidades"],
+].forEach(([unidade, rotulo]) => {
+  /* Várias destas estão na regra ginecológica (só sexo F): com o sexo
+   * na tela, as duas regras entram no mesmo aviso. */
+  const v = macae([PMM, unidade], { sexo: "F" }).visiveis();
+  ok("Macaé, " + rotulo + ": tem o lembrete de solicitações", v.length === 1 && LEMBRETE.test(textoDe(v[0])));
+});
+{
+  const v = macae([PMM, "UBS LAGOMAR"], { sexo: "M" }).visiveis();
+  ok("Macaé, UBS, paciente masculino: lembrete junto com a regra de UBS", v.length === 1 && LEMBRETE.test(textoDe(v[0])) &&
+     /campo aberto da Memed/.test(textoDe(v[0])));
+}
+[
+  "UPA UNIDADE DE PRONTO ATENDIMENTO BARRA",
+  "UPA UNIDADE DE PRONTO ATENDIMENTO LAGOMAR",
+  "PRONTO SOCORRO MUNICIPAL IMBETIBA",
+  "PRONTO SOCORRO PARQUE AEROPORTO",
+  "HOSPITAL PUBLICO MUNICIPAL DE MACAE",
+  "HPM HOSPITAL PUBLICO DE MACAE",
+].forEach((unidade) => {
+  const v = macae([PMM, unidade]).visiveis();
+  ok("Macaé, " + unidade + ": SEM o lembrete de solicitações", v.every((a) => !LEMBRETE.test(textoDe(a))));
+});
+{
+  const v = macae(["PREFEITURA MUNICIPAL DE PARÁ DE MINAS", "UBS WALTER MARTINS"], { rede: false }).visiveis();
+  ok("UBS de outra cidade: SEM o lembrete de Macaé", v.length === 1 && !LEMBRETE.test(textoDe(v[0])));
 }
 {
   const t = macae([PMM, "UPA UNIDADE DE PRONTO ATENDIMENTO BARRA DE SAO JOAO"]);
@@ -1082,12 +1123,17 @@ Object.keys(DADOS.municipios).forEach((nome) => {
   casos.forEach(({ rotulo, unidade }) => {
     const t = carregar();
     t.ctx.sexo = unidade && unidade.regra.apenasSexo;
-    t.ctx.linhas = ["PREFEITURA MUNICIPAL DE " + nome].concat(unidade ? [unidade.regra.nomes[0]] : []);
+    /* Regra da cidade com excetoUnidades só vale com unidade lida e fora
+     * da lista: o caso da cidade usa um centro de saúde qualquer. */
+    const exceto = regraMun.excetoUnidades || null;
+    const linhaUnidade = unidade ? unidade.regra.nomes[0] : exceto ? "CENTRO DE SAUDE QUALQUER" : null;
+    t.ctx.linhas = ["PREFEITURA MUNICIPAL DE " + nome].concat(linhaUnidade ? [linhaUnidade] : []);
+    const cidadeFora = !!exceto && exceto.some((p) => new RegExp("^" + p + "\\b", "i").test(linhaUnidade));
     t.ir("/atendimento/" + ID);
     t.passar(3100);
     const nomeUnidade = unidade ? unidade.regra.nomes[0] : "";
     const tipo = /^(UBS|ESF|PSF)\b/i.test(nomeUnidade) ? { chave: "UBS, ESF e PSF", regra: DADOS.tiposDeUnidade["UBS, ESF e PSF"] } : null;
-    const M = t.def._montarPassos(regraMun, unidade, tipo).passos.length;
+    const M = t.def._montarPassos(cidadeFora ? null : regraMun, unidade, tipo).passos.length;
     const m = modaisAbertos(t);
     ok(rotulo + ": modal com Passo 1 de " + M, m.length === 1 && t.avisos.length === 0 &&
        new RegExp("Passo 1 de " + M + "<").test(m[0].elemento.innerHTML), m.length && /Passo \d+ de \d+/.exec(m[0].elemento.innerHTML));

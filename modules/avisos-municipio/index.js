@@ -166,6 +166,28 @@
     return aplicavel === undefined ? undefined : aplicavel ? achada : null;
   }
 
+  /* Nome da unidade (ja normalizado) COMECA com o prefixo, palavra
+   * inteira: "ubs centro" e "ubs/esf x" sim, "ubsx" nao. */
+  function comeca(u, p) {
+    return u.indexOf(p) === 0 && (u.length === p.length || !/[a-z0-9]/.test(u.charAt(p.length)));
+  }
+
+  /* Regra da CIDADE com "excetoUnidades" (pedido de 04/12/2026, Macae:
+   * lembrete de solicitacoes so em ambulatorio, clinica, UBS e ESF, nunca
+   * em UPA, pronto socorro ou hospital). So vale com a unidade lida no
+   * Vinculos e nenhuma delas comecando com um dos prefixos. Sem unidade
+   * na tela: nao mostra — aviso de ambulatorio numa UPA seria pior. */
+  function cidadeVale(municipio, regraMun) {
+    const exceto = regraMun && regraMun.excetoUnidades;
+    if (!exceto) return true;
+    const Dom = raiz.MeedsSuiteDom;
+    const v = vinculo(Object.keys(regras()));
+    if (!v || v.cidades.length !== 1 || v.cidades[0] !== Dom.normalizarTexto(municipio) || !v.unidades.length) return false;
+    return !v.unidades.some(function (u) {
+      return exceto.some(function (p) { return comeca(u, Dom.normalizarTexto(p)); });
+    });
+  }
+
   /* TIPO de unidade (pedido de 13/11/2026): regra que vale para toda
    * unidade cujo nome no Vinculos COMECA com um dos prefixos ("UBS",
    * "ESF", "PSF"), palavra inteira — "ubs centro" e "ubs/esf x" sim,
@@ -176,9 +198,6 @@
     const Dom = raiz.MeedsSuiteDom;
     const v = vinculo(Object.keys(regras()));
     if (!v || v.cidades.length !== 1 || v.cidades[0] !== Dom.normalizarTexto(municipio)) return null;
-    const comeca = function (u, p) {
-      return u.indexOf(p) === 0 && (u.length === p.length || !/[a-z0-9]/.test(u.charAt(p.length)));
-    };
     const achados = Object.keys(tipos).filter(function (k) {
       return (tipos[k].prefixos || []).some(function (p) {
         const np = Dom.normalizarTexto(p);
@@ -433,7 +452,7 @@
     const unidade = unidadeDoVinculo(municipio, regraMun);
     if (unidade === undefined) return; // esperando o sexo aparecer na tela
     const tipo = tipoDaUnidade(municipio);
-    const passos = montarPassos(regraMun, unidade, tipo);
+    const passos = montarPassos(cidadeVale(municipio, regraMun) ? regraMun : null, unidade, tipo);
     if (!passos) return;
     const chave = municipio + "|" + (unidade ? unidade.chave : "") + (tipo ? "|" + tipo.chave : "");
     if (aberto && aberto.chave === chave) return;
