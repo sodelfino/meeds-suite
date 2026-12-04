@@ -67,6 +67,12 @@
     ".msam-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }",
     ".msam-naoPode .msam-n { background: #D43F3F; color: #fff; font-weight: 700; font-size: 13px; }",
     ".msam-lista em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: #6B7683; margin-top: 4px; }",
+    ".msam-destaque { border: 2px solid var(--ms-ambar); background: var(--ms-ambar-fundo); color: var(--ms-ambar); border-radius: 10px; padding: 12px 14px; margin: 0 0 16px; }",
+    ".msam-destaque strong { display: block; font-size: 16px; line-height: 1.3; margin: 0 0 8px; }",
+    ".msam-destaque ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }",
+    ".msam-destaque li { background: #fff; border-radius: 8px; padding: 8px 12px; color: #3B4552; font-weight: 600; }",
+    ".msam-destaque li::before { content: \"✓ \"; color: var(--ms-ambar); }",
+    ".msam-destaque small { display: block; font-size: 13px; margin-top: 8px; }",
     ".msam-contexto { padding: 14px 16px; border-radius: 10px; background: var(--ms-tinta-fundo); border: 1px solid #B6DDE1; }",
     ".msam-rodape { border-top: 1px solid #ECEFF1; padding: 14px 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: none; }",
     ".msam-contador { font-size: 13px; color: #6B7683; margin-right: auto; }",
@@ -138,7 +144,15 @@
 
   function temConteudo(r) {
     return !!(r && r.titulo &&
-      ((r.pode || []).length || (r.naoPode || []).length || (r.orientacoes || []).length));
+      ((r.pode || []).length || (r.naoPode || []).length || (r.orientacoes || []).length || temDestaque(r)));
+  }
+
+  /* QUADRO em destaque (pedido de 04/12/2026, Macae): { titulo, itens,
+   * nota?, substitui? } aparece emoldurado no topo de "Orientacoes". As
+   * orientacoes de outras partes que COMECAM com um texto de "substitui"
+   * saem, para nao competir com o quadro. */
+  function temDestaque(r) {
+    return !!(r && r.destaque && r.destaque.titulo && (r.destaque.itens || []).length);
   }
 
   /* UNIDADE, pelo "Vinculos" linha a linha: "PREFEITURA MUNICIPAL DE
@@ -235,6 +249,8 @@
     const juntar = function (f) {
       return partes.reduce(function (a, r) { return a.concat(f(r)); }, []);
     };
+    const destaques = partes.filter(temDestaque).map(function (r) { return r.destaque; });
+    const substitui = destaques.reduce(function (a, q) { return a.concat(q.substitui || []); }, []);
     const passos = [
       { tipo: "contexto", titulo: "Contexto", itens: juntar(function (r) {
         return typeof r.resumo === "string" && r.resumo ? [{ texto: r.resumo }] : [];
@@ -245,10 +261,12 @@
       { tipo: "pode", titulo: "O que a unidade oferece", itens: juntar(function (r) {
         return (r.pode || []).map(function (t) { return { texto: t }; });
       }) },
-      { tipo: "orientacoes", titulo: "Orientações", itens: juntar(function (r) {
-        return (r.orientacoes || []).map(function (t) { return { texto: t }; });
+      { tipo: "orientacoes", titulo: "Orientações", destaques: destaques, itens: juntar(function (r) {
+        return (r.orientacoes || []).filter(function (t) {
+          return !substitui.some(function (q) { return t.indexOf(q) === 0; });
+        }).map(function (t) { return { texto: t }; });
       }) },
-    ].filter(function (p) { return p.itens.length; });
+    ].filter(function (p) { return p.itens.length || (p.destaques || []).length; });
     if (!passos.length) return null;
     return { titulo: partes[partes.length - 1].titulo, passos: passos };
   }
@@ -293,7 +311,13 @@
         return "<div class=\"msam-contexto\"><span aria-hidden=\"true\">🏥</span> " + escapeHtml(it.texto) + "</div>";
       }).join("");
     }
-    return "<ol class=\"msam-lista\">" + p.itens.map(function (it, i) {
+    const quadros = (p.destaques || []).map(function (q) {
+      return "<div class=\"msam-destaque\"><strong>" + escapeHtml(q.titulo) + "</strong><ul>" +
+        q.itens.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") + "</ul>" +
+        (q.nota ? "<small>" + escapeHtml(q.nota) + "</small>" : "") + "</div>";
+    }).join("");
+    if (!p.itens.length) return quadros;
+    return quadros + "<ol class=\"msam-lista\">" + p.itens.map(function (it, i) {
       const marca = p.tipo === "naoPode" ? String(i + 1) : ICONE_PASSO[p.tipo];
       return "<li class=\"msam-" + p.tipo + "\"><span class=\"msam-n\" aria-hidden=\"true\">" + marca + "</span><div>" +
         escapeHtml(it.texto) + (it.fazer ? "<em>" + escapeHtml(it.fazer) + "</em>" : "") + "</div></li>";
