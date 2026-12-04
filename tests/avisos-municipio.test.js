@@ -83,6 +83,9 @@ const decodificar = (h) => h.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").repla
 const MARCA = { naoPode: "❌", pode: "✅", orientacoes: "📌" };
 function linhasDoPasso(html) {
   const linhas = [];
+  html.replace(/<div class="msam-destaque"><strong>([\s\S]*?)<\/strong><ul>([\s\S]*?)<\/ul>/g, (_, t, itens) => {
+    linhas.push("🟨 " + decodificar(t) + ": " + (itens.match(/<li>[\s\S]*?<\/li>/g) || []).map(decodificar).join("; "));
+  });
   html.replace(/<div class="msam-contexto">([\s\S]*?)<\/div>/g, (_, t) => { linhas.push(decodificar(t).trim()); });
   html.replace(/<li class="msam-(\w+)"><span[^>]*>[^<]*<\/span><div>([\s\S]*?)(?:<em>([\s\S]*?)<\/em>)?<\/div><\/li>/g,
     (_, tipo, t, f) => { linhas.push(MARCA[tipo] + " " + decodificar(t) + (f ? " → " + decodificar(f) : "")); });
@@ -453,7 +456,8 @@ function macae(linhas, opts) {
   return t;
 }
 const textoDe = (a) => [a.spec.titulo].concat(a.spec.corpo).join("\n");
-const LEMBRETE = /indicação clínica, motivo da solicitação e, sempre que possível, CID-10/;
+const LEMBRETE = /^🟨 Recomendação para solicitação de exames, procedimentos e encaminhamentos: Indicação clínica; Motivo da solicitação; CID-10, sempre que possível$/m;
+const REPETIDO = /Exames e encaminhamentos: resumo da história/;
 
 [
   ["UPA UNIDADE DE PRONTO ATENDIMENTO BARRA", "UPA Barra"],
@@ -502,6 +506,8 @@ const LEMBRETE = /indicação clínica, motivo da solicitação e, sempre que po
   const v = macae([PMM, "UBS LAGOMAR"], { sexo: "M" }).visiveis();
   ok("Macaé, UBS, paciente masculino: lembrete junto com a regra de UBS", v.length === 1 && LEMBRETE.test(textoDe(v[0])) &&
      /campo aberto da Memed/.test(textoDe(v[0])));
+  ok("Macaé, UBS: o quadro tira o item genérico que competia com ele", v.length === 1 && !REPETIDO.test(textoDe(v[0])) &&
+     /Sinal de alarme/.test(textoDe(v[0])));
 }
 [
   "UPA UNIDADE DE PRONTO ATENDIMENTO BARRA",
@@ -517,6 +523,7 @@ const LEMBRETE = /indicação clínica, motivo da solicitação e, sempre que po
 {
   const v = macae(["PREFEITURA MUNICIPAL DE PARÁ DE MINAS", "UBS WALTER MARTINS"], { rede: false }).visiveis();
   ok("UBS de outra cidade: SEM o lembrete de Macaé", v.length === 1 && !LEMBRETE.test(textoDe(v[0])));
+  ok("UBS de outra cidade: o item genérico de exames continua", v.length === 1 && REPETIDO.test(textoDe(v[0])));
 }
 {
   const t = macae([PMM, "UPA UNIDADE DE PRONTO ATENDIMENTO BARRA DE SAO JOAO"]);
