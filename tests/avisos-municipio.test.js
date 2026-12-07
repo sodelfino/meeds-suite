@@ -103,7 +103,13 @@ function comoAviso(o) {
   return { o, spec: { titulo, corpo } };
 }
 
-function carregar(dados) {
+/* localStorage do site; passar o mesmo a dois carregar() = recarregar a pagina. */
+function localStorageFalso() {
+  const m = {};
+  return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } };
+}
+
+function carregar(dados, armazenamento) {
   let definicao = null;
   const avisos = [];
   const overlays = [];
@@ -116,6 +122,7 @@ function carregar(dados) {
     relogio: 1000000,
     location: { pathname: "/pronto-atendimento" },
     MEEDS_AVISOS_MUNICIPIO: dados || DADOS,
+    localStorage: armazenamento || localStorageFalso(),
     MeedsSuite: { registerModule: (d) => { definicao = d; } },
     MeedsSuiteDecisao: { unicoOuNada: (l) => (l.length === 1 ? l[0] : null) },
   };
@@ -929,6 +936,21 @@ function reabreEmOutroAtendimento(t, id) {
      /❌ Paciente com sinal de alarme/.test(texto) && /❌ Casos eletivos → encaminhar para a UBS/.test(texto));
   ok("Franco da Rocha: também pede 'Li e estou ciente', sem 'Entendi'", /Li e estou ciente/.test(lerPassos(t.visiveis()[0].o).join("\n")) &&
      !/Entendi/.test(t.visiveis()[0].o.elemento.innerHTML));
+}
+
+/* 27b. Jam de 07/12/2026: a ciência voltava a cada F5 e a cada novo
+ *      atendimento (o Meeds abre o atendimento com navegação completa).
+ *      A regra é "uma vez por login": recarregar não pede de novo; o
+ *      login (que apaga o localStorage do site) pede. */
+{
+  const ls = localStorageFalso();
+  confirmarCiencia(abrirPara(carregar(null, ls)).overlays[0]);
+  const t = abrirPara(carregar(null, ls)); // F5 / navegação completa, mesmo atendimento
+  ok("ciência sobrevive ao recarregar a página (fica só o '!')", modaisAbertos(t).length === 0 && t.botao.visivel);
+  ok("...e a um novo atendimento aberto com navegação completa", reabreEmOutroAtendimento(t) === false);
+  t.ctx.MeedsSuiteAuth = { estaNaTelaDeLogin: () => true };
+  t.ir("/login");
+  ok("depois do login, pede a ciência de novo", modaisAbertos(abrirPara(carregar(null, ls))).length === 1);
 }
 
 /* 28. Achados do review de 13/11/2026: a ciência é por cidade/unidade, a

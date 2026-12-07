@@ -25,8 +25,21 @@
   let municipioPorAtendimento = {}; // id do atendimento -> nome do municipio (so memoria)
   let aberto = null;                // { id, municipio, chave, overlay, focoAnterior }
   let vistoDesde = {};              // id do atendimento -> quando a pagina dele apareceu
-  let entendidos = {};              // chave (municipio|unidade) -> true: ciencia confirmada (ate o login ou recarregar)
+  let entendidos = {};              // chave (municipio|unidade) -> true: ciencia confirmada (ate o proximo login)
   let revisavel = null;             // aviso ja confirmado do atendimento na tela: o "!" do dock reabre ele
+
+  /* A ciencia vale ate o proximo login, nao ate o F5: so na memoria ela
+   * sumia a cada recarga e a cada atendimento que o Meeds abre com
+   * navegacao completa (Jam de 07/12/2026). Fica no localStorage do site
+   * de proposito: o Meeds apaga o localStorage no logout (ver
+   * core/storage.js), que e exatamente o "ate o proximo login". */
+  const CHAVE_CIENCIA = "meeds-suite:avisos-municipio:ciencia";
+  function lerCiencia() {
+    try { return JSON.parse(localStorage.getItem(CHAVE_CIENCIA)) || {}; } catch (e) { return {}; }
+  }
+  function gravarCiencia() {
+    try { localStorage.setItem(CHAVE_CIENCIA, JSON.stringify(entendidos)); } catch (e) { /* modo privado: vale so nesta pagina */ }
+  }
 
   /* A leitura pela tela so vale depois deste tempo SEM resposta da rede.
    * A chamada do atendimento costuma chegar em menos de 1 s; esperar
@@ -386,6 +399,7 @@
       confirmar.addEventListener("click", function () {
         if (!ciente.checked) return;
         entendidos[chave] = true;
+        gravarCiencia();
         fechar();
       });
       (inicio ? overlay.$(".msam-modal") : ciente).focus(); // Confirmar comeca desabilitado: o foco vai para o que habilita
@@ -447,6 +461,7 @@
     const Auth = raiz.MeedsSuiteAuth;
     if (!Auth || typeof Auth.estaNaTelaDeLogin !== "function" || !Auth.estaNaTelaDeLogin()) return false;
     entendidos = {};
+    gravarCiencia();
     return true;
   }
 
@@ -525,6 +540,7 @@
 
     start: function (deps) {
       d = deps;
+      entendidos = lerCiencia();
       if (d.botao) {
         d.dock.adicionarEstilo(CSS_BOTAO);
         d.botao.definirClasse("msam-rever", true);
