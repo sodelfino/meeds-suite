@@ -126,6 +126,14 @@
         'Está no celular, mas quer instalar no computador? Abra o mesmo link no computador e escolha essa opção.'
       ]);
     }
+    function figura(item) {
+      const node = criar('figure');
+      const imagem = criar('img');
+      imagem.setAttribute('src', item.src);
+      imagem.setAttribute('alt', item.alt);
+      node.append(imagem, criar('figcaption', item.legenda));
+      return node;
+    }
     function conclusao() {
       titulo.textContent = 'Você confirmou que o Assistente apareceu';
       el('progresso').textContent = 'PRONTO PARA USAR';
@@ -136,6 +144,11 @@
       const manual = criar('a', 'Conhecer as ferramentas', 'botao');
       manual.setAttribute('href', conteudo.manual);
       corpo.append(manual);
+      if (estado.plataforma === 'computador') {
+        corpo.append(criar('h3', 'Atende no Meeds Doctor? Instale também o Meeds B', 'titulo-extra'));
+        corpo.append(criar('p', 'O Meeds B avisa quando entra paciente na fila do Pronto Atendimento e 5 minutos antes de cada consulta agendada. Usa o mesmo Tampermonkey: abra o link e confirme Instalar.'));
+        corpo.append(externo(conteudo.meedsB.link, 'botao secundario'), figura(conteudo.meedsB.imagem));
+      }
       acoes.append(botao('Voltar à conferência', () => agir({ tipo: 'voltar' }), 'botao secundario'));
       definirAjuda(['Para instalar em outro navegador ou aparelho, use Trocar aparelho. A instalação deve ser feita em cada navegador em que você usa o Meeds.']);
     }
@@ -154,14 +167,7 @@
       if (estado.plataforma === 'android' && passo.id !== 'navegador') corpo.append(criar('p', 'Android: roteiro ainda não validado em aparelho.', 'nota'));
       if (estado.plataforma === 'ios') corpo.append(criar('p', 'Este guia orienta o Safari. A instalação desta versão ainda precisa de conferência em iPhone/iPad.', 'nota'));
       if (passo.copiar) corpo.append(copiar(passo.copiar, true));
-      if (passo.imagem) {
-        const figura = criar('figure');
-        const imagem = criar('img');
-        imagem.setAttribute('src', passo.imagem);
-        imagem.setAttribute('alt', 'Exemplo do Assistente: a engrenagem fica abaixo dos botões das ferramentas, na lateral direita.');
-        figura.append(imagem, criar('figcaption', 'Procure a engrenagem. Os outros botões podem variar conforme as funções ligadas.'));
-        corpo.append(figura);
-      }
+      for (const item of passo.imagens || []) corpo.append(figura(item));
       acoes.append(botao('Voltar', () => agir({ tipo: 'voltar' }), 'botao secundario'));
       if (passo.id === 'conferir') {
         acoes.append(botao('Ainda não', () => { ajuda.open = true; ajuda.focus(); }, 'botao secundario'));

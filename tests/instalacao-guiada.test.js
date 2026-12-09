@@ -90,6 +90,19 @@ teste('Chrome e Edge levam ao guia ilustrado no passo de permissão', () => {
   }
   assert.equal(conteudo.guiaIlustrado, guia);
 });
+teste('passo de permissão mostra os prints e o Acesso a sites; Meeds B no fim do computador', () => {
+  for (const chave of ['chrome', 'edge']) {
+    const passo = conteudo.roteiros[chave].find(p => p.id === 'scripts');
+    assert.match(passo.texto, /Em todos os sites/);
+    assert.equal(passo.imagens.length, 2);
+    for (const img of passo.imagens) {
+      assert.ok(img.alt && img.legenda);
+      assert.ok(fs.existsSync(path.join(raiz, 'docs/instalar', img.src)), img.src);
+    }
+  }
+  assert.ok(fs.existsSync(path.join(raiz, 'docs/instalar', conteudo.meedsB.imagem.src)));
+  assert.match(conteudo.meedsB.link.href, /^https:\/\/raw\.githubusercontent\.com\/sodelfino\/meeds-b\/main\/dist\/meeds-b\.user\.js$/);
+});
 teste('raiz do site redireciona para a landing', () => {
   const html = fs.readFileSync(path.join(raiz, 'docs/index.html'), 'utf8');
   assert.match(html, /<meta http-equiv="refresh" content="0; url=instalar\/">/);
@@ -141,6 +154,7 @@ teste('controlador: seleção explícita, ajuda, confirmação e retorno da URL'
   assert.equal(ids['ajuda-etapa'].open, true);
   encontrar(ids.acoes,'Sim, apareceu').click();
   assert.equal(ids['titulo-etapa'].textContent, 'Você confirmou que o Assistente apareceu');
+  assert.ok(encontrar(ids['conteudo-etapa'],'Instalar o Meeds B (abre em nova aba)'));
   assert.match(win.location.hash, /etapa=conferir/);
   win.events.hashchange();
   assert.equal(ids['titulo-etapa'].textContent, 'Vamos conferir no Meeds?');

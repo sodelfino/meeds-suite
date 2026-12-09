@@ -2,6 +2,8 @@
 (function (raiz) {
   'use strict';
   const base = 'https://github.com/sodelfino/meeds-suite/releases/latest/download/';
+  const telas = '../manual/telas/';
+  const meedsB = 'https://raw.githubusercontent.com/sodelfino/meeds-b/main/dist/meeds-b.user.js';
   const repositorio = 'https://github.com/sodelfino/meeds-suite';
   const link = (rotulo, href) => ({ rotulo, href });
   const etapa = (id, titulo, texto, links, ajuda, extra) =>
@@ -16,12 +18,14 @@
     [link('Instalar o Assistente', base + 'meeds-suite.user.js')], ajudaInstalar,
     { continuar: 'Já instalei o Assistente' });
   const conferir = etapa('conferir', 'Vamos conferir no Meeds?',
-    'Abra o Meeds pelo endereço que você usa normalmente e faça login. Procure a engrenagem do Assistente no canto inferior direito. Ela apareceu?', [], [
+    'Abra o Meeds pelo endereço que você usa normalmente e faça login. Procure o painel do Assistente no canto direito, com Ajustes (a engrenagem). Ele apareceu?', [], [
       'Ainda na tela de login? Entre no Meeds: os botões só aparecem depois do login.',
       'Confira se a extensão está ligada, tem permissão para o site do Meeds e mostra o Assistente como ativo. Depois, recarregue o Meeds.',
       'No iPhone ou iPad, confira também a permissão do Userscripts para o Meeds no menu de extensões do Safari.',
       'Botões duplicados? Desative os scripts antigos ou a cópia duplicada no gerenciador. Preserve seus cadastros.'
-    ], { imagem: '../manual/telas/instalacao-dock.png' });
+    ], { imagens: [{ src: telas + 'instalacao-dock.png',
+      alt: 'Painel do Assistente Meeds no canto direito: Exames, REMUME, Notificação, Alarme de fila, Ajustes e Recolher.',
+      legenda: 'Procure Ajustes (a engrenagem). Os outros botões variam conforme as funções ligadas.' }] });
   const loja = (href) => etapa('extensao', 'Primeiro, instale o Tampermonkey',
     'O Tampermonkey permite que o Assistente funcione dentro do Meeds. Abra a loja do seu navegador, adicione a extensão e confirme a instalação. Depois, volte a esta página.',
     [link('Instalar Tampermonkey', href)], [
@@ -29,16 +33,27 @@
       'Se o computador da unidade bloquear extensões, peça à equipe de TI para autorizar o Tampermonkey.'
     ], { continuar: 'Já instalei o Tampermonkey' });
   const permissao = (navegador, endereco) => etapa('scripts', 'Permita executar scripts de usuário',
-    'No ' + navegador + ', abra as extensões e os detalhes do Tampermonkey. Ative “Permitir scripts de usuário” se essa opção aparecer. Os nomes podem variar conforme a versão do navegador.', [], [
+    'No ' + navegador + ', clique no quebra-cabeça (Extensões), nos três pontinhos do Tampermonkey e em “Gerenciar extensão”. Na página que abrir: em “Acesso a sites”, escolha “Em todos os sites”, e ligue a chave “Permitir scripts de usuário” (fica azul). Sem essas duas, o Assistente instala, mas não aparece.', [], [
       'Não encontrou a opção? Confira a orientação oficial do Tampermonkey para sua versão. Em versões que ainda usam esse caminho, a autorização fica no Modo de desenvolvedor da página de extensões.',
       'A chave já está ligada? Você pode continuar. Esta página não consegue conferir as permissões do navegador por você.'
     ], { copiar: endereco, continuar: 'Já autorizei os scripts',
+      imagens: [
+        { src: telas + 'tampermonkey-gerenciar.png',
+          alt: 'Menu de extensões: três pontinhos ao lado do Tampermonkey e a opção Gerenciar extensão marcados.',
+          legenda: '1. Três pontinhos do Tampermonkey → “Gerenciar extensão”.' },
+        { src: telas + 'tampermonkey-permitir.png',
+          alt: 'Página do Tampermonkey: Acesso a sites em Em todos os sites e a chave Permitir scripts de usuário ligada, em azul.',
+          legenda: '2. “Acesso a sites: Em todos os sites” e “Permitir scripts de usuário” azul. Print do Chrome; no Edge os nomes são os mesmos.' }],
       referencia: link('Consultar orientação do Tampermonkey', 'https://www.tampermonkey.net/faq.php#Q209'),
       alternativa: link('Ver o guia ilustrado, com imagens', '../manual/instalacao.html') });
   raiz.MeedsInstalacaoConteudo = {
     repositorio,
     manual: '../manual/Assistente-Meeds-Manual.pdf',
     guiaIlustrado: '../manual/instalacao.html',
+    // Meeds B: irmão do Assistente para o Meeds Doctor (alarme de fila e lembrete de agenda).
+    meedsB: { link: link('Instalar o Meeds B', meedsB), imagem: { src: telas + 'instalacao-meeds-b.png',
+      alt: 'Meeds Doctor com a barrinha do Meeds B à direita e o cartão Consulta em 5 minutos.',
+      legenda: 'Depois de instalar, a barrinha do Meeds B aparece à direita no Meeds Doctor. Clique no sino uma vez para liberar o som.' } },
     roteiros: {
       chrome: [loja('https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo'),
         permissao('Chrome', 'chrome://extensions'), instalar, conferir],
