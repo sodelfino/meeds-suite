@@ -192,9 +192,11 @@
 <!-- ============================== CAPA ============================== -->
 <section class="capa">
   <div class="selo">Callmed · Novetech</div>
-  <h1>Assistente Meeds<br>Guia de instalação</h1>
+  <h1>Assistente Meeds e Meeds B<br>Guia de instalação</h1>
   <p class="sub">Passo a passo com imagens para instalar no <b>Google Chrome</b> ou no
-     <b>Microsoft Edge</b>. São quatro passos e leva uns cinco minutos.</p>
+     <b>Microsoft Edge</b>. São quatro passos e leva uns cinco minutos. Atende no
+     <b>Meeds Doctor</b>? O Passo 5 instala o <b>Meeds B</b> (alarme de fila e lembrete
+     de agenda), em mais um minuto.</p>
 
   <div class="aviso-capa">
     <b>⚠ Leia isto antes de começar.</b> A parte que mais trava é o <b>Passo 2</b>:
@@ -206,7 +208,7 @@
   <div class="rodape">
     <b>Para quem é:</b> médicos que vão usar o Assistente no computador (Windows, Mac ou Linux).<br>
     <b>iPad ou iPhone?</b> O caminho é outro — peça o guia do iPad.<br>
-    Atualizado em outubro de 2026.
+    Atualizado em dezembro de 2026.
   </div>
 </section>
 
@@ -227,6 +229,7 @@
     <div class="cx critico"><span class="n">2</span><b>Liberar “Permitir scripts de usuário”</b><span>Uma chave que vem desligada de fábrica.</span><em>⚠ O passo que mais dá problema</em></div>
     <div class="cx"><span class="n">3</span><b>Instalar o Assistente</b><span>Abrir um endereço e clicar em <i>Instalar</i>.</span></div>
     <div class="cx"><span class="n">4</span><b>Conferir no Meeds</b><span>Os botões aparecem no canto inferior direito.</span></div>
+    <div class="cx"><span class="n">5</span><b>Meeds B, se atende no Meeds Doctor</b><span>Mesmo caminho do Passo 3, outro endereço.</span></div>
   </div>
 
   <h3>Você precisa de</h3>
@@ -613,6 +616,9 @@
   <h3>Como saber se deu certo</h3>
   <ol class="passos">
     <li>A chave <b>“Permitir scripts de usuário”</b> está <b>azul</b>, com a bolinha para a direita.</li>
+    <li>Na mesma página, em <b>“Acesso a sites”</b>, a caixa mostra <b>“Em todos os sites”</b>.
+        Se mostrar “Ao clicar” ou “Em sites específicos”, troque para <b>“Em todos os sites”</b>:
+        senão o script instala, mas não roda no Meeds nem no Meeds Doctor.</li>
     <li>Feche a página e siga para o <b>Passo 3</b>. O teste de verdade acontece lá: ao abrir o
         endereço do Assistente, a tela do Tampermonkey tem que aparecer.</li>
   </ol>
@@ -808,6 +814,57 @@
   </div>
 </section>
 
+<!-- ===================== PASSO 5 — MEEDS B ===================== -->
+<section class="pag">
+  <header>
+    <span class="num">PASSO 5 · MEEDS DOCTOR</span>
+    <h2>Instalar o Meeds B</h2>
+    <span class="onde">Chrome e Edge</span>
+  </header>
+
+  <p>O <b>Meeds B</b> é o irmão do Assistente para quem atende no <b>Meeds Doctor</b>
+     (<code>doctor.calltechsaude.com.br</code>). Ele avisa quando entra paciente na fila do
+     Pronto Atendimento e <b>5 minutos antes de cada consulta agendada</b>, mesmo com a aba de
+     fundo. Usa o mesmo Tampermonkey: se os Passos 1 e 2 estão feitos, falta só isto.</p>
+
+  <ol class="passos">
+    <li>Abra uma <b>aba nova</b> e cole este endereço:
+      <span class="link-grande">raw.githubusercontent.com/sodelfino/meeds-b/main/dist/meeds-b.user.js</span>
+    </li>
+    <li>A tela do <b>Tampermonkey</b> abre mostrando <b>“Meeds B — Alarme de fila”</b>.
+        Clique em <b>“Instalar”</b>.</li>
+    <li>Abra o <b>Meeds Doctor</b>, faça login e aperte <b>F5</b>. A barrinha do Meeds B
+        aparece no canto direito da tela: <b>B</b>, sino, agenda e engrenagem.</li>
+    <li>Clique no <b>sino</b> uma vez. O navegador só libera som depois de um clique seu.</li>
+  </ol>
+
+  <figure>
+    <div class="moldura-img">
+      <img src="telas/instalacao-meeds-b.png" alt="Meeds Doctor com a barrinha do Meeds B no canto direito (B, sino, agenda e engrenagem) e o cartão Consulta em 5 minutos, com os botões Abrir agenda e Ok">
+      <svg viewBox="0 0 760 420" aria-hidden="true">
+        <rect x="674" y="160" width="76" height="240" rx="14" fill="rgba(225,29,46,.07)" stroke="#e11d2e" stroke-width="4"/>
+        <circle cx="674" cy="160" r="15" fill="#e11d2e"/>
+        <text x="674" y="166" font-size="17" font-weight="700" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">✓</text>
+      </svg>
+    </div>
+    <figcaption><b>Print do Meeds B</b> (tela do Meeds Doctor simulada). A barrinha fica à direita; o cartão
+      “Consulta em 5 minutos” aparece sozinho antes de cada consulta da agenda.</figcaption>
+  </figure>
+
+  <div class="caixa nao">
+    <b class="t">⚠ Apareceu texto e código em vez do botão Instalar?</b>
+    É o mesmo caso do Passo 3: volte ao <b>Passo 2</b>, ligue <b>“Permitir scripts de usuário”</b>,
+    confira <b>“Acesso a sites: Em todos os sites”</b> e abra o endereço de novo.
+  </div>
+
+  <div class="caixa ok">
+    <b class="t">Atualiza sozinho e nunca troca de tela</b>
+    O Tampermonkey traz as versões novas sem você refazer nada. Para conferir na hora, clique na
+    engrenagem do Meeds B. O Meeds B lê a agenda em segundo plano e <b>nunca clica sozinho</b>:
+    só muda de tela quando você aperta “Abrir agenda”.
+  </div>
+</section>
+
 <!-- ===================== NÃO APARECEU ===================== -->
 <section class="pag">
   <header>
@@ -835,6 +892,13 @@
       <td class="chave">Funcionava e parou de uma hora para outra</td>
       <td>Volte à página do Tampermonkey (Passo 2) e confira se <b>“Permitir scripts de usuário”</b>
           continua azul — vale olhar sempre que o navegador se atualizar. Se estiver cinza, ligue de novo.</td>
+    </tr>
+    <tr>
+      <td class="chave">O Meeds B não aparece no Meeds Doctor</td>
+      <td><b>1.</b> Passo 2: chave <b>azul</b> e <b>“Acesso a sites: Em todos os sites”</b>.<br>
+          <b>2.</b> Aperte <b>F5</b> no Meeds Doctor, já logado.<br>
+          <b>3.</b> No ícone do Tampermonkey, o <b>Meeds B — Alarme de fila</b> tem que estar
+          <b>ativado</b>. Se não estiver na lista, refaça o Passo 5.</td>
     </tr>
     <tr>
       <td class="chave">A loja não deixa adicionar a extensão</td>
