@@ -14620,11 +14620,11 @@
   "Pará de Minas": [
     {
       "nome": "Aciclovir 200 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Ácido Acetil Salicílico 100 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Ácido Fólico 0,2 mg/mL - Gotas",
@@ -14652,7 +14652,7 @@
     },
     {
       "nome": "Amiodarona 200 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Amitriptilina 25 mg - Comprimido",
@@ -14660,23 +14660,23 @@
     },
     {
       "nome": "Amoxicilina 50 mg/ml - Suspensão",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Amoxicilina 500 mg - Cápsula",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Amoxicilina 500mg + Clavulanato 125 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Amoxicilina 50 mg/mL + Clavulanato 12,5 mg/mL - Pó para suspensão oral",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Anlodipino 5 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Atenolol 50 mg - Comprimido",
@@ -14684,19 +14684,19 @@
     },
     {
       "nome": "Azitromicina 40 mg/mL - Suspensão oral",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Azitromicina 500 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Biperideno 2 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Captopril 25 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Carbamazepina 20 mg/mL - Suspensão oral",
@@ -14716,23 +14716,23 @@
     },
     {
       "nome": "Carvedilol 12,5 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Carvedilol 3,125 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Cefalexina 50 mg/mL - Suspensão oral",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Cefalexina 500 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Ciprofloxacino 500 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Clomipramina 25 mg - Comprimido",
@@ -14761,48 +14761,48 @@
     },
     {
       "nome": "Dexametasona 1 mg/g (0,1%) - Creme dermatológico",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Dexclorfeniramina 0,4 mg/mL - Solução oral",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Dexclorfeniramina 2 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Diazepam 10 mg - Comprimido",
-      "local": "Farmácia Central",
+      "local": "Farmácia Central, UPA 24h",
       "receituario": "azul"
     },
     {
       "nome": "Digoxina 0,25 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Dipirona 500 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Dipirona 500 mg/mL - Gotas",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Enalapril 20 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Espironolactona 25 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Fenitoína 100 mg -  Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Fenobarbital 100 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Fenobarbital 40 mg/ml - Gotas",
@@ -14810,7 +14810,7 @@
     },
     {
       "nome": "Fluconazol 150 mg - Cápsula",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Fluoxetina 20 mg - Cápsula",
@@ -14818,15 +14818,15 @@
     },
     {
       "nome": "Furosemida 40 mg – Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Glibenclamida 5 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Gliclazida 30 mg - Comprimido de liberação prolongada",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Haloperidol 2 mg/Ml - Gotas",
@@ -14842,7 +14842,7 @@
     },
     {
       "nome": "Hidroclorotiazida 25 mg – Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Hidrogel com Alginto - Gel dermatológico",
@@ -14850,11 +14850,11 @@
     },
     {
       "nome": "Ibuprofeno 50 mg/mL - Gotas",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Ibuprofeno 600 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Imipramina 25 mg – Comprimido",
@@ -14862,11 +14862,11 @@
     },
     {
       "nome": "Isossorbida 20 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Ivermectina 6 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Levodopa 250 mg + Carbidopa 25 mg - Comprimido",
@@ -14890,27 +14890,27 @@
     },
     {
       "nome": "Lidocaína 20 mg/g - Gel",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h (uso interno)"
     },
     {
       "nome": "Loratadina 1 mg/ml - Xarope",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Loratadina 10 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Metformina 850 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Metildopa 250 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Metoclopramida 10 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Metoclopramida 4 mg/mL - Gotas",
@@ -14922,11 +14922,11 @@
     },
     {
       "nome": "Metronidazol 250 mg- Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Metronidazol 400 mg – Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Miconazol 20 mg/g (2%) - Creme Dermatológico",
@@ -14942,11 +14942,11 @@
     },
     {
       "nome": "Nifedipino 10 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Nitrofurantoína 100 mg - Cápsula",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Nortriptilina 25 mg - Comprimido",
@@ -14962,23 +14962,23 @@
     },
     {
       "nome": "Omeprazol 20 mg - Cápsula",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Paracetamol 200 mg/mL - Gotas",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Paracetamol 500 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Prednisolona 3 mg/mL - Solução Oral",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Prednisona 20 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Prednisona 5 mg - Comprimido",
@@ -14994,7 +14994,7 @@
     },
     {
       "nome": "Sais para reidratação oral – Sachês",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Sertralina 25mg",
@@ -15014,7 +15014,7 @@
     },
     {
       "nome": "Sinvastatina 40 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Sulfadiazina de prata 10 mg/g - Creme dermatológico",
@@ -15022,11 +15022,11 @@
     },
     {
       "nome": "Sulfametoxazol 40 mg/mL + Trimetoprima 8 mg/mL - Suspensão oral",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Sulfametoxazol 400 mg + Trimetoprima 80 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Sulfato Ferroso 25 mg/mL de ferro elementar – Solução oral/Gotas",
@@ -15054,7 +15054,7 @@
     },
     {
       "nome": "Varfarina 5 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Verapamil 80 mg - Comprimido",
@@ -15086,11 +15086,11 @@
     },
     {
       "nome": "Insulina Humana NPH 100 UI/mL - Frasco 10 mL",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Insulina Humana Regular 100 UI/ml - Frasco 10 ml",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Glicosímetro (Monitor de glicose)",
@@ -15134,7 +15134,7 @@
     },
     {
       "nome": "Levonorgestrel 0,75 mg - Comprimido",
-      "local": "Farmácia Central"
+      "local": "Farmácia Central, UPA 24h"
     },
     {
       "nome": "Noretisterona 0,35 mg - Comprimido",
@@ -15158,7 +15158,7 @@
     },
     {
       "nome": "Benzilpenicilina Benzatina 1.200.000 UI - Injetável",
-      "local": null
+      "local": "UPA 24h (uso interno)"
     },
     {
       "nome": "Bupropiona 150 mg - Comprimido",
@@ -15407,6 +15407,427 @@
     {
       "nome": "Zidovudina 300 mg + Lamivudina 150 mg - Comprimido",
       "local": null
+    },
+    {
+      "nome": "Claritromicina 500 mg - Comprimido",
+      "local": "UPA 24h"
+    },
+    {
+      "nome": "Isossorbida 5 mg - Comprimido",
+      "local": "UPA 24h"
+    },
+    {
+      "nome": "Losartana 50 mg - Comprimido",
+      "local": "UPA 24h"
+    },
+    {
+      "nome": "Metoprolol 25 mg - Comprimido",
+      "local": "UPA 24h"
+    },
+    {
+      "nome": "Simeticona 75 mg/mL - Gotas",
+      "local": "UPA 24h"
+    },
+    {
+      "nome": "Acetilcisteína 100 mg/mL – ampola 3 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Aciclovir 250 mg – frasco-ampola - Pó para solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ácido tranexâmico 250 mg/5 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Adenosina 3 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Água bidestilada 500 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Água destilada estéril (ABD) 10 mL – ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Alimentação enteral 1 L – 1,2 kcal 1,2 kcal - Alimentação oral",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Alteplase 50 mg/50 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Amicacina (sulfato) 250 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Aminofilina 24 mg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Amiodarona 50 mg/mL – ampola 3 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Amoxicilina + clavulanato 1 g + 0,2 g – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ampicilina 1 g – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Atropina 0,25 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Bicarbonato de sódio 8,4% – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Bicarbonato de sódio (bolsa) 8,4% – 250 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Carvão ativado 10 g - Via oral",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cefalotina sódica 1 g – IV/IM – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cefepima (cloridrato) 1 g – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ceftriaxona 1 g – IV/IM – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cetoprofeno 50 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cinarizina 75 mg - Comprimido",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ciprofloxacino 2 mg/mL – bolsa 200 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Claritromicina 500 mg – frasco-ampola - Uso endovenoso",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Clindamicina 150 mg/mL – ampola 4 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Clonidina 0,100 mg - Comprimido",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Clopidogrel 75 mg - Comprimido",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cloreto de potássio 10% – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cloreto de potássio 60 mg/mL – frasco 100 mL - Via oral",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cloreto de sódio 10% – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Cloreto de sódio 0,9% – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Clorpromazina 5 mg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Complexo B Ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Deslanosídeo 0,2 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Dexametasona 4 mg/mL – ampola 2,5 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Dextrocetamina 50 mg/mL – frasco-ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Diazepam 5 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)",
+      "receituario": "azul"
+    },
+    {
+      "nome": "Diclofenaco de sódio 25 mg/mL – ampola 3 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Dimenidrinato + piridoxina + glicose + frutose 3 mg + 5 mg + 100 mg + 100 mg/mL – ampola 10 mL (EV) - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Dipirona sódica 500 mg/mL – IV/IM – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Dobutamina 12,5 mg/mL – ampola 20 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Dopamina 5 mg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Enoxaparina 20 mg – seringa preenchida - Uso subcutâneo",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Enoxaparina 40 mg – seringa preenchida - Uso subcutâneo",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Epinefrina (adrenalina) 1 mg/mL – IV/IM/SC – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Escopolamina 20 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Escopolamina + dipirona 4 mg + 500 mg/mL – ampola 5 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Etomidato 2 mg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Fenitoína sódica 50 mg/mL – ampola 5 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Fenobarbital 100 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Fentanila 50 mcg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)",
+      "receituario": "amarela"
+    },
+    {
+      "nome": "Fitomenadiona (vitamina K) 10 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Fluconazol 2 mg/mL – bolsa 100 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Flumazenil 0,1 mg/mL – ampola 5 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Furosemida 10 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Gentamicina 40 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Glicerina 12% – 500 mL - Uso retal",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Gliconato de cálcio 10% – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Glicose 50% – ampola 20 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Haloperidol 5 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Heparina sódica 5.000 UI/mL – ampola 0,25 mL - Uso subcutâneo",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Hidralazina 20 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Hidrocortisona 100 mg – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Hidrocortisona 500 mg – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ipratrópio (brometo) 0,25 mg/mL – frasco 20 mL - Inalação",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ipratrópio (brometo) – aerossol 0,20 mcg/jato - Uso inalatório",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Lactulose 667 mg/mL – frasco 120 mL - Solução oral",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Lidocaína 2% – sem vasoconstritor – frasco 20 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Lidocaína 2% – com vasoconstritor – frasco 20 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Manitol 20% – frasco 250 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Metoclopramida 5 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Metoprolol 1 mg/mL – ampola 5 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Metronidazol 5 mg/mL – bolsa 100 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Midazolam 5 mg/mL – ampola 3 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)",
+      "receituario": "azul"
+    },
+    {
+      "nome": "Midazolam 5 mg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)",
+      "receituario": "azul"
+    },
+    {
+      "nome": "Morfina (sulfato) 10 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)",
+      "receituario": "amarela"
+    },
+    {
+      "nome": "Naloxona 0,4 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Nitroglicerina 5 mg/mL – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Nitroprusseto de sódio 25 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Norepinefrina 2 mg/mL – ampola 4 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Omeprazol 40 mg – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ondansetrona (cloridrato) 2 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Oxacilina 500 mg – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Oxibuprocaína (cloridrato) 4 mg/mL – frasco 10 mL - Solução oftálmica",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Prometazina (cloridrato) 25 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Ringer com lactato 500 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Rocurônio (brometo) 10mg0mL – frasco-ampola 5mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Salbutamol – aerossol 100 mcg/jato - Uso inalatório",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Soro fisiológico 0,9% – frasco 250 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Soro fisiológico 0,9% – frasco 100 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Soro fisiológico 0,9% – frasco 500 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Soro glicofisiológico 500 mL – frasco - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Soro glicosado 5% – frasco 500 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Soro glicosado 5% – frasco 250 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Sulfato de magnésio 50% – ampola 10 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Suxametônio (cloreto) 100 mg – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Tenoxicam 20 mg – IV/IM – frasco-ampola - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Tiamina 100 mg/mL – ampola 1 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
+    },
+    {
+      "nome": "Tramadol (cloridrato) 50 mg/mL – ampola 2 mL - Solução injetável",
+      "local": "UPA 24h (uso interno)"
     }
   ]
 }
