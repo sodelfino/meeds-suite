@@ -26,13 +26,15 @@
       "linha": 15,
       "componente": "básico",
       "nome": "Aciclovir 200 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 16,
       "componente": "básico",
       "nome": "Ácido Acetil Salicílico 100 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 17,
@@ -74,7 +76,8 @@
       "linha": 23,
       "componente": "básico",
       "nome": "Amiodarona 200 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 24,
@@ -86,32 +89,37 @@
       "linha": 25,
       "componente": "básico",
       "nome": "Amoxicilina 50 mg/ml - Suspensão",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 26,
       "componente": "básico",
       "nome": "Amoxicilina 500 mg - Cápsula",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 27,
       "componente": "básico",
       "nome": "Amoxicilina 500mg + Clavulanato 125 mg - Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": null,
       "fonte": "TELEMEDICINA.pdf (Anexo I)",
       "componente": "básico",
       "nome": "Amoxicilina 50 mg/mL + Clavulanato 12,5 mg/mL - Pó para suspensão oral",
-      "observacao": "Antimicrobiano – RDC 471/2021. Necessita formulário padrão específico, preenchido pelo médico."
+      "observacao": "Antimicrobiano – RDC 471/2021. Necessita formulário padrão específico, preenchido pelo médico.",
+      "upa": "básico"
     },
     {
       "linha": 28,
       "componente": "básico",
       "nome": "Anlodipino 5 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 29,
@@ -123,25 +131,29 @@
       "linha": 30,
       "componente": "básico",
       "nome": "Azitromicina 40 mg/mL - Suspensão oral",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 31,
       "componente": "básico",
       "nome": "Azitromicina 500 mg - Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 32,
       "componente": "básico",
       "nome": "Biperideno 2 mg - Comprimido",
-      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98"
+      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98",
+      "upa": "básico"
     },
     {
       "linha": 33,
       "componente": "básico",
       "nome": "Captopril 25 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 34,
@@ -171,31 +183,36 @@
       "linha": 38,
       "componente": "básico",
       "nome": "Carvedilol 12,5 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 39,
       "componente": "básico",
       "nome": "Carvedilol 3,125 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 40,
       "componente": "básico",
       "nome": "Cefalexina 50 mg/mL - Suspensão oral",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 41,
       "componente": "básico",
       "nome": "Cefalexina 500 mg - Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 42,
       "componente": "básico",
       "nome": "Ciprofloxacino 500 mg - Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 43,
@@ -237,67 +254,78 @@
       "linha": 49,
       "componente": "básico",
       "nome": "Dexametasona 1 mg/g (0,1%) - Creme dermatológico",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 50,
       "componente": "básico",
       "nome": "Dexclorfeniramina 0,4 mg/mL - Solução oral",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 51,
       "componente": "básico",
       "nome": "Dexclorfeniramina 2 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 52,
       "componente": "básico",
       "nome": "Diazepam 10 mg - Comprimido",
-      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98"
+      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98",
+      "upa": "básico"
     },
     {
       "linha": 53,
       "componente": "básico",
       "nome": "Digoxina 0,25 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 54,
       "componente": "básico",
       "nome": "Dipirona 500 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID",
+      "upa": "básico"
     },
     {
       "linha": 55,
       "componente": "básico",
       "nome": "Dipirona 500 mg/mL - Gotas",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID",
+      "upa": "básico"
     },
     {
       "linha": 56,
       "componente": "básico",
       "nome": "Enalapril 20 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 57,
       "componente": "básico",
       "nome": "Espironolactona 25 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 58,
       "componente": "básico",
       "nome": "Fenitoína 100 mg -  Comprimido",
-      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98"
+      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98",
+      "upa": "básico"
     },
     {
       "linha": 59,
       "componente": "básico",
       "nome": "Fenobarbital 100 mg - Comprimido",
-      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98"
+      "observacao": "MEDICAMENTO SUJEITO A CONTROLE ESPECIAL PELA PORTARIA 344/98",
+      "upa": "básico"
     },
     {
       "linha": 60,
@@ -309,7 +337,8 @@
       "linha": 61,
       "componente": "básico",
       "nome": "Fluconazol 150 mg - Cápsula",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 62,
@@ -321,19 +350,22 @@
       "linha": 63,
       "componente": "básico",
       "nome": "Furosemida 40 mg – Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 64,
       "componente": "básico",
       "nome": "Glibenclamida 5 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 65,
       "componente": "básico",
       "nome": "Gliclazida 30 mg - Comprimido de liberação prolongada",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 66,
@@ -357,7 +389,8 @@
       "linha": 69,
       "componente": "básico",
       "nome": "Hidroclorotiazida 25 mg – Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 70,
@@ -369,13 +402,15 @@
       "linha": 71,
       "componente": "básico",
       "nome": "Ibuprofeno 50 mg/mL - Gotas",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 72,
       "componente": "básico",
       "nome": "Ibuprofeno 600 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 73,
@@ -387,13 +422,15 @@
       "linha": 74,
       "componente": "básico",
       "nome": "Isossorbida 20 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 75,
       "componente": "básico",
       "nome": "Ivermectina 6 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 76,
@@ -429,37 +466,43 @@
       "linha": 81,
       "componente": "básico",
       "nome": "Lidocaína 20 mg/g - Gel",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "hospitalar"
     },
     {
       "linha": 82,
       "componente": "básico",
       "nome": "Loratadina 1 mg/ml - Xarope",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 83,
       "componente": "básico",
       "nome": "Loratadina 10 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 84,
       "componente": "básico",
       "nome": "Metformina 850 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 85,
       "componente": "básico",
       "nome": "Metildopa 250 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 86,
       "componente": "básico",
       "nome": "Metoclopramida 10 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 87,
@@ -477,13 +520,15 @@
       "linha": 89,
       "componente": "básico",
       "nome": "Metronidazol 250 mg- Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 90,
       "componente": "básico",
       "nome": "Metronidazol 400 mg – Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 91,
@@ -507,13 +552,15 @@
       "linha": 94,
       "componente": "básico",
       "nome": "Nifedipino 10 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 95,
       "componente": "básico",
       "nome": "Nitrofurantoína 100 mg - Cápsula",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 96,
@@ -537,31 +584,36 @@
       "linha": 99,
       "componente": "básico",
       "nome": "Omeprazol 20 mg - Cápsula",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 100,
       "componente": "básico",
       "nome": "Paracetamol 200 mg/mL - Gotas",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID",
+      "upa": "básico"
     },
     {
       "linha": 101,
       "componente": "básico",
       "nome": "Paracetamol 500 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO COM JUSTIFICATIVA E/OU CID",
+      "upa": "básico"
     },
     {
       "linha": 102,
       "componente": "básico",
       "nome": "Prednisolona 3 mg/mL - Solução Oral",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 103,
       "componente": "básico",
       "nome": "Prednisona 20 mg - Comprimido",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO                                                                                                        EXCETO SE PRESCRIÇÃO DE USO CONTÍNUO",
+      "upa": "básico"
     },
     {
       "linha": 104,
@@ -585,7 +637,8 @@
       "linha": 107,
       "componente": "básico",
       "nome": "Sais para reidratação oral – Sachês",
-      "observacao": "MEDICAMENTO DE USO IMEDIATO"
+      "observacao": "MEDICAMENTO DE USO IMEDIATO",
+      "upa": "básico"
     },
     {
       "linha": 108,
@@ -615,7 +668,8 @@
       "linha": 112,
       "componente": "básico",
       "nome": "Sinvastatina 40 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 113,
@@ -627,13 +681,15 @@
       "linha": 114,
       "componente": "básico",
       "nome": "Sulfametoxazol 40 mg/mL + Trimetoprima 8 mg/mL - Suspensão oral",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 115,
       "componente": "básico",
       "nome": "Sulfametoxazol 400 mg + Trimetoprima 80 mg - Comprimido",
-      "observacao": "ANTIMICROBIANO (RDC 471/2021)"
+      "observacao": "ANTIMICROBIANO (RDC 471/2021)",
+      "upa": "básico"
     },
     {
       "linha": 116,
@@ -675,7 +731,8 @@
       "linha": 122,
       "componente": "básico",
       "nome": "Varfarina 5 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 123,
@@ -723,13 +780,15 @@
       "linha": 132,
       "componente": "básico",
       "nome": "Insulina Humana NPH 100 UI/mL - Frasco 10 mL",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 133,
       "componente": "básico",
       "nome": "Insulina Humana Regular 100 UI/ml - Frasco 10 ml",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 134,
@@ -795,7 +854,8 @@
       "linha": 146,
       "componente": "básico",
       "nome": "Levonorgestrel 0,75 mg - Comprimido",
-      "observacao": null
+      "observacao": null,
+      "upa": "básico"
     },
     {
       "linha": 147,
@@ -835,7 +895,8 @@
       "componente": "estratégico",
       "nome": "Benzilpenicilina Benzatina 1.200.000 UI - Injetável",
       "programa": "Sífilis",
-      "documentos": "Prescrição médica (validade 10 dias) + cópia da notificação + ficha de identificação."
+      "documentos": "Prescrição médica (validade 10 dias) + cópia da notificação + ficha de identificação.",
+      "upa": "hospitalar"
     },
     {
       "linha": 206,
@@ -1277,6 +1338,734 @@
       "nome": "Zidovudina 300 mg + Lamivudina 150 mg - Comprimido",
       "programa": "Antirretroviral",
       "documentos": "Formulário de Solicitação de ANTIRRETROVIRAL + cópia da notificação + cópia dos documentos pessoais."
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "básico",
+      "nome": "Claritromicina 500 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "básico",
+      "nome": "Isossorbida 5 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "básico",
+      "nome": "Losartana 50 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "básico",
+      "nome": "Metoprolol 25 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "básico",
+      "nome": "Simeticona 75 mg/mL - Gotas"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Acetilcisteína 100 mg/mL – ampola 3 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Aciclovir 250 mg – frasco-ampola - Pó para solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ácido tranexâmico 250 mg/5 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Adenosina 3 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Água bidestilada 500 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Água destilada estéril (ABD) 10 mL – ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Alimentação enteral 1 L – 1,2 kcal 1,2 kcal - Alimentação oral"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Alteplase 50 mg/50 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Amicacina (sulfato) 250 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Aminofilina 24 mg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Amiodarona 50 mg/mL – ampola 3 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Amoxicilina + clavulanato 1 g + 0,2 g – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ampicilina 1 g – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Atropina 0,25 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Bicarbonato de sódio 8,4% – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Bicarbonato de sódio (bolsa) 8,4% – 250 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Carvão ativado 10 g - Via oral"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cefalotina sódica 1 g – IV/IM – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cefepima (cloridrato) 1 g – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ceftriaxona 1 g – IV/IM – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cetoprofeno 50 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cinarizina 75 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ciprofloxacino 2 mg/mL – bolsa 200 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Claritromicina 500 mg – frasco-ampola - Uso endovenoso"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Clindamicina 150 mg/mL – ampola 4 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Clonidina 0,100 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Clopidogrel 75 mg - Comprimido"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cloreto de potássio 10% – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cloreto de potássio 60 mg/mL – frasco 100 mL - Via oral"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cloreto de sódio 10% – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Cloreto de sódio 0,9% – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Clorpromazina 5 mg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Complexo B Ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Deslanosídeo 0,2 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Dexametasona 4 mg/mL – ampola 2,5 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Dextrocetamina 50 mg/mL – frasco-ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Diazepam 5 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Diclofenaco de sódio 25 mg/mL – ampola 3 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Dimenidrinato + piridoxina + glicose + frutose 3 mg + 5 mg + 100 mg + 100 mg/mL – ampola 10 mL (EV) - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Dipirona sódica 500 mg/mL – IV/IM – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Dobutamina 12,5 mg/mL – ampola 20 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Dopamina 5 mg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Enoxaparina 20 mg – seringa preenchida - Uso subcutâneo"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Enoxaparina 40 mg – seringa preenchida - Uso subcutâneo"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Epinefrina (adrenalina) 1 mg/mL – IV/IM/SC – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Escopolamina 20 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Escopolamina + dipirona 4 mg + 500 mg/mL – ampola 5 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Etomidato 2 mg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Fenitoína sódica 50 mg/mL – ampola 5 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Fenobarbital 100 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Fentanila 50 mcg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Fitomenadiona (vitamina K) 10 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Fluconazol 2 mg/mL – bolsa 100 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Flumazenil 0,1 mg/mL – ampola 5 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Furosemida 10 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Gentamicina 40 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Glicerina 12% – 500 mL - Uso retal"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Gliconato de cálcio 10% – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Glicose 50% – ampola 20 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Haloperidol 5 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Heparina sódica 5.000 UI/mL – ampola 0,25 mL - Uso subcutâneo"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Hidralazina 20 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Hidrocortisona 100 mg – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Hidrocortisona 500 mg – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ipratrópio (brometo) 0,25 mg/mL – frasco 20 mL - Inalação"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ipratrópio (brometo) – aerossol 0,20 mcg/jato - Uso inalatório"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Lactulose 667 mg/mL – frasco 120 mL - Solução oral"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Lidocaína 2% – sem vasoconstritor – frasco 20 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Lidocaína 2% – com vasoconstritor – frasco 20 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Manitol 20% – frasco 250 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Metoclopramida 5 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Metoprolol 1 mg/mL – ampola 5 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Metronidazol 5 mg/mL – bolsa 100 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Midazolam 5 mg/mL – ampola 3 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Midazolam 5 mg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Morfina (sulfato) 10 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Naloxona 0,4 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Nitroglicerina 5 mg/mL – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Nitroprusseto de sódio 25 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Norepinefrina 2 mg/mL – ampola 4 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Omeprazol 40 mg – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ondansetrona (cloridrato) 2 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Oxacilina 500 mg – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Oxibuprocaína (cloridrato) 4 mg/mL – frasco 10 mL - Solução oftálmica"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Prometazina (cloridrato) 25 mg/mL – ampola 2 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Ringer com lactato 500 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Rocurônio (brometo) 10mg0mL – frasco-ampola 5mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Salbutamol – aerossol 100 mcg/jato - Uso inalatório"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Soro fisiológico 0,9% – frasco 250 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Soro fisiológico 0,9% – frasco 100 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Soro fisiológico 0,9% – frasco 500 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Soro glicofisiológico 500 mL – frasco - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Soro glicosado 5% – frasco 500 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Soro glicosado 5% – frasco 250 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Sulfato de magnésio 50% – ampola 10 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Suxametônio (cloreto) 100 mg – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Tenoxicam 20 mg – IV/IM – frasco-ampola - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Tiamina 100 mg/mL – ampola 1 mL - Solução injetável"
+    },
+    {
+      "linha": null,
+      "fonte": "Padronizacao_Medicamentos_UPA_24h (17/11/2026)",
+      "componente": "UPA 24h",
+      "upa": "hospitalar",
+      "nome": "Tramadol (cloridrato) 50 mg/mL – ampola 2 mL - Solução injetável"
     }
   ]
 }

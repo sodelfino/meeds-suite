@@ -53,6 +53,22 @@ não estão integralmente descritas. Não foram corrigidos princípios ativos,
 formas, doses ou apresentações por dedução. A decomposição das exportações
 segue as heurísticas existentes, mantendo a descrição original para revisão.
 
+Terceira fonte: **Padronização de Medicamentos Disponíveis para Prescrição
+Médica na UPA 24h** (PDF assinado pela RT da Farmácia e pela Direção da UPA,
+datado de 17/11/2026, recebido em 10/12/2026). Das 165 linhas, 61 já estavam
+na lista (59 da seção 2.1 e 2 da 2.2 — benzatina e lidocaína gel) e ganharam o
+local da UPA (`Farmácia Central, UPA 24h`, ou `UPA 24h (uso interno)` para a
+benzatina e a lidocaína gel). As 104 restantes entraram com `componente:
+"UPA 24h"` e `upa` na fixture: 5 da seção 2.1 (local `UPA 24h`) e 99 da 2.2,
+de uso hospitalar (local `UPA 24h (uso interno)`). Equivalências de
+concentração aceitas no casamento: amoxicilina 250 mg/5 mL = 50 mg/mL,
+amoxicilina + clavulanato 250/62,5 mg por 5 mL = 50/12,5 mg/mL, lidocaína 2% =
+20 mg/g. Nomes no formato `denominação concentração - forma`, literais —
+inclusive “Rocurônio 10mg0mL” e “Ipratrópio aerossol 0,20 mcg/jato”, que
+parecem erro de digitação no PDF. Selo de receita pela regra federal já
+usada: fentanila e morfina (amarela), diazepam e midazolam (azul). Total:
+**301 itens**.
+
 Validação: `node tests/remume-para-de-minas.test.js` confere a lista contra
 a transcrição, as observações, os programas, os locais e a cópia offline.
 Integra também `npm run verificar`, junto dos testes de busca e detecção do

@@ -240,7 +240,7 @@ if (modulo) {
      * subir sem voce ter acrescentado municipio nenhum, e bug — va atras
      * do porque. */
     const totalGeral = cidades.reduce((s, c) => s + REMUMES[c].filter((i) => i.receituario).length, 0);
-    ok("113 itens marcados no total, nos " + cidades.length + " municipios (26 em Macaé + 85 nos outros + 2 em Pará de Minas)", totalGeral === 113, totalGeral);
+    ok("118 itens marcados no total, nos " + cidades.length + " municipios (26 em Macaé + 85 nos outros + 7 em Pará de Minas, 5 deles da UPA 24h)", totalGeral === 118, totalGeral);
   }
 }
 

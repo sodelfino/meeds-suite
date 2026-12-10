@@ -2,6 +2,8 @@
  * o item com "fonte" veio do PDF de orientações à telemedicina (só nele).
  * Alterar, omitir ou acrescentar um item deve reprovar esta conferência.
  * As duas linhas de doxiciclina representam programas diferentes, não doses diferentes.
+ * Itens com "upa" vêm da padronização da UPA 24h (PDF de 17/11/2026): os que já
+ * existiam ganham o local da UPA; os novos têm componente "UPA 24h".
  */
 const assert = require("assert");
 const fs = require("fs");
@@ -14,17 +16,23 @@ const itens = remumes[cidade];
 const compactar = (texto) => texto.replace(/\s+/g, " ").trim();
 
 assert(Array.isArray(itens), "Pará de Minas precisa estar na REMUME");
-assert.strictEqual(fonte.itens.length, 198);
+assert.strictEqual(fonte.itens.length, 302);
 assert.strictEqual(fonte.itens.filter((i) => i.componente === "básico").length, 131);
-assert.strictEqual(itens.length, 197, "Doxiciclina deve aparecer uma vez, com os dois programas");
+assert.strictEqual(fonte.itens.filter((i) => i.componente === "UPA 24h").length, 104);
+assert.strictEqual(fonte.itens.filter((i) => i.upa === "básico").length, 64, "Seção 2.1 do PDF da UPA");
+assert.strictEqual(fonte.itens.filter((i) => i.upa === "hospitalar").length, 101, "Seção 2.2 do PDF da UPA");
+assert.strictEqual(itens.length, 301, "Doxiciclina deve aparecer uma vez, com os dois programas");
 assert.deepStrictEqual(itens.map((i) => i.nome), [...new Set(fonte.itens.map((i) => i.nome))]);
+const LOCAL_UPA = { básico: "UPA 24h", hospitalar: "UPA 24h (uso interno)" };
+const RECEITA = { amarela: /^(Fentanila|Morfina)\b/, azul: /^(Clonazepam|Diazepam|Midazolam)\b/ };
 for (const item of itens) {
   const original = fonte.itens.find((i) => i.nome === item.nome);
-  assert.strictEqual(item.local, original.componente === "básico" ? "Farmácia Central" : null);
-  const azul = /^(Clonazepam|Diazepam)\b/.test(item.nome);
-  assert.strictEqual(item.receituario || null, azul ? "azul" : null);
+  const locais = [original.componente === "básico" ? "Farmácia Central" : null, LOCAL_UPA[original.upa]];
+  assert.strictEqual(item.local, locais.filter(Boolean).join(", ") || null, item.nome);
+  const receita = Object.keys(RECEITA).find((r) => RECEITA[r].test(item.nome)) || null;
+  assert.strictEqual(item.receituario || null, receita, item.nome);
 }
-console.log("ok: 197 itens conferidos com as 198 linhas da fonte, sem completar nomes ou locais");
+console.log("ok: 301 itens conferidos com as 302 linhas das fontes, sem completar nomes ou locais");
 
 let modulo;
 const ctx = {
