@@ -10,6 +10,11 @@ function fakeIndexedDB(disco) {
       objectStore: () => ({
         put: (v, k) => disco.set(k, JSON.parse(JSON.stringify(v))),
         delete: (k) => disco.delete(k),
+        get: (k) => {
+          const req = {};
+          setImmediate(() => { req.result = disco.get(k); req.onsuccess && req.onsuccess(); });
+          return req;
+        },
         openCursor: () => {
           const req = {};
           const chaves = [...disco.keys()];
@@ -159,11 +164,25 @@ function ok(nome, cond) {
     const disco = new Map();
     const c = novoAmbiente(false, { "meeds-suite:_core:modulos": JSON.stringify({ cmd: false }) }, disco);
     await c.MeedsSuiteStorage.carregar();
+    await descansar();
     ok("iPad: migrou do localStorage para o banco", disco.has("meeds-suite:_core:modulos"));
     ok("iPad: nao deixou copia para tras", !c._ls.has("meeds-suite:_core:modulos"));
     c.localStorage.clear();
     ok("iPad: a preferencia migrada sobrevive",
        c.MeedsSuiteStorage.storageDoNucleo().ler("modulos", {}).cmd === false);
+  }
+
+  /* 8b. iPad: a ciencia dos avisos do municipio mora no localStorage de
+   *     proposito (vale ate o login). A migracao a levava embora e o medico
+   *     confirmava de novo a cada recarga. */
+  {
+    const chave = "meeds-suite:avisos-municipio:ciencia";
+    const disco = new Map();
+    const c = novoAmbiente(false, { [chave]: '{"Betim|":true}' }, disco);
+    await c.MeedsSuiteStorage.carregar();
+    await descansar();
+    ok("iPad: a ciencia dos avisos continua no localStorage depois da recarga", c._ls.get(chave) === '{"Betim|":true}');
+    ok("iPad: e nao vai para o banco, que sobrevive ao logout", !disco.has(chave));
   }
 
   /* 9. sem IndexedDB (navegacao privada): nao pode travar o boot */

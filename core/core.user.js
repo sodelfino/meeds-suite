@@ -371,9 +371,11 @@
       LOG.debug("[Assistente Meeds] " + id + " e sempre ativo; o pedido de desligar foi ignorado.");
       return;
     }
-    const mapa = storageNucleo.ler("modulos", {}) || {};
-    mapa[id] = !!valor;
-    storageNucleo.gravar("modulos", mapa);
+    storageNucleo.atualizar("modulos", {}, function (guardado) {
+      const mapa = guardado || {};
+      mapa[id] = !!valor;
+      return mapa;
+    });
 
     const entrada = porId[id];
     if (!entrada) return;

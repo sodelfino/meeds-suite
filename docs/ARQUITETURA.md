@@ -1882,3 +1882,16 @@ publicação dos quatro artefatos após as verificações. Os procedimentos de
 transição e as proteções de conta/repositório estão em [RELEASE.md](RELEASE.md).
 Os relatos de privacidade descrevem o histórico como pseudonimizado, sem
 prometer anonimato nem remoção de identificadores digitados em texto livre.
+
+**D72 — Duas abas: alterar pelo `atualizar()`, identificar pelo nome.**
+
+As abas do Meeds dividem o armazenamento. Quem lê, altera e grava usa
+`atualizar(padrao, fn)` (`core/storage.js`), não `ler()` + `gravar()`. No iPad
+isso é uma transação do IndexedDB, que o navegador enfileira entre abas; `fn`
+roda duas vezes e só pode depender do que recebe. `gravarConfig()` grava só os
+campos que a aba mudou. Médico e unidade são escolhidos na lista desenhada e
+removidos pelo nome, nunca pela posição.
+
+Limite aceito: o Tampermonkey não tem transação nem gravação condicional. Duas
+abas gravando dentro da janela de propagação do GM ainda se sobrepõem. Fechar
+isso exigiria um registro por chave e migrar os cadastros.

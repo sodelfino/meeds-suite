@@ -28,6 +28,10 @@ function ambiente() {
       duravel: (chave) => ({
         ler: (padrao) => (disco.has(chave) ? JSON.parse(disco.get(chave)) : padrao),
         gravar: (v) => { disco.set(chave, JSON.stringify(v)); return true; },
+        atualizar: (padrao, fn) => {
+          const novo = fn(disco.has(chave) ? JSON.parse(disco.get(chave)) : padrao);
+          if (novo !== undefined) disco.set(chave, JSON.stringify(novo));
+        },
       }),
     },
     _disco: disco,
@@ -158,6 +162,11 @@ function fakeIndexedDB(disco) {
       objectStore: () => ({
         put: (v, k) => disco.set(k, JSON.parse(JSON.stringify(v))),
         delete: (k) => disco.delete(k),
+        get: (k) => {
+          const req = {};
+          setImmediate(() => { req.result = disco.get(k); req.onsuccess && req.onsuccess(); });
+          return req;
+        },
         openCursor: () => {
           const req = {};
           const chaves = [...disco.keys()];

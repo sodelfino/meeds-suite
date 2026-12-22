@@ -30,6 +30,12 @@ jobs:
       - name: Testar rolagem e acesso aos exames
         run: npm run teste:exames-ui
 
+      - name: Testar duas abas gravando ao mesmo tempo
+        run: npm run teste:corridas-ui
+
+      - name: Testar cartão de paciente online
+        run: npm run teste:online-ui
+
       - name: Testar instalação guiada
         run: node tests/instalacao-guiada.test.js
 

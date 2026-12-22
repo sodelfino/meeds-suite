@@ -196,27 +196,108 @@
     return bancoAberto;
   }
 
-  function gravarNoBanco(chave, valor) {
+  /* Gravacoes desta aba ainda a caminho do banco, por chave. Enquanto
+   * houver alguma, o cache esta mais novo que o banco e nao pode ser
+   * trocado pelo que se leu de la. */
+  const pendentes = {};
+
+  /* Toda gravacao passa por aqui. O navegador enfileira as transacoes
+   * "readwrite" do mesmo deposito, inclusive entre abas. */
+  function noBanco(chave, operar) {
+    pendentes[chave] = (pendentes[chave] || 0) + 1;
+    let terminou = false;
+    function fim() {
+      if (terminou) return;
+      terminou = true;
+      pendentes[chave]--;
+    }
     abrirBanco().then(function (db) {
-      if (!db) return;
+      if (!db) return fim();
       try {
-        const tx = db.transaction(DEPOSITO, "readwrite");
-        tx.objectStore(DEPOSITO).put(valor, chave);
+        operar(db.transaction(DEPOSITO, "readwrite").objectStore(DEPOSITO), fim);
       } catch (e) {
         /* preferencia nao persistiu; o cache em memoria segue valendo
          * ate o fim da sessao */
+        fim();
       }
     });
   }
 
+  function gravarNoBanco(chave, valor) {
+    noBanco(chave, function (deposito, fim) {
+      deposito.put(valor, chave);
+      fim();
+    });
+  }
+
   function apagarDoBanco(chave) {
+    noBanco(chave, function (deposito, fim) {
+      deposito["delete"](chave);
+      fim();
+    });
+  }
+
+  /* Le e grava na MESMA transacao: outra aba nao consegue gravar no meio.
+   * `fn` recebe o valor do banco (undefined se nao ha) e devolve o novo,
+   * ou undefined para nao gravar. */
+  function atualizarNoBanco(chave, fn) {
+    noBanco(chave, function (deposito, fim) {
+      const req = deposito.get(chave);
+      req.onerror = fim;
+      req.onsuccess = function () {
+        let final = req.result;
+        try {
+          const novo = fn(copiar(req.result));
+          if (novo !== undefined) {
+            deposito.put(novo, chave);
+            final = novo;
+          }
+        } catch (e) {
+          fim();
+          return;
+        }
+        fim();
+        if (cache && !pendentes[chave] && final !== undefined) cache[chave] = final;
+      };
+    });
+  }
+
+  function copiar(valor) {
+    return valor === undefined ? undefined : JSON.parse(JSON.stringify(valor));
+  }
+
+  function lerTudoDoBanco(db) {
+    const mapa = {};
+    return new Promise(function (resolver) {
+      let req;
+      try {
+        req = db.transaction(DEPOSITO, "readonly").objectStore(DEPOSITO).openCursor();
+      } catch (e) {
+        return resolver(mapa);
+      }
+      req.onsuccess = function () {
+        const c = req.result;
+        if (!c) return resolver(mapa);
+        mapa[c.key] = c.value;
+        c["continue"]();
+      };
+      req.onerror = function () {
+        resolver(mapa);
+      };
+    });
+  }
+
+  /* A aba voltou para a frente: traz o que as outras gravaram enquanto
+   * ela estava atras. Sem isto ela mostraria o cadastro de quando abriu. */
+  function recarregarCache() {
+    if (!cache || document.visibilityState !== "visible") return;
     abrirBanco().then(function (db) {
       if (!db) return;
-      try {
-        db.transaction(DEPOSITO, "readwrite").objectStore(DEPOSITO)["delete"](chave);
-      } catch (e) {
-        /* silencioso */
-      }
+      lerTudoDoBanco(db).then(function (mapa) {
+        Object.keys(mapa).forEach(function (k) {
+          if (!pendentes[k]) cache[k] = mapa[k];
+        });
+      });
     });
   }
 
@@ -230,42 +311,31 @@
       return Promise.resolve();
     }
     return abrirBanco().then(function (db) {
-      const mapa = {};
-      return new Promise(function (resolver) {
-        // sem banco o localStorage e o unico lugar que guarda: nao migrar nem apagar
-        if (!db) return resolver(null);
-        let req;
-        try {
-          req = db.transaction(DEPOSITO, "readonly").objectStore(DEPOSITO).openCursor();
-        } catch (e) {
-          return resolver(mapa);
-        }
-        req.onsuccess = function () {
-          const c = req.result;
-          if (!c) return resolver(mapa);
-          mapa[c.key] = c.value;
-          c["continue"]();
-        };
-        req.onerror = function () {
-          resolver(mapa);
-        };
-      });
+      // sem banco o localStorage e o unico lugar que guarda: nao migrar nem apagar
+      return db ? lerTudoDoBanco(db) : null;
     }).then(function (mapa) {
-      if (!mapa) return;
+      if (!mapa || cache) return;
       cache = mapa;
       migrarLocalParaBanco();
+      if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("visibilitychange", recarregarCache);
+      }
     });
   }
 
   /* Quem ja usava o Assistente no iPad tem preferencia no localStorage.
    * Copia para o banco o que ainda nao esta la — e, como na migracao do
    * Tampermonkey, so limpa a origem depois de a copia existir. */
+  /* Fica no localStorage de proposito: tem que sumir no logout (ver
+   * CHAVE_CIENCIA em modules/avisos-municipio). Nao migrar. */
+  const SO_ATE_O_LOGIN = PREFIXO + "avisos-municipio:ciencia";
+
   function migrarLocalParaBanco() {
     const pendentes = [];
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && k.indexOf(PREFIXO) === 0 && !Object.prototype.hasOwnProperty.call(cache, k)) pendentes.push(k);
+        if (k && k.indexOf(PREFIXO) === 0 && k !== SO_ATE_O_LOGIN && !Object.prototype.hasOwnProperty.call(cache, k)) pendentes.push(k);
       }
     } catch (e) {
       return;
@@ -273,9 +343,17 @@
     pendentes.forEach(function (k) {
       const v = lerLocal(k, VAZIO);
       if (ehVazio(v)) return;
-      cache[k] = v;
-      gravarNoBanco(k, v);
-      removerLocal(k);
+      promoverParaBanco(k, v);
+    });
+  }
+
+  /* So grava se o banco ainda nao tem: outra aba pode ter migrado antes e
+   * ja estar com valor mais novo que este. */
+  function promoverParaBanco(chave, valor) {
+    cache[chave] = valor;
+    atualizarNoBanco(chave, function (atual) {
+      removerLocal(chave); // so aqui: se o banco nao responder, a origem fica
+      return atual === undefined ? valor : undefined;
     });
   }
 
@@ -333,6 +411,15 @@
   /* Storage entregue a cada modulo em start({ storage }). O modulo nao
    * consegue (nem precisa) enxergar as chaves de outro modulo. */
   function criarStorage(idModulo) {
+    /* O config como esta aba o viu pela ultima vez: e contra ele que
+     * gravarConfig() descobre o que mudou AQUI. */
+    let configVista = {};
+
+    function atualizar(nome, padrao, fn) {
+      const chave = chaveDe(idModulo, nome);
+      duravel(chave, chave).atualizar(padrao, fn);
+    }
+
     return {
       id: idModulo,
 
@@ -343,6 +430,10 @@
       gravar: function (nome, valor) {
         return gravarBruto(chaveDe(idModulo, nome), valor);
       },
+
+      /* Ler, alterar e gravar sem desfazer o que outra aba gravou — ver
+       * duravel().atualizar. */
+      atualizar: atualizar,
 
       remover: function (nome) {
         removerBruto(chaveDe(idModulo, nome));
@@ -363,11 +454,29 @@
             if (Object.prototype.hasOwnProperty.call(salvo, k)) saida[k] = salvo[k];
           }
         }
+        configVista = copiar(saida);
         return saida;
       },
 
+      /* Grava so os campos que ESTA aba mudou, por cima do que esta salvo.
+       * O modulo guarda o config na memoria o plantao inteiro; gravar o
+       * objeto todo desfazia o ajuste feito em outra aba. */
       gravarConfig: function (config) {
-        return gravarBruto(chaveDe(idModulo, "config"), config);
+        const antes = configVista;
+        const agora = copiar(config);
+        const tem = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+        atualizar("config", {}, function (salvo) {
+          const saida = salvo && typeof salvo === "object" ? salvo : {};
+          Object.keys(agora).forEach(function (k) {
+            const mudou = !tem(antes, k) || JSON.stringify(antes[k]) !== JSON.stringify(agora[k]);
+            if (mudou || !tem(saida, k)) saida[k] = agora[k];
+          });
+          Object.keys(antes).forEach(function (k) {
+            if (!tem(agora, k)) delete saida[k];
+          });
+          return saida;
+        });
+        configVista = agora;
       },
     };
   }
@@ -412,9 +521,7 @@
          * para qualquer chave, inclusive as que nao usam o prefixo e
          * portanto escapam da varredura do boot. */
         if (cache) {
-          cache[chaveLocal] = antigo;
-          gravarNoBanco(chaveLocal, antigo);
-          removerLocal(chaveLocal);
+          promoverParaBanco(chaveLocal, antigo);
         } else if (gravarDuravel(chaveGM, antigo)) {
           removerLocal(chaveLocal);
         }
@@ -433,6 +540,29 @@
           return true;
         }
         return gravarLocal(chaveLocal, valor);
+      },
+
+      /* Ler, alterar e gravar sem perder o que outra aba gravou no meio.
+       * `fn(atual)` devolve o valor novo, ou undefined para nao gravar.
+       *
+       * No iPad `fn` RODA DUAS VEZES: na hora, sobre a memoria (a tela
+       * precisa da resposta ja), e depois dentro da transacao, sobre o
+       * que esta de fato no banco. Por isso ela so pode depender do que
+       * recebe.
+       *
+       * shortcut: no Tampermonkey nao ha transacao; duas abas gravando
+       * dentro da janela de propagacao do GM ainda se sobrepoem. Se isso
+       * aparecer em campo, guardar um registro por chave. */
+      atualizar: function (padrao, fn) {
+        const novo = fn(copiar(this.ler(padrao)));
+        if (temGM() || !cache) {
+          if (novo !== undefined) this.gravar(novo);
+          return;
+        }
+        if (novo !== undefined) cache[chaveLocal] = novo;
+        atualizarNoBanco(chaveLocal, function (atual) {
+          return fn(atual === undefined ? copiar(padrao) : atual);
+        });
       },
 
       remover: function () {
