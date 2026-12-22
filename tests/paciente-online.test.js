@@ -109,19 +109,31 @@ function montar() {
   const raiz = {
     location: { get pathname() { return m.rota; }, set href(v) { m.navegou = v; } },
     MeedsSuite: { registerModule: (def) => (m.def = def) },
+    AbortSignal: { timeout: (ms) => { const c = new AbortController(); m.estourar = () => c.abort(); m.limite = ms; return c.signal; } },
+    AudioContext: class {
+      constructor() { this.state = "suspended"; this.currentTime = 0; this.destination = {}; }
+      resume() { return new Promise((ok) => (m.liberarSom = () => { this.state = "running"; ok(); })); }
+      createOscillator() { return { frequency: {}, connect() {}, start: () => m.tons++, stop() {} }; }
+      createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+    },
     MeedsSuiteLog: { debug: (...a) => m.logs.push(a.join(" ")), warn: (...a) => m.logs.push(a.join(" ")) },
   };
   m.logs = [];
+  m.tons = 0;
   let proximo = 1;
   const contexto = vm.createContext({
     window: raiz, Date: Relogio, console,
     document: { querySelector: (s) => (m.menu && s === 'a[href="/inicio"]' ? m.menu : null) },
     setTimeout: (fn, ms) => { m.timers.set(proximo, { fn, ms }); return proximo++; },
     clearTimeout: (id) => m.timers.delete(id),
-    fetch: async (url, opcoes) => {
+    fetch: async (pedida, opcoes) => {
+      const url = pedida.split("#")[0]; // o fragmento nao vai para o servidor
       m.urls.push(url);
       m.opcoes = opcoes;
       await null;
+      if (m.travar && m.travar(url)) await new Promise((ok, erro) => opcoes.signal && opcoes.signal.addEventListener("abort", () => erro(new Error("tempo esgotado"))));
+      /* No Safari o fetch do modulo passa pelo hub, que devolve a URL como foi pedida. */
+      setImmediate(() => m.def.aoCargaRede({ url: pedida, status: 200 }));
       if (m.antesDeResponder) m.antesDeResponder(url);
       const f = m.falhar && m.falhar(url);
       if (f === "rede") throw new Error("rede");
@@ -243,6 +255,30 @@ async function testarCiclo() {
     m.agenda = { a: "" }; m.online = ["a"]; await m.entrar(); m.agenda = {}; m.online = [];
     m.tela(TELA.replace(PROF, "prof-2")); eq(lista(m), null, "fecha o do anterior"); await m.rodada();
     eq(m.urls.every((u) => !u.includes(PROF)), true, "nao consulta o anterior");
+  });
+  await caso("medico muda com consulta em voo: sem laco de pedidos", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); const voo = m.rodada(); m.tela(TELA.replace(PROF, "prof-2")); await voo;
+    for (let i = 0; i < 50; i++) await new Promise(setImmediate);
+    eq(m.urls.length <= 6, true); eq(m.urls[m.urls.length - 1].includes("presencas"), true, "termina a rodada do novo");
+  });
+  await caso("agenda de outro profissional na tela nao troca o medico", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.tela(U_AGENDA.replace(PROF, "colega")); await m.rodada();
+    eq(m.urls.some((u) => u.includes("colega")), false);
+  });
+  await caso("conexao travada: desiste em 15 s, fecha o cartao velho e segue", async (m, eq) => {
+    m.agenda = { a: "" }; m.online = ["a"]; await m.entrar(); m.travar = (u) => u.includes("/presencas/");
+    const presa = m.rodada(); for (let i = 0; i < 5; i++) await new Promise(setImmediate);
+    m.passar(150); if (m.estourar) m.estourar();
+    await Promise.race([presa, new Promise((ok) => setTimeout(ok, 50))]);
+    eq([m.limite, lista(m), m.timers.size], [15000, null, 1]);
+  });
+  await caso("som barrado pelo navegador nao se acumula", async (m, eq) => {
+    m.agenda = { a: "", b: "" }; await m.entrar(); m.online = ["a"]; await m.rodada(); eq(m.tons, 0, "ainda barrado");
+    m.passar(60); m.liberarSom(); await new Promise(setImmediate); eq(m.tons, 0, "liberado tarde: nao toca atrasado");
+    m.online = ["a", "b"]; await m.rodada(); eq(m.tons, 2, "o proximo toca uma vez");
+  });
+  await caso("som liberado na hora toca", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.online = ["a"]; await m.rodada(); m.liberarSom(); await new Promise(setImmediate); eq(m.tons, 2);
   });
   await caso("consulta de novo a cada 30 s", async (m, eq) => {
     await m.entrar(); eq([...m.timers.values()].map((t) => t.ms), [30000]);

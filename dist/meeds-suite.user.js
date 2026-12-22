@@ -11459,7 +11459,11 @@
 
   const INTERVALO_MS = 30 * 1000;
   const LEITURA_VELHA_MS = 2 * 60 * 1000;
+  const LIMITE_PEDIDO_MS = 15 * 1000;
   const API = "/bff/api/v1/";
+  /* Fragmento nao vai para o servidor. No Safari o fetch do modulo passa pelo
+   * hub, e e por aqui que aoCargaRede reconhece e ignora os proprios pedidos. */
+  const MARCA = "#paciente-online";
 
   let d = null;
   let cartao = null;
@@ -11481,7 +11485,10 @@
   /* ---------------- rede ---------------- */
 
   function buscar(caminho) {
-    return fetch(API + caminho, { credentials: "include" }).then(function (r) {
+    /* Conexao travada nao da erro sozinha, e o ciclo pararia com o cartao velho na tela. */
+    const Sinal = raiz.AbortSignal;
+    const signal = Sinal && Sinal.timeout ? Sinal.timeout(LIMITE_PEDIDO_MS) : undefined;
+    return fetch(API + caminho + MARCA, { credentials: "include", signal: signal }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     });
@@ -11542,25 +11549,34 @@
     else raiz.location.href = "/inicio";
   }
 
+  function tons() {
+    [660, 880].forEach(function (frequencia, i) {
+      const inicio = audioCtx.currentTime + i * 0.14;
+      const tom = audioCtx.createOscillator();
+      const ganho = audioCtx.createGain();
+      tom.frequency.value = frequencia;
+      ganho.gain.setValueAtTime(0.15, inicio);
+      ganho.gain.exponentialRampToValueAtTime(0.001, inicio + 0.12);
+      tom.connect(ganho);
+      ganho.connect(audioCtx.destination);
+      tom.start(inicio);
+      tom.stop(inicio + 0.12);
+    });
+  }
+
   function tocar() {
     sons++;
     try {
       const Ctor = raiz.AudioContext || raiz.webkitAudioContext;
       if (!Ctor) return;
       if (!audioCtx) audioCtx = new Ctor();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
-      [660, 880].forEach(function (frequencia, i) {
-        const inicio = audioCtx.currentTime + i * 0.14;
-        const tom = audioCtx.createOscillator();
-        const ganho = audioCtx.createGain();
-        tom.frequency.value = frequencia;
-        ganho.gain.setValueAtTime(0.15, inicio);
-        ganho.gain.exponentialRampToValueAtTime(0.001, inicio + 0.12);
-        tom.connect(ganho);
-        ganho.connect(audioCtx.destination);
-        tom.start(inicio);
-        tom.stop(inicio + 0.12);
-      });
+      if (audioCtx.state === "running") return tons();
+      /* Antes do primeiro clique o navegador segura o som. Liberado tarde,
+       * o aviso ja passou: agendar aqui faria todos tocarem juntos depois. */
+      const pedidoEm = Date.now();
+      audioCtx.resume().then(function () {
+        if (Date.now() - pedidoEm < 1000) tons();
+      }).catch(function () {});
     } catch (e) {
       /* sem audio, o cartao basta */
     }
@@ -11638,7 +11654,10 @@
     reabrir = false;
   }
 
+  /* So a pergunta "tenho atendimento aberto?" (status 3 e 7), que o Meeds faz
+   * sobre quem esta logado. Uma lista com profissionalId pode ser de um colega. */
   function descobrirMedico(url) {
+    if (!/statusAtendimentoId=3(?:&|$)/i.test(url) || !/statusAtendimentoId=7(?:&|$)/i.test(url)) return;
     const m = /\/bff\/api\/v1\/atendimento\?(?:.*&)?profissionalId=([^&]+)/i.exec(url);
     if (!m || m[1] === profissionalId) return;
     recomecar();
@@ -11658,7 +11677,7 @@
     assinaturasRede: [{ regex: /\/bff\/api\/v1\/atendimento(?:[/?]|$)/i, metodos: ["GET"] }],
 
     aoCargaRede: function (evt) {
-      if (!d) return;
+      if (!d || evt.url.indexOf(MARCA) !== -1) return;
       if (naTelaDeAtendimento()) suspender(); // nao espera os 30 s
       descobrirMedico(evt.url);
     },
