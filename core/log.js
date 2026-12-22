@@ -35,6 +35,5 @@
     warn: repassar("warn"),
     error: repassar("error"),
     log: repassar("log"),
-    table: repassar("table"), // diagnostico da Sala de Espera, no console do navegador
   };
 })(typeof unsafeWindow !== "undefined" ? unsafeWindow : typeof window !== "undefined" ? window : globalThis);

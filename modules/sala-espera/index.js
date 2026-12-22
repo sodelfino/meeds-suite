@@ -40,7 +40,7 @@
 
   let estado = null; // Map de regras.avaliar; null = ainda sem leitura
   let ultimaBoaEm = 0;
-  let suspenso = false; // a rodada anterior terminou em silencio
+  let suspenso = false; // houve atendimento (ou leitura velha) desde a ultima leitura boa
   let reabrir = false; // o cartao sumiu sozinho, sem o medico fechar
 
   let audioCtx = null;
@@ -167,13 +167,20 @@
   async function executar(minha) {
     const vale = function () { return minha === geracao; };
 
-    if (!d.auth.estaLogado() || naTelaDeAtendimento()) return suspender();
+    if (naTelaDeAtendimento()) return suspender();
+    if (!d.auth.estaLogado()) {
+      profissionalId = null; // o proximo login pode ser de outro medico
+      return suspender();
+    }
 
-    let aberto = true;
+    let aberto;
     try {
       aberto = await buscarAtendimentoAberto();
     } catch (e) {
-      LOG.debug("[paciente-online] sem saber se ha atendimento aberto: " + e.message);
+      LOG.warn("[paciente-online] sem saber se ha atendimento aberto: " + e.message);
+      /* Nao marca `suspenso`: falha de rede nao e atendimento, e a proxima chegada deve tocar. */
+      if (vale()) esconder();
+      return;
     }
     if (!vale()) return;
     if (aberto || naTelaDeAtendimento()) return suspender();
@@ -186,7 +193,7 @@
       if (naTelaDeAtendimento()) return suspender();
       aplicar(itens, ids);
     } catch (e) {
-      LOG.debug("[paciente-online] leitura falhou: " + e.message);
+      LOG.warn("[paciente-online] leitura falhou: " + e.message);
       if (!vale()) return;
       if (naTelaDeAtendimento() || Date.now() - ultimaBoaEm > LEITURA_VELHA_MS) suspender();
     }
@@ -235,7 +242,7 @@
     nome: "Paciente online",
     descricao:
       "Mostra, em qualquer tela, quais pacientes agendados de hoje já estão na sala online, com ou sem check-in. Não aparece durante um atendimento.",
-    versao: "2.0.0",
+    versao: "2.0.1",
     configPadrao: {},
 
     assinaturasRede: [{ regex: /\/bff\/api\/v1\/atendimento(?:[/?]|$)/i, metodos: ["GET"] }],
@@ -250,11 +257,11 @@
       d = deps;
       recomecar();
       cartao = raiz.MeedsSuiteCartaoOnline.criar(d.dock, abrirConsultas);
-      if (profissionalId) rodada(); // religado no painel
     },
 
     stop: function () {
       recomecar();
+      profissionalId = null;
       if (cartao) cartao.destruir();
       cartao = null;
       d = null;

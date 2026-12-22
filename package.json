@@ -1,6 +1,6 @@
 {
   "name": "meeds-suite",
-  "version": "2.83.0",
+  "version": "2.83.1",
   "private": true,
   "description": "Pacote unificado das ferramentas Meeds da Novetech: bootloader unico, nucleo compartilhado e modulos independentes.",
   "scripts": {
@@ -11,7 +11,6 @@
     "sync-fallback": "node scripts/sync-fallback.js",
     "teste": "node scripts/build.js && node -e \"console.log('Agora sirva a pasta e abra tests/smoke.html — ver docs/TESTES.md')\"",
     "sync-cid10": "node scripts/sync-cid10.js",
-    "teste-sala-espera": "node tests/paciente-online.test.js",
     "teste-storage": "node tests/storage.test.js",
     "modelo-remume": "node scripts/exportar-modelo-remume.js",
     "teste-busca": "node tests/busca-remume.test.js",

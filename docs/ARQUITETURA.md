@@ -500,9 +500,13 @@ tentar deduzir de um token ou de um endpoint de perfil, ele **ouve** as chamadas
 que a própria tela já faz — pelo hub de rede do núcleo — e aproveita o valor.
 Até conhecer o id, não consulta nada. Chutar o id exibiria a agenda de outra
 pessoa, que é um vazamento de dado de paciente, não um bug de conveniência.
-O painel explica o que fazer: abrir a tela de Consultas Agendadas uma vez.
+Desde a v2.83.1, desligar a função ou sair do Meeds apaga o id guardado.
 
 **D26 — Aviso discreto, e não alarme.**
+*Revista na v2.83.0, quando o módulo virou "Paciente online": o cartão fica até o
+médico fechar ou o paciente sair, toca um som curto só para quem entra sem
+check-in, e nunca aparece durante um atendimento. O texto abaixo é o original.*
+
 A Sala de Espera é irmã do Alarme de Fila, mas para outro contexto: fila aberta
 de Pronto Atendimento pede interrupção (som, banner, moldura); agenda marcada
 pede informação. Por isso o aviso é um cartão no canto superior direito, sem

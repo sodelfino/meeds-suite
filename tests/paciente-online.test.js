@@ -116,9 +116,10 @@ function montar() {
       createOscillator() { return { frequency: {}, connect() {}, start: () => m.tons++, stop() {} }; }
       createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
     },
-    MeedsSuiteLog: { debug: (...a) => m.logs.push(a.join(" ")), warn: (...a) => m.logs.push(a.join(" ")) },
+    MeedsSuiteLog: { debug: (...a) => m.logs.push(a.join(" ")), warn: (...a) => { m.logs.push(a.join(" ")); m.avisos.push(a.join(" ")); } },
   };
   m.logs = [];
+  m.avisos = [];
   m.tons = 0;
   let proximo = 1;
   const contexto = vm.createContext({
@@ -279,6 +280,26 @@ async function testarCiclo() {
   });
   await caso("som liberado na hora toca", async (m, eq) => {
     m.agenda = { a: "" }; await m.entrar(); m.online = ["a"]; await m.rodada(); m.liberarSom(); await new Promise(setImmediate); eq(m.tons, 2);
+  });
+  await caso("falha rapida de rede nao cala a proxima chegada", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.falhar = (u) => (u === U_ABERTO ? "rede" : null); await m.rodada();
+    m.falhar = null; m.online = ["a"]; await m.rodada(); eq([lista(m), m.sons()], [["a"], 1]);
+  });
+  await caso("falha no meio de um atendimento nao libera o som", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.abertos = 1; await m.rodada(); m.falhar = (u) => (u === U_ABERTO ? "rede" : null); await m.rodada();
+    m.falhar = null; m.abertos = 0; m.online = ["a"]; await m.rodada(); eq([lista(m), m.sons()], [["a"], 0]);
+  });
+  await caso("desligar esquece o medico", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.def.stop(); m.def.start({ auth: { estaLogado: () => true }, dock: {} }); await m.rodada(); eq(m.urls, []);
+    m.tela(); await m.rodada(); eq(m.urls.length, 3, "volta quando a tela informa de novo");
+  });
+  await caso("sair do Meeds esquece o medico", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.logado = false; await m.rodada(); m.logado = true; await m.rodada(); eq(m.urls, []);
+    m.tela(); await m.rodada(); eq(m.urls.length, 3, "volta no proximo login");
+  });
+  await caso("falha aparece no console sem ligar o modo detalhado", async (m, eq) => {
+    m.agenda = { a: "" }; await m.entrar(); m.falhar = (u) => (u.includes("/presencas/") ? { ok: 1 } : null); await m.rodada(); eq(m.avisos.length, 1);
+    m.falhar = () => 500; await m.rodada(); eq(m.avisos.length, 2);
   });
   await caso("consulta de novo a cada 30 s", async (m, eq) => {
     await m.entrar(); eq([...m.timers.values()].map((t) => t.ms), [30000]);
