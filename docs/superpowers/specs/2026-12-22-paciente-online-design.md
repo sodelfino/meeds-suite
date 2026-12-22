@@ -58,7 +58,8 @@ Tudo por GET na sessão do próprio médico, a cada 30 s, uma rodada por vez:
    → `{serverTime, presencas:[{atendimentoId, expiraEm}]}`. Online = `expiraEm` depois de `serverTime`.
 
 O `profissionalId` vem da pergunta 2, que a própria tela faz sobre o médico logado; antes disso, nada
-é consultado. Cada pedido desiste em 15 s.
+é consultado. Cada pedido desiste em 15 s. Desligar a função ou sair do
+Meeds apaga esse id.
 `horarioInicial` e `checkinAt` são horas locais sem fuso ("2026-12-22T10:30:00"): a hora é lida do
 texto, sem `Date`.
 

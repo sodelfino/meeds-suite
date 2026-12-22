@@ -1,6 +1,6 @@
 {
   "nome": "Assistente Meeds",
-  "versao": "2.83.0",
+  "versao": "2.83.1",
   "descricao": "Assistente Meeds — Por: Marcelo. Uma instalação única com todas as funções; cada uma liga e desliga no painel da engrenagem.",
   "repositorio": "https://github.com/sodelfino/meeds-suite",
   "baseRaw": "https://raw.githubusercontent.com/sodelfino/meeds-suite/main",
@@ -67,7 +67,7 @@
       "nome": "Paciente online",
       "resumo": "Mostra quem já está na sala online.",
       "descricao": "Mostra, em qualquer tela, quais pacientes agendados de hoje já estão na sala online, com ou sem check-in. Não aparece durante um atendimento.",
-      "versao": "2.0.0",
+      "versao": "2.0.1",
       "arquivo": "modules/sala-espera/index.js",
       "assets": [
         "modules/sala-espera/regras.js",

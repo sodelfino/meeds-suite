@@ -193,10 +193,7 @@ Array.from(host.querySelectorAll("#rm-results li .rm-item-text"))
 
 ### Sala de Espera *(HISTÓRICO — virou "Paciente online" na v2.83.0; ver `tests/paciente-online.test.js`)*
 
-> Os casos abaixo passaram quando o módulo foi escrito e continuam válidos como
-> registro. Eles **não rodam** no teste de fumaça atual, porque o módulo saiu do
-> pacote: `manifest.json` o move para `_modulosEmStandby`. Ao reativá-lo, rode
-> esta seção de novo antes de publicar.
+> Registro do módulo antigo. Os casos abaixo não se aplicam ao "Paciente online".
 
 | # | O que verifica | Resultado |
 |---|---|---|
@@ -219,11 +216,6 @@ Auditoria de privacidade do módulo (feita por inspeção do código):
 | Grava algo em disco? | ❌ nada — `localStorage`, `GM_setValue` e afins não aparecem |
 | Envia dados para fora? | ❌ só um `fetch` same-origin para o próprio Meeds |
 | Registra nome de paciente no console? | ❌ os dois `console.debug` usam texto fixo, sem PII |
-
-O mock de agendados na página de teste (`window.__agendados`) reproduz a forma
-real da resposta — `items`, `statusAtendimentoId`, `agendamento.checkinStatus`,
-`gestaoHorario.horarioInicial`, `cliente.razaoSocialNome` — para os testes
-exercitarem o mesmo caminho que roda em produção.
 
 
 ### Desempenho da busca de CID-10 *(novo)*
