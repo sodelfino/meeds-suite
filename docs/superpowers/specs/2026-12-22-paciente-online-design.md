@@ -31,7 +31,7 @@ Um cartão único, no canto dos avisos, lista os pacientes agendados de hoje que
 | Começa um atendimento | O cartão some |
 | Termina o atendimento | Volta, sem som, se o cartão estava aberto ou se alguém entrou nesse meio-tempo e continua online |
 | Página recém-aberta | Cartão com quem já está online, sem som |
-| Volta em até 5 min depois de sair | Não é nova chegada: não abre cartão nem toca som |
+| Volta em até 5 min depois de sair | Não é nova chegada: não toca som. Só reabre o cartão se ele tinha fechado sozinho, sem "Ok" |
 
 - **Ordem:** quem fez check-in, pelo horário do check-in; depois os demais, por ordem em que o
   Suite os viu entrar.
