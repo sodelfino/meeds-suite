@@ -398,6 +398,8 @@
       ciente.addEventListener("change", function () { confirmar.disabled = !ciente.checked; });
       confirmar.addEventListener("click", function () {
         if (!ciente.checked) return;
+        // relê antes: outra aba pode ter confirmado outra unidade
+        entendidos = Object.assign(lerCiencia(), entendidos);
         entendidos[chave] = true;
         gravarCiencia();
         fechar();

@@ -10,6 +10,11 @@ function fakeIndexedDB(disco) {
       objectStore: () => ({
         put: (v, k) => disco.set(k, JSON.parse(JSON.stringify(v))),
         delete: (k) => disco.delete(k),
+        get: (k) => {
+          const req = {};
+          setImmediate(() => { req.result = disco.get(k); req.onsuccess && req.onsuccess(); });
+          return req;
+        },
         openCursor: () => {
           const req = {};
           const chaves = [...disco.keys()];
@@ -159,6 +164,7 @@ function ok(nome, cond) {
     const disco = new Map();
     const c = novoAmbiente(false, { "meeds-suite:_core:modulos": JSON.stringify({ cmd: false }) }, disco);
     await c.MeedsSuiteStorage.carregar();
+    await descansar();
     ok("iPad: migrou do localStorage para o banco", disco.has("meeds-suite:_core:modulos"));
     ok("iPad: nao deixou copia para tras", !c._ls.has("meeds-suite:_core:modulos"));
     c.localStorage.clear();

@@ -953,6 +953,20 @@ function reabreEmOutroAtendimento(t, id) {
   ok("depois do login, pede a ciência de novo", modaisAbertos(abrirPara(carregar(null, ls))).length === 1);
 }
 
+/* 27c. Duas abas abertas: confirmar numa nao apaga a ciencia da outra. */
+{
+  const ls = localStorageFalso();
+  const lerLs = () => Object.keys(JSON.parse(ls.getItem("meeds-suite:avisos-municipio:ciencia")));
+  const a = abrirPara(carregar(null, ls));
+  const b = carregar(null, ls); // abriu antes de a primeira confirmar
+  confirmarCiencia(a.overlays[0]);
+  const primeira = lerLs();
+  b.ir("/atendimento/" + OUTRO_ID);
+  b.rede(atendimentoDe("PREFEITURA MUNICIPAL DE BARBACENA"), URL_API.replace(ID, OUTRO_ID));
+  confirmarCiencia(b.overlays[0]);
+  ok("duas abas: as duas ciências ficam gravadas", lerLs().length === 2 && lerLs().includes(primeira[0]), lerLs().join(" / "));
+}
+
 /* 28. Achados do review de 13/11/2026: a ciência é por cidade/unidade, a
  *     ordem ❌ → ✅ vale para todos, o atestado não aparece duplicado, e
  *     voltar à tela de login (SPA, sem recarregar) pede a ciência de novo. */
