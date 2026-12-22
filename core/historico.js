@@ -102,20 +102,32 @@
    * ------------------------------------------------------------------ */
   function registrar(idModulo, entrada) {
     entrada = entrada || {};
-    const lista = listar(idModulo);
-    lista.unshift({
+    const nova = {
       quando: agoraLegivel(),
       paciente: referenciaDoPaciente(entrada.nomePaciente, entrada.cpfPaciente),
       titulo: entrada.titulo || "Documento",
       medico: entrada.medico || "",
       clinico: entrada.clinico || {},
+    };
+    porta(PREFIXO + idModulo).atualizar([], function (lista) {
+      return [nova].concat(Array.isArray(lista) ? lista : []).slice(0, LIMITE);
     });
-    gravar(PREFIXO + idModulo, lista.slice(0, LIMITE));
   }
 
   function listar(idModulo) {
     const lista = ler(PREFIXO + idModulo, []);
     return Array.isArray(lista) ? lista : [];
+  }
+
+  /* Poe entradas migradas no topo, pulando as que ja estao la: com duas
+   * abas abrindo juntas, a migracao roda nas duas. */
+  function acrescentarMigradas(idModulo, migradas) {
+    porta(PREFIXO + idModulo).atualizar([], function (lista) {
+      const atual = Array.isArray(lista) ? lista : [];
+      const jaTem = atual.map(function (e) { return JSON.stringify(e); });
+      const faltam = migradas.filter(function (e) { return jaTem.indexOf(JSON.stringify(e)) === -1; });
+      return faltam.concat(atual).slice(0, LIMITE);
+    });
   }
 
   function limpar(idModulo) {
@@ -140,8 +152,7 @@
       };
     });
 
-    const atual = listar("apac-itauna");
-    gravar(PREFIXO + "apac-itauna", convertidas.concat(atual).slice(0, LIMITE));
+    acrescentarMigradas("apac-itauna", convertidas);
     gravar("apac_historico_v1", []); // o nome completo sai do disco
     LOG.debug("[Assistente Meeds] historico do APAC migrado:", convertidas.length, "registro(s) sem nome completo.");
     return convertidas.length;
@@ -254,8 +265,7 @@
   function migrarHistoricoApacGlobal() {
     const antigo = listar("apac-itauna");
     if (!antigo.length) return 0;
-    const atual = listar("apac");
-    gravar(PREFIXO + "apac", antigo.concat(atual).slice(0, LIMITE));
+    acrescentarMigradas("apac", antigo);
     gravar(PREFIXO + "apac-itauna", []);
     LOG.debug("[Assistente Meeds] historico da APAC migrado:", antigo.length, "registro(s).");
     return antigo.length;

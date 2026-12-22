@@ -761,6 +761,8 @@
    * sozinho e ia para o PDF sem o medico ter escolhido nada.
    * Toda leitura da escolha passa por aqui.
    * ------------------------------------------------------------------ */
+  let estabDesenhados = []; // a lista que esta no <select>; outra aba pode ter mudado o cadastro
+
   function estabelecimentosVisiveis() {
     if (!municipioAtual) return [];
     return d.cadastro.listarEstabelecimentosDe(municipioAtual);
@@ -770,7 +772,7 @@
     const sel = shadow.getElementById("apac-estab-sel");
     const v = sel ? sel.value : "";
     if (!/^\d+$/.test(v)) return null;
-    return estabelecimentosVisiveis()[Number(v)] || null;
+    return estabDesenhados[Number(v)] || null;
   }
 
   function estabelecimentoEscolhido() {
@@ -787,6 +789,7 @@
      * ja preenchida, sem o medico tocar em nada. */
     const anterior = estabelecimentoDaVez();
     const cnesAnterior = (anterior && anterior.cnes) || cnesSelecionado;
+    estabDesenhados = lista;
     sel.innerHTML = "";
 
     const ph = document.createElement("option");

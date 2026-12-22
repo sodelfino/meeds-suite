@@ -42,12 +42,20 @@
   }
 
   function tudo() {
-    const dados = porta().ler({});
+    return comoMapa(porta().ler({}));
+  }
+
+  function comoMapa(dados) {
     return dados && typeof dados === "object" && !Array.isArray(dados) ? dados : {};
   }
 
-  function gravarTudo(dados) {
-    return porta().gravar(dados);
+  /* fn altera `dados` e devolve true para gravar. Pode rodar duas vezes —
+   * ver duravel().atualizar, core/storage.js. */
+  function alterar(fn) {
+    porta().atualizar({}, function (guardado) {
+      const dados = comoMapa(guardado);
+      return fn(dados) ? dados : undefined;
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -105,64 +113,70 @@
       };
     }
 
-    const dados = tudo();
-    const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
+    let resultado = null;
+    alterar(function (dados) {
+      const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
 
-    /* Mesmo nome sobrescreve, em vez de criar um segundo igual: o medico
-     * que salva "Holter rotina" de novo esta corrigindo o dele, nao
-     * pedindo dois. */
-    let existente = -1;
-    for (let i = 0; i < lista.length; i++) {
-      if (lista[i] && lista[i].nome === limpo) { existente = i; break; }
-    }
-
-    const ficha = {
-      nome: limpo,
-      clinico: campos,
-      padrao: existente >= 0 ? !!lista[existente].padrao : false,
-      criadoEm: new Date().toISOString().slice(0, 10),
-    };
-
-    if (existente >= 0) lista[existente] = ficha;
-    else {
-      if (lista.length >= LIMITE_POR_MODULO) {
-        return { ok: false, erro: "Você já tem " + LIMITE_POR_MODULO + " modelos aqui. Apague um antes de criar outro." };
+      /* Mesmo nome sobrescreve, em vez de criar um segundo igual: o medico
+       * que salva "Holter rotina" de novo esta corrigindo o dele, nao
+       * pedindo dois. */
+      let existente = -1;
+      for (let i = 0; i < lista.length; i++) {
+        if (lista[i] && lista[i].nome === limpo) { existente = i; break; }
       }
-      lista.push(ficha);
-    }
 
-    lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
-    dados[idModulo] = lista;
-    gravarTudo(dados);
-    return { ok: true, substituiu: existente >= 0, nome: limpo };
+      const ficha = {
+        nome: limpo,
+        clinico: campos,
+        padrao: existente >= 0 ? !!lista[existente].padrao : false,
+        criadoEm: new Date().toISOString().slice(0, 10),
+      };
+
+      if (existente >= 0) lista[existente] = ficha;
+      else {
+        if (lista.length >= LIMITE_POR_MODULO) {
+          resultado = { ok: false, erro: "Você já tem " + LIMITE_POR_MODULO + " modelos aqui. Apague um antes de criar outro." };
+          return false;
+        }
+        lista.push(ficha);
+      }
+
+      lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+      dados[idModulo] = lista;
+      resultado = { ok: true, substituiu: existente >= 0, nome: limpo };
+      return true;
+    });
+    return resultado;
   }
 
   function remover(idModulo, nome) {
-    const dados = tudo();
-    const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
-    const antes = lista.length;
-    dados[idModulo] = lista.filter(function (m) { return m && m.nome !== nome; });
-    if (dados[idModulo].length === antes) return false;
-    gravarTudo(dados);
-    return true;
+    let removeu = false;
+    alterar(function (dados) {
+      const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
+      dados[idModulo] = lista.filter(function (m) { return m && m.nome !== nome; });
+      removeu = dados[idModulo].length < lista.length;
+      return removeu;
+    });
+    return removeu;
   }
 
   /* Um modelo padrao por modulo: marcar um desmarca o anterior. Dois
    * padroes seria o Assistente escolhendo qual aplicar, e essa escolha e
    * do medico. */
   function definirPadrao(idModulo, nome) {
-    const dados = tudo();
-    const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
-    let achou = false;
-    lista.forEach(function (m) {
-      if (!m) return;
-      const eu = m.nome === nome;
-      if (eu) achou = true;
-      m.padrao = eu ? !m.padrao : false;
+    /* Decidido UMA vez, pelo que o medico ve: recalcular a inversao sobre
+     * o banco faria o mesmo clique em duas abas marcar e desmarcar. */
+    const alvo = obter(idModulo, nome);
+    if (!alvo) return false;
+    const marcar = !alvo.padrao;
+    alterar(function (dados) {
+      const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
+      if (!lista.some(function (m) { return m && m.nome === nome; })) return false;
+      lista.forEach(function (m) {
+        if (m) m.padrao = m.nome === nome && marcar;
+      });
+      return true;
     });
-    if (!achou) return false;
-    dados[idModulo] = lista;
-    gravarTudo(dados);
     return true;
   }
 
@@ -177,13 +191,15 @@
   /* Migracao de id, para o caso de um modulo ser renomeado (ja aconteceu
    * com apac-itauna -> apac). */
   function migrarId(idAntigo, idNovo) {
-    const dados = tudo();
-    if (!Array.isArray(dados[idAntigo]) || !dados[idAntigo].length) return 0;
-    const quantos = dados[idAntigo].length;
-    if (!Array.isArray(dados[idNovo])) dados[idNovo] = [];
-    dados[idNovo] = dados[idNovo].concat(dados[idAntigo]);
-    delete dados[idAntigo];
-    gravarTudo(dados);
+    let quantos = 0;
+    alterar(function (dados) {
+      quantos = Array.isArray(dados[idAntigo]) ? dados[idAntigo].length : 0;
+      if (!quantos) return false;
+      if (!Array.isArray(dados[idNovo])) dados[idNovo] = [];
+      dados[idNovo] = dados[idNovo].concat(dados[idAntigo]);
+      delete dados[idAntigo];
+      return true;
+    });
     return quantos;
   }
 

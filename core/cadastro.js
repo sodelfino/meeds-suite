@@ -128,7 +128,10 @@
   }
 
   function listar() {
-    const guardado = lerBruto(CHAVE, null);
+    return medicosDe(lerBruto(CHAVE, null));
+  }
+
+  function medicosDe(guardado) {
     if (!guardado) return [];
     const lista = Array.isArray(guardado) ? guardado : guardado.medicos;
     if (!Array.isArray(lista)) return [];
@@ -137,31 +140,44 @@
     });
   }
 
-  function gravar(lista) {
-    return gravarBruto(CHAVE, { versao: VERSAO_ESTRUTURA, medicos: lista });
+  /* fn recebe a lista ATUAL e devolve a nova (undefined = nao gravar).
+   * Ver as regras de fn em duravel().atualizar, core/storage.js. */
+  function alterar(fn) {
+    porta(CHAVE).atualizar(null, function (guardado) {
+      const nova = fn(medicosDe(guardado));
+      return nova && { versao: VERSAO_ESTRUTURA, medicos: nova };
+    });
   }
 
   function adicionar(ficha) {
     const nova = normalizarFicha(ficha);
     if (!nova || !nova.nome) return { ok: false, erro: "Informe pelo menos o nome do médico." };
-    const lista = listar();
     const id = chaveDeIdentidade(nova);
-    let existente = -1;
-    for (let i = 0; i < lista.length; i++) {
-      if (chaveDeIdentidade(lista[i]) === id) existente = i;
-    }
-    if (existente >= 0) lista[existente] = mesclarFichas(nova, lista[existente]);
-    else lista.push(nova);
-    gravar(lista);
-    return { ok: true, atualizou: existente >= 0 };
+    let atualizou = false;
+    alterar(function (lista) {
+      let existente = -1;
+      for (let i = 0; i < lista.length; i++) {
+        if (chaveDeIdentidade(lista[i]) === id) existente = i;
+      }
+      atualizou = existente >= 0;
+      if (atualizou) lista[existente] = mesclarFichas(nova, lista[existente]);
+      else lista.push(nova);
+      return lista;
+    });
+    return { ok: true, atualizou: atualizou };
   }
 
-  function remover(indice) {
-    const lista = listar();
-    if (indice < 0 || indice >= lista.length) return false;
-    lista.splice(indice, 1);
-    gravar(lista);
-    return true;
+  /* Por NOME, nunca por posicao: se outra aba mexeu na lista, a posicao
+   * que a tela mostrava ja e de outro medico. */
+  function remover(nome) {
+    const id = chaveDeIdentidade({ nome: nome });
+    let removeu = false;
+    alterar(function (lista) {
+      const nova = lista.filter(function (f) { return chaveDeIdentidade(f) !== id; });
+      removeu = nova.length < lista.length;
+      return removeu ? nova : undefined;
+    });
+    return removeu;
   }
 
   function estaVazio() {
@@ -275,10 +291,18 @@
 
   function montarSelect(elemento, opcoes) {
     opcoes = opcoes || {};
+    /* O value de cada <option> e a posicao NESTA lista, a que esta
+     * desenhada — nao numa releitura, que outra aba pode ter mudado. */
+    let desenhada = [];
+
+    function escolhida() {
+      return /^\d+$/.test(elemento.value) ? desenhada[Number(elemento.value)] || null : null;
+    }
 
     function atualizar() {
+      const anterior = escolhida();
       const lista = listar();
-      const anterior = elemento.value;
+      desenhada = lista;
       elemento.innerHTML = "";
 
       const ph = document.createElement("option");
@@ -304,8 +328,10 @@
       if (lista.length === 1) {
         elemento.value = "0";
         if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(lista[0]);
-      } else if (anterior && anterior !== VALOR_CADASTRAR && lista[Number(anterior)]) {
-        elemento.value = anterior;
+      } else if (anterior) {
+        lista.forEach(function (ficha, i) {
+          if (chaveDeIdentidade(ficha) === chaveDeIdentidade(anterior)) elemento.value = String(i);
+        });
       }
     }
 
@@ -316,8 +342,7 @@
         if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(null);
         return;
       }
-      const ficha = listar()[Number(elemento.value)];
-      if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(ficha || null);
+      if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(escolhida());
     });
 
     atualizar();
@@ -328,9 +353,7 @@
         elemento.value = "";
         if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(null);
       },
-      escolhido: function () {
-        return listar()[Number(elemento.value)] || null;
-      },
+      escolhido: escolhida,
     };
   }
 
@@ -376,7 +399,10 @@
   }
 
   function listarEstabelecimentos() {
-    const guardado = lerBruto(CHAVE_ESTABELECIMENTOS, null);
+    return estabelecimentosDe(lerBruto(CHAVE_ESTABELECIMENTOS, null));
+  }
+
+  function estabelecimentosDe(guardado) {
     const lista = guardado && (Array.isArray(guardado) ? guardado : guardado.estabelecimentos);
     if (!Array.isArray(lista)) return [];
     return lista.map(normalizarEstabelecimento).filter(function (e) {
@@ -384,37 +410,47 @@
     });
   }
 
-  function gravarEstabelecimentos(lista) {
-    return gravarBruto(CHAVE_ESTABELECIMENTOS, { versao: VERSAO_ESTRUTURA, estabelecimentos: lista });
+  function alterarEstabelecimentos(fn) {
+    porta(CHAVE_ESTABELECIMENTOS).atualizar(null, function (guardado) {
+      const nova = fn(estabelecimentosDe(guardado));
+      return nova && { versao: VERSAO_ESTRUTURA, estabelecimentos: nova };
+    });
   }
 
   function adicionarEstabelecimento(item) {
     const novo = normalizarEstabelecimento(item);
     if (!novo || !novo.nome) return { ok: false, erro: "Informe o nome do estabelecimento." };
-    const lista = listarEstabelecimentos();
     const id = novo.nome.toLowerCase();
-    let existente = -1;
-    for (let i = 0; i < lista.length; i++) {
-      if (lista[i].nome.toLowerCase() === id) existente = i;
-    }
-    if (existente >= 0) {
-      lista[existente] = {
-        nome: novo.nome,
-        cnes: novo.cnes || lista[existente].cnes,
-        municipio: novo.municipio || lista[existente].municipio || "",
-      };
-    }
-    else lista.push(novo);
-    gravarEstabelecimentos(lista);
-    return { ok: true, atualizou: existente >= 0 };
+    let atualizou = false;
+    alterarEstabelecimentos(function (lista) {
+      let existente = -1;
+      for (let i = 0; i < lista.length; i++) {
+        if (lista[i].nome.toLowerCase() === id) existente = i;
+      }
+      atualizou = existente >= 0;
+      if (atualizou) {
+        lista[existente] = {
+          nome: novo.nome,
+          cnes: novo.cnes || lista[existente].cnes,
+          municipio: novo.municipio || lista[existente].municipio || "",
+        };
+      }
+      else lista.push(novo);
+      return lista;
+    });
+    return { ok: true, atualizou: atualizou };
   }
 
-  function removerEstabelecimento(indice) {
-    const lista = listarEstabelecimentos();
-    if (indice < 0 || indice >= lista.length) return false;
-    lista.splice(indice, 1);
-    gravarEstabelecimentos(lista);
-    return true;
+  /* Por nome, que e a identidade em adicionarEstabelecimento() — ver remover(). */
+  function removerEstabelecimento(nome) {
+    const id = String(nome || "").trim().toLowerCase();
+    let removeu = false;
+    alterarEstabelecimentos(function (lista) {
+      const nova = lista.filter(function (e) { return e.nome.toLowerCase() !== id; });
+      removeu = nova.length < lista.length;
+      return removeu ? nova : undefined;
+    });
+    return removeu;
   }
 
   /* Copia a semente de dados/formularios.json na primeira execucao. Roda
@@ -451,19 +487,17 @@
    * Quem tem CNES fora da tabela fica exatamente como estava. */
   function preencherMunicipioPeloCnes(mapaCnesParaMunicipio) {
     const mapa = mapaCnesParaMunicipio || {};
-    const lista = listarEstabelecimentos();
     let mudou = 0;
-    const nova = lista.map(function (e) {
-      if (!e || e.municipio) return e;
-      const cidade = mapa[String(e.cnes || "").replace(/\D/g, "")];
-      if (!cidade) return e;
-      mudou++;
-      const ficha = {};
-      Object.keys(e).forEach(function (k) { ficha[k] = e[k]; });
-      ficha.municipio = cidade;
-      return ficha;
+    alterarEstabelecimentos(function (lista) {
+      mudou = 0;
+      lista.forEach(function (e) {
+        const cidade = !e.municipio && mapa[e.cnes];
+        if (!cidade) return;
+        mudou++;
+        e.municipio = cidade;
+      });
+      return mudou ? lista : undefined;
     });
-    if (mudou) gravarEstabelecimentos(nova);
     return mudou;
   }
 

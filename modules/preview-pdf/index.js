@@ -128,9 +128,11 @@
   }
 
   function gravarPreferencia(id, mudanca) {
-    const todas = d.storage.ler("paineis", {}) || {};
-    todas[id] = Object.assign({}, todas[id] || {}, mudanca);
-    d.storage.gravar("paineis", todas);
+    d.storage.atualizar("paineis", {}, function (guardado) {
+      const todas = guardado || {};
+      todas[id] = Object.assign({}, todas[id] || {}, mudanca);
+      return todas;
+    });
   }
 
   /* ------------------------------------------------------------------

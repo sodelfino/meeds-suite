@@ -291,27 +291,108 @@
     return bancoAberto;
   }
 
-  function gravarNoBanco(chave, valor) {
+  /* Gravacoes desta aba ainda a caminho do banco, por chave. Enquanto
+   * houver alguma, o cache esta mais novo que o banco e nao pode ser
+   * trocado pelo que se leu de la. */
+  const pendentes = {};
+
+  /* Toda gravacao passa por aqui. O navegador enfileira as transacoes
+   * "readwrite" do mesmo deposito, inclusive entre abas. */
+  function noBanco(chave, operar) {
+    pendentes[chave] = (pendentes[chave] || 0) + 1;
+    let terminou = false;
+    function fim() {
+      if (terminou) return;
+      terminou = true;
+      pendentes[chave]--;
+    }
     abrirBanco().then(function (db) {
-      if (!db) return;
+      if (!db) return fim();
       try {
-        const tx = db.transaction(DEPOSITO, "readwrite");
-        tx.objectStore(DEPOSITO).put(valor, chave);
+        operar(db.transaction(DEPOSITO, "readwrite").objectStore(DEPOSITO), fim);
       } catch (e) {
         /* preferencia nao persistiu; o cache em memoria segue valendo
          * ate o fim da sessao */
+        fim();
       }
     });
   }
 
+  function gravarNoBanco(chave, valor) {
+    noBanco(chave, function (deposito, fim) {
+      deposito.put(valor, chave);
+      fim();
+    });
+  }
+
   function apagarDoBanco(chave) {
+    noBanco(chave, function (deposito, fim) {
+      deposito["delete"](chave);
+      fim();
+    });
+  }
+
+  /* Le e grava na MESMA transacao: outra aba nao consegue gravar no meio.
+   * `fn` recebe o valor do banco (undefined se nao ha) e devolve o novo,
+   * ou undefined para nao gravar. */
+  function atualizarNoBanco(chave, fn) {
+    noBanco(chave, function (deposito, fim) {
+      const req = deposito.get(chave);
+      req.onerror = fim;
+      req.onsuccess = function () {
+        let final = req.result;
+        try {
+          const novo = fn(copiar(req.result));
+          if (novo !== undefined) {
+            deposito.put(novo, chave);
+            final = novo;
+          }
+        } catch (e) {
+          fim();
+          return;
+        }
+        fim();
+        if (cache && !pendentes[chave] && final !== undefined) cache[chave] = final;
+      };
+    });
+  }
+
+  function copiar(valor) {
+    return valor === undefined ? undefined : JSON.parse(JSON.stringify(valor));
+  }
+
+  function lerTudoDoBanco(db) {
+    const mapa = {};
+    return new Promise(function (resolver) {
+      let req;
+      try {
+        req = db.transaction(DEPOSITO, "readonly").objectStore(DEPOSITO).openCursor();
+      } catch (e) {
+        return resolver(mapa);
+      }
+      req.onsuccess = function () {
+        const c = req.result;
+        if (!c) return resolver(mapa);
+        mapa[c.key] = c.value;
+        c["continue"]();
+      };
+      req.onerror = function () {
+        resolver(mapa);
+      };
+    });
+  }
+
+  /* A aba voltou para a frente: traz o que as outras gravaram enquanto
+   * ela estava atras. Sem isto ela mostraria o cadastro de quando abriu. */
+  function recarregarCache() {
+    if (!cache || document.visibilityState !== "visible") return;
     abrirBanco().then(function (db) {
       if (!db) return;
-      try {
-        db.transaction(DEPOSITO, "readwrite").objectStore(DEPOSITO)["delete"](chave);
-      } catch (e) {
-        /* silencioso */
-      }
+      lerTudoDoBanco(db).then(function (mapa) {
+        Object.keys(mapa).forEach(function (k) {
+          if (!pendentes[k]) cache[k] = mapa[k];
+        });
+      });
     });
   }
 
@@ -325,42 +406,31 @@
       return Promise.resolve();
     }
     return abrirBanco().then(function (db) {
-      const mapa = {};
-      return new Promise(function (resolver) {
-        // sem banco o localStorage e o unico lugar que guarda: nao migrar nem apagar
-        if (!db) return resolver(null);
-        let req;
-        try {
-          req = db.transaction(DEPOSITO, "readonly").objectStore(DEPOSITO).openCursor();
-        } catch (e) {
-          return resolver(mapa);
-        }
-        req.onsuccess = function () {
-          const c = req.result;
-          if (!c) return resolver(mapa);
-          mapa[c.key] = c.value;
-          c["continue"]();
-        };
-        req.onerror = function () {
-          resolver(mapa);
-        };
-      });
+      // sem banco o localStorage e o unico lugar que guarda: nao migrar nem apagar
+      return db ? lerTudoDoBanco(db) : null;
     }).then(function (mapa) {
-      if (!mapa) return;
+      if (!mapa || cache) return;
       cache = mapa;
       migrarLocalParaBanco();
+      if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("visibilitychange", recarregarCache);
+      }
     });
   }
 
   /* Quem ja usava o Assistente no iPad tem preferencia no localStorage.
    * Copia para o banco o que ainda nao esta la — e, como na migracao do
    * Tampermonkey, so limpa a origem depois de a copia existir. */
+  /* Fica no localStorage de proposito: tem que sumir no logout (ver
+   * CHAVE_CIENCIA em modules/avisos-municipio). Nao migrar. */
+  const SO_ATE_O_LOGIN = PREFIXO + "avisos-municipio:ciencia";
+
   function migrarLocalParaBanco() {
     const pendentes = [];
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && k.indexOf(PREFIXO) === 0 && !Object.prototype.hasOwnProperty.call(cache, k)) pendentes.push(k);
+        if (k && k.indexOf(PREFIXO) === 0 && k !== SO_ATE_O_LOGIN && !Object.prototype.hasOwnProperty.call(cache, k)) pendentes.push(k);
       }
     } catch (e) {
       return;
@@ -368,9 +438,17 @@
     pendentes.forEach(function (k) {
       const v = lerLocal(k, VAZIO);
       if (ehVazio(v)) return;
-      cache[k] = v;
-      gravarNoBanco(k, v);
-      removerLocal(k);
+      promoverParaBanco(k, v);
+    });
+  }
+
+  /* So grava se o banco ainda nao tem: outra aba pode ter migrado antes e
+   * ja estar com valor mais novo que este. */
+  function promoverParaBanco(chave, valor) {
+    cache[chave] = valor;
+    atualizarNoBanco(chave, function (atual) {
+      removerLocal(chave); // so aqui: se o banco nao responder, a origem fica
+      return atual === undefined ? valor : undefined;
     });
   }
 
@@ -428,6 +506,15 @@
   /* Storage entregue a cada modulo em start({ storage }). O modulo nao
    * consegue (nem precisa) enxergar as chaves de outro modulo. */
   function criarStorage(idModulo) {
+    /* O config como esta aba o viu pela ultima vez: e contra ele que
+     * gravarConfig() descobre o que mudou AQUI. */
+    let configVista = {};
+
+    function atualizar(nome, padrao, fn) {
+      const chave = chaveDe(idModulo, nome);
+      duravel(chave, chave).atualizar(padrao, fn);
+    }
+
     return {
       id: idModulo,
 
@@ -438,6 +525,10 @@
       gravar: function (nome, valor) {
         return gravarBruto(chaveDe(idModulo, nome), valor);
       },
+
+      /* Ler, alterar e gravar sem desfazer o que outra aba gravou — ver
+       * duravel().atualizar. */
+      atualizar: atualizar,
 
       remover: function (nome) {
         removerBruto(chaveDe(idModulo, nome));
@@ -458,11 +549,29 @@
             if (Object.prototype.hasOwnProperty.call(salvo, k)) saida[k] = salvo[k];
           }
         }
+        configVista = copiar(saida);
         return saida;
       },
 
+      /* Grava so os campos que ESTA aba mudou, por cima do que esta salvo.
+       * O modulo guarda o config na memoria o plantao inteiro; gravar o
+       * objeto todo desfazia o ajuste feito em outra aba. */
       gravarConfig: function (config) {
-        return gravarBruto(chaveDe(idModulo, "config"), config);
+        const antes = configVista;
+        const agora = copiar(config);
+        const tem = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+        atualizar("config", {}, function (salvo) {
+          const saida = salvo && typeof salvo === "object" ? salvo : {};
+          Object.keys(agora).forEach(function (k) {
+            const mudou = !tem(antes, k) || JSON.stringify(antes[k]) !== JSON.stringify(agora[k]);
+            if (mudou || !tem(saida, k)) saida[k] = agora[k];
+          });
+          Object.keys(antes).forEach(function (k) {
+            if (!tem(agora, k)) delete saida[k];
+          });
+          return saida;
+        });
+        configVista = agora;
       },
     };
   }
@@ -507,9 +616,7 @@
          * para qualquer chave, inclusive as que nao usam o prefixo e
          * portanto escapam da varredura do boot. */
         if (cache) {
-          cache[chaveLocal] = antigo;
-          gravarNoBanco(chaveLocal, antigo);
-          removerLocal(chaveLocal);
+          promoverParaBanco(chaveLocal, antigo);
         } else if (gravarDuravel(chaveGM, antigo)) {
           removerLocal(chaveLocal);
         }
@@ -528,6 +635,29 @@
           return true;
         }
         return gravarLocal(chaveLocal, valor);
+      },
+
+      /* Ler, alterar e gravar sem perder o que outra aba gravou no meio.
+       * `fn(atual)` devolve o valor novo, ou undefined para nao gravar.
+       *
+       * No iPad `fn` RODA DUAS VEZES: na hora, sobre a memoria (a tela
+       * precisa da resposta ja), e depois dentro da transacao, sobre o
+       * que esta de fato no banco. Por isso ela so pode depender do que
+       * recebe.
+       *
+       * shortcut: no Tampermonkey nao ha transacao; duas abas gravando
+       * dentro da janela de propagacao do GM ainda se sobrepoem. Se isso
+       * aparecer em campo, guardar um registro por chave. */
+      atualizar: function (padrao, fn) {
+        const novo = fn(copiar(this.ler(padrao)));
+        if (temGM() || !cache) {
+          if (novo !== undefined) this.gravar(novo);
+          return;
+        }
+        if (novo !== undefined) cache[chaveLocal] = novo;
+        atualizarNoBanco(chaveLocal, function (atual) {
+          return fn(atual === undefined ? copiar(padrao) : atual);
+        });
       },
 
       remover: function () {
@@ -4570,7 +4700,10 @@
   }
 
   function listar() {
-    const guardado = lerBruto(CHAVE, null);
+    return medicosDe(lerBruto(CHAVE, null));
+  }
+
+  function medicosDe(guardado) {
     if (!guardado) return [];
     const lista = Array.isArray(guardado) ? guardado : guardado.medicos;
     if (!Array.isArray(lista)) return [];
@@ -4579,31 +4712,44 @@
     });
   }
 
-  function gravar(lista) {
-    return gravarBruto(CHAVE, { versao: VERSAO_ESTRUTURA, medicos: lista });
+  /* fn recebe a lista ATUAL e devolve a nova (undefined = nao gravar).
+   * Ver as regras de fn em duravel().atualizar, core/storage.js. */
+  function alterar(fn) {
+    porta(CHAVE).atualizar(null, function (guardado) {
+      const nova = fn(medicosDe(guardado));
+      return nova && { versao: VERSAO_ESTRUTURA, medicos: nova };
+    });
   }
 
   function adicionar(ficha) {
     const nova = normalizarFicha(ficha);
     if (!nova || !nova.nome) return { ok: false, erro: "Informe pelo menos o nome do médico." };
-    const lista = listar();
     const id = chaveDeIdentidade(nova);
-    let existente = -1;
-    for (let i = 0; i < lista.length; i++) {
-      if (chaveDeIdentidade(lista[i]) === id) existente = i;
-    }
-    if (existente >= 0) lista[existente] = mesclarFichas(nova, lista[existente]);
-    else lista.push(nova);
-    gravar(lista);
-    return { ok: true, atualizou: existente >= 0 };
+    let atualizou = false;
+    alterar(function (lista) {
+      let existente = -1;
+      for (let i = 0; i < lista.length; i++) {
+        if (chaveDeIdentidade(lista[i]) === id) existente = i;
+      }
+      atualizou = existente >= 0;
+      if (atualizou) lista[existente] = mesclarFichas(nova, lista[existente]);
+      else lista.push(nova);
+      return lista;
+    });
+    return { ok: true, atualizou: atualizou };
   }
 
-  function remover(indice) {
-    const lista = listar();
-    if (indice < 0 || indice >= lista.length) return false;
-    lista.splice(indice, 1);
-    gravar(lista);
-    return true;
+  /* Por NOME, nunca por posicao: se outra aba mexeu na lista, a posicao
+   * que a tela mostrava ja e de outro medico. */
+  function remover(nome) {
+    const id = chaveDeIdentidade({ nome: nome });
+    let removeu = false;
+    alterar(function (lista) {
+      const nova = lista.filter(function (f) { return chaveDeIdentidade(f) !== id; });
+      removeu = nova.length < lista.length;
+      return removeu ? nova : undefined;
+    });
+    return removeu;
   }
 
   function estaVazio() {
@@ -4717,10 +4863,18 @@
 
   function montarSelect(elemento, opcoes) {
     opcoes = opcoes || {};
+    /* O value de cada <option> e a posicao NESTA lista, a que esta
+     * desenhada — nao numa releitura, que outra aba pode ter mudado. */
+    let desenhada = [];
+
+    function escolhida() {
+      return /^\d+$/.test(elemento.value) ? desenhada[Number(elemento.value)] || null : null;
+    }
 
     function atualizar() {
+      const anterior = escolhida();
       const lista = listar();
-      const anterior = elemento.value;
+      desenhada = lista;
       elemento.innerHTML = "";
 
       const ph = document.createElement("option");
@@ -4746,8 +4900,10 @@
       if (lista.length === 1) {
         elemento.value = "0";
         if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(lista[0]);
-      } else if (anterior && anterior !== VALOR_CADASTRAR && lista[Number(anterior)]) {
-        elemento.value = anterior;
+      } else if (anterior) {
+        lista.forEach(function (ficha, i) {
+          if (chaveDeIdentidade(ficha) === chaveDeIdentidade(anterior)) elemento.value = String(i);
+        });
       }
     }
 
@@ -4758,8 +4914,7 @@
         if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(null);
         return;
       }
-      const ficha = listar()[Number(elemento.value)];
-      if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(ficha || null);
+      if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(escolhida());
     });
 
     atualizar();
@@ -4770,9 +4925,7 @@
         elemento.value = "";
         if (typeof opcoes.aoEscolher === "function") opcoes.aoEscolher(null);
       },
-      escolhido: function () {
-        return listar()[Number(elemento.value)] || null;
-      },
+      escolhido: escolhida,
     };
   }
 
@@ -4818,7 +4971,10 @@
   }
 
   function listarEstabelecimentos() {
-    const guardado = lerBruto(CHAVE_ESTABELECIMENTOS, null);
+    return estabelecimentosDe(lerBruto(CHAVE_ESTABELECIMENTOS, null));
+  }
+
+  function estabelecimentosDe(guardado) {
     const lista = guardado && (Array.isArray(guardado) ? guardado : guardado.estabelecimentos);
     if (!Array.isArray(lista)) return [];
     return lista.map(normalizarEstabelecimento).filter(function (e) {
@@ -4826,37 +4982,47 @@
     });
   }
 
-  function gravarEstabelecimentos(lista) {
-    return gravarBruto(CHAVE_ESTABELECIMENTOS, { versao: VERSAO_ESTRUTURA, estabelecimentos: lista });
+  function alterarEstabelecimentos(fn) {
+    porta(CHAVE_ESTABELECIMENTOS).atualizar(null, function (guardado) {
+      const nova = fn(estabelecimentosDe(guardado));
+      return nova && { versao: VERSAO_ESTRUTURA, estabelecimentos: nova };
+    });
   }
 
   function adicionarEstabelecimento(item) {
     const novo = normalizarEstabelecimento(item);
     if (!novo || !novo.nome) return { ok: false, erro: "Informe o nome do estabelecimento." };
-    const lista = listarEstabelecimentos();
     const id = novo.nome.toLowerCase();
-    let existente = -1;
-    for (let i = 0; i < lista.length; i++) {
-      if (lista[i].nome.toLowerCase() === id) existente = i;
-    }
-    if (existente >= 0) {
-      lista[existente] = {
-        nome: novo.nome,
-        cnes: novo.cnes || lista[existente].cnes,
-        municipio: novo.municipio || lista[existente].municipio || "",
-      };
-    }
-    else lista.push(novo);
-    gravarEstabelecimentos(lista);
-    return { ok: true, atualizou: existente >= 0 };
+    let atualizou = false;
+    alterarEstabelecimentos(function (lista) {
+      let existente = -1;
+      for (let i = 0; i < lista.length; i++) {
+        if (lista[i].nome.toLowerCase() === id) existente = i;
+      }
+      atualizou = existente >= 0;
+      if (atualizou) {
+        lista[existente] = {
+          nome: novo.nome,
+          cnes: novo.cnes || lista[existente].cnes,
+          municipio: novo.municipio || lista[existente].municipio || "",
+        };
+      }
+      else lista.push(novo);
+      return lista;
+    });
+    return { ok: true, atualizou: atualizou };
   }
 
-  function removerEstabelecimento(indice) {
-    const lista = listarEstabelecimentos();
-    if (indice < 0 || indice >= lista.length) return false;
-    lista.splice(indice, 1);
-    gravarEstabelecimentos(lista);
-    return true;
+  /* Por nome, que e a identidade em adicionarEstabelecimento() — ver remover(). */
+  function removerEstabelecimento(nome) {
+    const id = String(nome || "").trim().toLowerCase();
+    let removeu = false;
+    alterarEstabelecimentos(function (lista) {
+      const nova = lista.filter(function (e) { return e.nome.toLowerCase() !== id; });
+      removeu = nova.length < lista.length;
+      return removeu ? nova : undefined;
+    });
+    return removeu;
   }
 
   /* Copia a semente de dados/formularios.json na primeira execucao. Roda
@@ -4893,19 +5059,17 @@
    * Quem tem CNES fora da tabela fica exatamente como estava. */
   function preencherMunicipioPeloCnes(mapaCnesParaMunicipio) {
     const mapa = mapaCnesParaMunicipio || {};
-    const lista = listarEstabelecimentos();
     let mudou = 0;
-    const nova = lista.map(function (e) {
-      if (!e || e.municipio) return e;
-      const cidade = mapa[String(e.cnes || "").replace(/\D/g, "")];
-      if (!cidade) return e;
-      mudou++;
-      const ficha = {};
-      Object.keys(e).forEach(function (k) { ficha[k] = e[k]; });
-      ficha.municipio = cidade;
-      return ficha;
+    alterarEstabelecimentos(function (lista) {
+      mudou = 0;
+      lista.forEach(function (e) {
+        const cidade = !e.municipio && mapa[e.cnes];
+        if (!cidade) return;
+        mudou++;
+        e.municipio = cidade;
+      });
+      return mudou ? lista : undefined;
     });
-    if (mudou) gravarEstabelecimentos(nova);
     return mudou;
   }
 
@@ -5035,20 +5199,32 @@
    * ------------------------------------------------------------------ */
   function registrar(idModulo, entrada) {
     entrada = entrada || {};
-    const lista = listar(idModulo);
-    lista.unshift({
+    const nova = {
       quando: agoraLegivel(),
       paciente: referenciaDoPaciente(entrada.nomePaciente, entrada.cpfPaciente),
       titulo: entrada.titulo || "Documento",
       medico: entrada.medico || "",
       clinico: entrada.clinico || {},
+    };
+    porta(PREFIXO + idModulo).atualizar([], function (lista) {
+      return [nova].concat(Array.isArray(lista) ? lista : []).slice(0, LIMITE);
     });
-    gravar(PREFIXO + idModulo, lista.slice(0, LIMITE));
   }
 
   function listar(idModulo) {
     const lista = ler(PREFIXO + idModulo, []);
     return Array.isArray(lista) ? lista : [];
+  }
+
+  /* Poe entradas migradas no topo, pulando as que ja estao la: com duas
+   * abas abrindo juntas, a migracao roda nas duas. */
+  function acrescentarMigradas(idModulo, migradas) {
+    porta(PREFIXO + idModulo).atualizar([], function (lista) {
+      const atual = Array.isArray(lista) ? lista : [];
+      const jaTem = atual.map(function (e) { return JSON.stringify(e); });
+      const faltam = migradas.filter(function (e) { return jaTem.indexOf(JSON.stringify(e)) === -1; });
+      return faltam.concat(atual).slice(0, LIMITE);
+    });
   }
 
   function limpar(idModulo) {
@@ -5073,8 +5249,7 @@
       };
     });
 
-    const atual = listar("apac-itauna");
-    gravar(PREFIXO + "apac-itauna", convertidas.concat(atual).slice(0, LIMITE));
+    acrescentarMigradas("apac-itauna", convertidas);
     gravar("apac_historico_v1", []); // o nome completo sai do disco
     LOG.debug("[Assistente Meeds] historico do APAC migrado:", convertidas.length, "registro(s) sem nome completo.");
     return convertidas.length;
@@ -5187,8 +5362,7 @@
   function migrarHistoricoApacGlobal() {
     const antigo = listar("apac-itauna");
     if (!antigo.length) return 0;
-    const atual = listar("apac");
-    gravar(PREFIXO + "apac", antigo.concat(atual).slice(0, LIMITE));
+    acrescentarMigradas("apac", antigo);
     gravar(PREFIXO + "apac-itauna", []);
     LOG.debug("[Assistente Meeds] historico da APAC migrado:", antigo.length, "registro(s).");
     return antigo.length;
@@ -5252,12 +5426,20 @@
   }
 
   function tudo() {
-    const dados = porta().ler({});
+    return comoMapa(porta().ler({}));
+  }
+
+  function comoMapa(dados) {
     return dados && typeof dados === "object" && !Array.isArray(dados) ? dados : {};
   }
 
-  function gravarTudo(dados) {
-    return porta().gravar(dados);
+  /* fn altera `dados` e devolve true para gravar. Pode rodar duas vezes —
+   * ver duravel().atualizar, core/storage.js. */
+  function alterar(fn) {
+    porta().atualizar({}, function (guardado) {
+      const dados = comoMapa(guardado);
+      return fn(dados) ? dados : undefined;
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -5315,64 +5497,70 @@
       };
     }
 
-    const dados = tudo();
-    const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
+    let resultado = null;
+    alterar(function (dados) {
+      const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
 
-    /* Mesmo nome sobrescreve, em vez de criar um segundo igual: o medico
-     * que salva "Holter rotina" de novo esta corrigindo o dele, nao
-     * pedindo dois. */
-    let existente = -1;
-    for (let i = 0; i < lista.length; i++) {
-      if (lista[i] && lista[i].nome === limpo) { existente = i; break; }
-    }
-
-    const ficha = {
-      nome: limpo,
-      clinico: campos,
-      padrao: existente >= 0 ? !!lista[existente].padrao : false,
-      criadoEm: new Date().toISOString().slice(0, 10),
-    };
-
-    if (existente >= 0) lista[existente] = ficha;
-    else {
-      if (lista.length >= LIMITE_POR_MODULO) {
-        return { ok: false, erro: "Você já tem " + LIMITE_POR_MODULO + " modelos aqui. Apague um antes de criar outro." };
+      /* Mesmo nome sobrescreve, em vez de criar um segundo igual: o medico
+       * que salva "Holter rotina" de novo esta corrigindo o dele, nao
+       * pedindo dois. */
+      let existente = -1;
+      for (let i = 0; i < lista.length; i++) {
+        if (lista[i] && lista[i].nome === limpo) { existente = i; break; }
       }
-      lista.push(ficha);
-    }
 
-    lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
-    dados[idModulo] = lista;
-    gravarTudo(dados);
-    return { ok: true, substituiu: existente >= 0, nome: limpo };
+      const ficha = {
+        nome: limpo,
+        clinico: campos,
+        padrao: existente >= 0 ? !!lista[existente].padrao : false,
+        criadoEm: new Date().toISOString().slice(0, 10),
+      };
+
+      if (existente >= 0) lista[existente] = ficha;
+      else {
+        if (lista.length >= LIMITE_POR_MODULO) {
+          resultado = { ok: false, erro: "Você já tem " + LIMITE_POR_MODULO + " modelos aqui. Apague um antes de criar outro." };
+          return false;
+        }
+        lista.push(ficha);
+      }
+
+      lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+      dados[idModulo] = lista;
+      resultado = { ok: true, substituiu: existente >= 0, nome: limpo };
+      return true;
+    });
+    return resultado;
   }
 
   function remover(idModulo, nome) {
-    const dados = tudo();
-    const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
-    const antes = lista.length;
-    dados[idModulo] = lista.filter(function (m) { return m && m.nome !== nome; });
-    if (dados[idModulo].length === antes) return false;
-    gravarTudo(dados);
-    return true;
+    let removeu = false;
+    alterar(function (dados) {
+      const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
+      dados[idModulo] = lista.filter(function (m) { return m && m.nome !== nome; });
+      removeu = dados[idModulo].length < lista.length;
+      return removeu;
+    });
+    return removeu;
   }
 
   /* Um modelo padrao por modulo: marcar um desmarca o anterior. Dois
    * padroes seria o Assistente escolhendo qual aplicar, e essa escolha e
    * do medico. */
   function definirPadrao(idModulo, nome) {
-    const dados = tudo();
-    const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
-    let achou = false;
-    lista.forEach(function (m) {
-      if (!m) return;
-      const eu = m.nome === nome;
-      if (eu) achou = true;
-      m.padrao = eu ? !m.padrao : false;
+    /* Decidido UMA vez, pelo que o medico ve: recalcular a inversao sobre
+     * o banco faria o mesmo clique em duas abas marcar e desmarcar. */
+    const alvo = obter(idModulo, nome);
+    if (!alvo) return false;
+    const marcar = !alvo.padrao;
+    alterar(function (dados) {
+      const lista = Array.isArray(dados[idModulo]) ? dados[idModulo] : [];
+      if (!lista.some(function (m) { return m && m.nome === nome; })) return false;
+      lista.forEach(function (m) {
+        if (m) m.padrao = m.nome === nome && marcar;
+      });
+      return true;
     });
-    if (!achou) return false;
-    dados[idModulo] = lista;
-    gravarTudo(dados);
     return true;
   }
 
@@ -5387,13 +5575,15 @@
   /* Migracao de id, para o caso de um modulo ser renomeado (ja aconteceu
    * com apac-itauna -> apac). */
   function migrarId(idAntigo, idNovo) {
-    const dados = tudo();
-    if (!Array.isArray(dados[idAntigo]) || !dados[idAntigo].length) return 0;
-    const quantos = dados[idAntigo].length;
-    if (!Array.isArray(dados[idNovo])) dados[idNovo] = [];
-    dados[idNovo] = dados[idNovo].concat(dados[idAntigo]);
-    delete dados[idAntigo];
-    gravarTudo(dados);
+    let quantos = 0;
+    alterar(function (dados) {
+      quantos = Array.isArray(dados[idAntigo]) ? dados[idAntigo].length : 0;
+      if (!quantos) return false;
+      if (!Array.isArray(dados[idNovo])) dados[idNovo] = [];
+      dados[idNovo] = dados[idNovo].concat(dados[idAntigo]);
+      delete dados[idAntigo];
+      return true;
+    });
     return quantos;
   }
 
@@ -8003,12 +8193,11 @@
 
     box.querySelectorAll(".msm-remover").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const i = Number(btn.getAttribute("data-i"));
-        const alvo = Cadastro.listar()[i];
-        raiz.MeedsSuiteConfirmar.removerCadastro("médico", alvo ? alvo.nome : "", function () {
-          Cadastro.remover(i);
+        const alvo = lista[Number(btn.getAttribute("data-i"))]; // a lista desenhada: o que o medico viu
+        raiz.MeedsSuiteConfirmar.removerCadastro("médico", alvo.nome, function () {
+          Cadastro.remover(alvo.nome);
           renderizarMedicos();
-          mostrarMensagemMedicos((alvo ? alvo.nome : "Médico") + " foi removido do cadastro.", "ok");
+          mostrarMensagemMedicos(alvo.nome + " foi removido do cadastro.", "ok");
           avisarModulos();
         });
       });
@@ -8176,12 +8365,11 @@
 
     box.querySelectorAll("[data-e]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const i = Number(btn.getAttribute("data-e"));
-        const alvo = Cadastro.listarEstabelecimentos()[i];
-        raiz.MeedsSuiteConfirmar.removerCadastro("unidade", alvo ? alvo.nome : "", function () {
-          Cadastro.removerEstabelecimento(i);
+        const alvo = lista[Number(btn.getAttribute("data-e"))]; // a lista desenhada: o que o medico viu
+        raiz.MeedsSuiteConfirmar.removerCadastro("unidade", alvo.nome, function () {
+          Cadastro.removerEstabelecimento(alvo.nome);
           renderizarEstabelecimentos();
-          mostrarMensagemEstab((alvo ? alvo.nome : "Unidade") + " foi removida.", "ok");
+          mostrarMensagemEstab(alvo.nome + " foi removida.", "ok");
           avisarModulos();
         });
       });
@@ -8598,9 +8786,11 @@
       LOG.debug("[Assistente Meeds] " + id + " e sempre ativo; o pedido de desligar foi ignorado.");
       return;
     }
-    const mapa = storageNucleo.ler("modulos", {}) || {};
-    mapa[id] = !!valor;
-    storageNucleo.gravar("modulos", mapa);
+    storageNucleo.atualizar("modulos", {}, function (guardado) {
+      const mapa = guardado || {};
+      mapa[id] = !!valor;
+      return mapa;
+    });
 
     const entrada = porId[id];
     if (!entrada) return;
@@ -20501,6 +20691,8 @@
       ciente.addEventListener("change", function () { confirmar.disabled = !ciente.checked; });
       confirmar.addEventListener("click", function () {
         if (!ciente.checked) return;
+        // relê antes: outra aba pode ter confirmado outra unidade
+        entendidos = Object.assign(lerCiencia(), entendidos);
         entendidos[chave] = true;
         gravarCiencia();
         fechar();
@@ -27759,9 +27951,11 @@ function moverFocoResultado(delta) {
   }
 
   function gravarPreferencia(id, mudanca) {
-    const todas = d.storage.ler("paineis", {}) || {};
-    todas[id] = Object.assign({}, todas[id] || {}, mudanca);
-    d.storage.gravar("paineis", todas);
+    d.storage.atualizar("paineis", {}, function (guardado) {
+      const todas = guardado || {};
+      todas[id] = Object.assign({}, todas[id] || {}, mudanca);
+      return todas;
+    });
   }
 
   /* ------------------------------------------------------------------

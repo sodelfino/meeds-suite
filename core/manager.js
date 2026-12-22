@@ -730,12 +730,11 @@
 
     box.querySelectorAll(".msm-remover").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const i = Number(btn.getAttribute("data-i"));
-        const alvo = Cadastro.listar()[i];
-        raiz.MeedsSuiteConfirmar.removerCadastro("médico", alvo ? alvo.nome : "", function () {
-          Cadastro.remover(i);
+        const alvo = lista[Number(btn.getAttribute("data-i"))]; // a lista desenhada: o que o medico viu
+        raiz.MeedsSuiteConfirmar.removerCadastro("médico", alvo.nome, function () {
+          Cadastro.remover(alvo.nome);
           renderizarMedicos();
-          mostrarMensagemMedicos((alvo ? alvo.nome : "Médico") + " foi removido do cadastro.", "ok");
+          mostrarMensagemMedicos(alvo.nome + " foi removido do cadastro.", "ok");
           avisarModulos();
         });
       });
@@ -903,12 +902,11 @@
 
     box.querySelectorAll("[data-e]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const i = Number(btn.getAttribute("data-e"));
-        const alvo = Cadastro.listarEstabelecimentos()[i];
-        raiz.MeedsSuiteConfirmar.removerCadastro("unidade", alvo ? alvo.nome : "", function () {
-          Cadastro.removerEstabelecimento(i);
+        const alvo = lista[Number(btn.getAttribute("data-e"))]; // a lista desenhada: o que o medico viu
+        raiz.MeedsSuiteConfirmar.removerCadastro("unidade", alvo.nome, function () {
+          Cadastro.removerEstabelecimento(alvo.nome);
           renderizarEstabelecimentos();
-          mostrarMensagemEstab((alvo ? alvo.nome : "Unidade") + " foi removida.", "ok");
+          mostrarMensagemEstab(alvo.nome + " foi removida.", "ok");
           avisarModulos();
         });
       });
