@@ -356,7 +356,7 @@ deles, e um `?ProfissionalId=abc123` forçado apareceu como
 | `preview-pdf` | migrado, **sempre ativa** | idem |
 | `apac-itauna` | migrado, **desligado** | decidir contra a aba APAC nativa |
 | `cid10` | migrado, **desligado** | decidir contra a busca CID/CIAP nativa (ver seção 2) |
-| `sala-espera` | em standby (desde o v1) | — |
+| `sala-espera` | reescrito em 22/12/2026 como "Paciente online", só para o Meeds novo | validar a presença numa sessão real |
 
 O núcleo migrou inteiro e sem alteração de arquitetura. As correções recentes do
 v1 vieram junto: armazenamento durável com IndexedDB no Safari, caixa de botões

@@ -31,6 +31,7 @@ desliga num painel, sem reinstalar nada.
 | Função | O que faz |
 |---|---|
 | 🔔 **Alarme de Fila** | Avisa quando entra paciente na fila do Pronto Atendimento, ou quando alguém espera além do tempo definido — mesmo com o Meeds em outra aba. Tem modo **Completo** (sirene), **Discreto** (toque curto, com lembrete a cada 2 min) e **Silencioso**. Para sozinho quando a fila esvazia. |
+| 🟢 **Paciente online** | Mostra, em qualquer tela, quais pacientes agendados de hoje já estão na sala online, com ou sem check-in. Não aparece durante um atendimento. |
 | 📋 **APAC** | *Desativada desde a v2.49.0:* o Meeds passou a ter um gerador de APAC nativo. O módulo continua guardado no repositório (`modules/apac/`, fora do pacote) e só volta com pedido explícito. |
 | 📄 **Laudo — Sete Lagoas** | Preenche o Laudo Médico de Alto Custo no formulário oficial da prefeitura. Começa desligado: o médico liga na ⚙️ quando precisar. |
 | 📄 **Laudo — Conceição do Mato Dentro** | Idem, no formulário oficial da prefeitura de Conceição do Mato Dentro. Começa desligado. |
@@ -215,11 +216,6 @@ completo, nascimento, nome da mãe e telefone não são copiados para o históri
 texto clínico livre é salvo como digitado e pode conter identificação informada
 pelo médico. “Reabrir” repõe a parte clínica, e cada gerador permite apagar o
 histórico. Veja [Segurança e privacidade](docs/SEGURANCA.md).
-
-> **Em desenvolvimento:** a função **Sala de Espera** (aviso de paciente
-> agendado que chegou) está pronta, mas fora desta versão. Ela precisa de
-> validação num plantão real antes de ir para os médicos. O código está em
-> `modules/sala-espera/`, e o `manifest.json` explica como reativá-la.
 
 Os dados dos médicos (nome, CRM, CPF, CNS) **não ficam no código**: cada médico
 se cadastra uma vez no próprio navegador, com backup e restauração no painel.

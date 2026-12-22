@@ -191,7 +191,7 @@ Array.from(host.querySelectorAll("#rm-results li .rm-item-text"))
 ```
 
 
-### Sala de Espera *(EM STANDBY — fora da distribuição desde a v2.11.0)*
+### Sala de Espera *(HISTÓRICO — virou "Paciente online" na v2.83.0; ver `tests/paciente-online.test.js`)*
 
 > Os casos abaixo passaram quando o módulo foi escrito e continuam válidos como
 > registro. Eles **não rodam** no teste de fumaça atual, porque o módulo saiu do
