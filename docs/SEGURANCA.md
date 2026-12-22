@@ -14,7 +14,7 @@ no mesmo contexto de origem da aplicação. Na prática, ele pode:
 - observar todas as chamadas de `fetch`/`XHR` da aplicação (é como o alarme de
   fila e o preenchimento automático da APAC funcionam);
 - fazer chamadas à API do Meeds com o cookie de sessão do médico
-  (`credentials: "include"` — APAC e Sala de Espera, conforme suas assinaturas e consultas de atendimento);
+  (`credentials: "include"` — APAC e Paciente online, conforme suas assinaturas e consultas de atendimento);
 - gravar no armazenamento do gerenciador de scripts (Tampermonkey) ou no
   IndexedDB (Safari).
 

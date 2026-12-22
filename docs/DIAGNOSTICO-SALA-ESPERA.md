@@ -1,5 +1,11 @@
 # Sala de Espera — diagnóstico
 
+> **Encerrado em 22/12/2026.** Uma gravação do Meeds novo respondeu o que faltava: o item continua
+> com `statusAtendimentoId=2` depois do check-in, e a chegada é `agendamento.checkinStatus` +
+> `agendamento.checkinAt`. Como o Meeds já notifica o check-in, o módulo passou a mostrar outra
+> coisa: quem está **online** ([desenho](superpowers/specs/2026-12-22-paciente-online-design.md)).
+> O código e o comando de diagnóstico descritos abaixo não existem mais; o texto fica como histórico.
+
 Documento de investigação do defeito "a chegada do paciente não é detectada".
 
 ---

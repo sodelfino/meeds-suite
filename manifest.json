@@ -1,6 +1,6 @@
 {
   "nome": "Assistente Meeds",
-  "versao": "2.82.3",
+  "versao": "2.83.0",
   "descricao": "Assistente Meeds — Por: Marcelo. Uma instalação única com todas as funções; cada uma liga e desliga no painel da engrenagem.",
   "repositorio": "https://github.com/sodelfino/meeds-suite",
   "baseRaw": "https://raw.githubusercontent.com/sodelfino/meeds-suite/main",
@@ -60,6 +60,23 @@
         "formaBotao": "icone",
         "icone": "sino-mudo",
         "cabecalho": "Alarme de fila"
+      }
+    },
+    {
+      "id": "sala-espera",
+      "nome": "Paciente online",
+      "resumo": "Mostra quem já está na sala online.",
+      "descricao": "Mostra, em qualquer tela, quais pacientes agendados de hoje já estão na sala online, com ou sem check-in. Não aparece durante um atendimento.",
+      "versao": "2.0.0",
+      "arquivo": "modules/sala-espera/index.js",
+      "assets": [
+        "modules/sala-espera/regras.js",
+        "modules/sala-espera/cartao.js"
+      ],
+      "semBotao": true,
+      "apresentacao": {
+        "formaBotao": "nenhum",
+        "cabecalho": "Paciente online"
       }
     },
     {
@@ -307,19 +324,6 @@
           "modules/apac/assets/cabecalho-oficial.js"
         ],
         "motivoStandby": "DESATIVADO em 26/09/2026: o Meeds passou a ter um gerador de APAC nativo. O modulo NAO foi excluido — codigo, dados (dados/apac.json) e testes continuam no repositorio. So volta para 'modulos' com pedido claro e explicito do Marcelo."
-      },
-      {
-        "id": "sala-espera",
-        "nome": "Sala de Espera",
-        "descricao": "Avisa quando um paciente de consulta agendada chega na sala de espera, sem som, e mostra quem está aguardando.",
-        "versao": "1.1.0",
-        "arquivo": "modules/sala-espera/index.js",
-        "origem": "novo — endpoint /api/v1/Atendimento com Agendado=true",
-        "prioridadeBotao": 15,
-        "assets": [
-          "modules/sala-espera/diagnostico.js"
-        ],
-        "motivoStandby": "Suspenso na v2.11.0 a pedido, para amadurecer antes de chegar ao medico. Precisa de validacao em plantao real: o ProfissionalId e descoberto ouvindo a rede, e o intervalo de 30s ainda nao foi medido em uso."
       }
     ]
   },
