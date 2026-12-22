@@ -172,6 +172,19 @@ function ok(nome, cond) {
        c.MeedsSuiteStorage.storageDoNucleo().ler("modulos", {}).cmd === false);
   }
 
+  /* 8b. iPad: a ciencia dos avisos do municipio mora no localStorage de
+   *     proposito (vale ate o login). A migracao a levava embora e o medico
+   *     confirmava de novo a cada recarga. */
+  {
+    const chave = "meeds-suite:avisos-municipio:ciencia";
+    const disco = new Map();
+    const c = novoAmbiente(false, { [chave]: '{"Betim|":true}' }, disco);
+    await c.MeedsSuiteStorage.carregar();
+    await descansar();
+    ok("iPad: a ciencia dos avisos continua no localStorage depois da recarga", c._ls.get(chave) === '{"Betim|":true}');
+    ok("iPad: e nao vai para o banco, que sobrevive ao logout", !disco.has(chave));
+  }
+
   /* 9. sem IndexedDB (navegacao privada): nao pode travar o boot */
   {
     const c = novoAmbiente(false, {}, null);

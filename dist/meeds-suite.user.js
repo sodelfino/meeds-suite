@@ -427,12 +427,16 @@
   /* Quem ja usava o Assistente no iPad tem preferencia no localStorage.
    * Copia para o banco o que ainda nao esta la — e, como na migracao do
    * Tampermonkey, so limpa a origem depois de a copia existir. */
+  /* Fica no localStorage de proposito: tem que sumir no logout (ver
+   * CHAVE_CIENCIA em modules/avisos-municipio). Nao migrar. */
+  const SO_ATE_O_LOGIN = PREFIXO + "avisos-municipio:ciencia";
+
   function migrarLocalParaBanco() {
     const pendentes = [];
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && k.indexOf(PREFIXO) === 0 && !Object.prototype.hasOwnProperty.call(cache, k)) pendentes.push(k);
+        if (k && k.indexOf(PREFIXO) === 0 && k !== SO_ATE_O_LOGIN && !Object.prototype.hasOwnProperty.call(cache, k)) pendentes.push(k);
       }
     } catch (e) {
       return;
