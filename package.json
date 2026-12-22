@@ -27,6 +27,7 @@
     "teste-falso-positivo": "node tests/alarme-falso-positivo.test.js",
     "auditoria": "node tests/auditoria-qualidade.test.js && node tests/historico.test.js && node tests/network-hub.test.js",
     "teste:exames-ui": "node tests/exames-rolagem.browser.test.js",
+    "teste:online-ui": "node tests/paciente-online.browser.test.js",
     "teste:amoxiclav-ui": "node tests/amoxiclav-remume.browser.test.js"
   },
   "engines": {
